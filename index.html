@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<title>Mashreq investing prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Doshi x Mashreq pitch: tab 1 a short promo film, tab 2 the prototype (moments rail + phone). Light only, by request. */
+:root{
+  color-scheme:light;
+  --bg:#F6F3F0; --surface:#FFFFFF; --ink:#1F1B18; --muted:#6E6660; --line:#E6E0DA;
+  --mq:#F2581F; --mq-2:#F7853F; --mq-dark:#D4470F; --mq-soft:#FFF1EA; --mq-soft2:#FFE3D4;
+  --ok:#1E9E5A; --ok-soft:#E5F5EC; --no:#D2412A; --no-soft:#FDECE8;
+  --ph-ink:#1F1F1F; --ph-muted:#6B6B6B; --ph-line:#ECE7E3; --ph-field:#F6F3F1; --ph-bg:#FFFFFF; --ph-page:#F7F5F3;
+  --f-display:'Outfit','Avenir Next',system-ui,sans-serif;
+  --f-body:'Figtree','Helvetica Neue',system-ui,sans-serif;
+  --q-out:cubic-bezier(.25,1,.5,1); --emph:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mq);outline-offset:2px}
+
+/* page band + tabs */
+.band{background:linear-gradient(100deg,var(--mq),var(--mq-2));color:#fff}
+.band-in{max-width:1240px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.band h1{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 14px}
+.band h1 small{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:4px;font-family:var(--f-body)}
+.tabs{display:flex;gap:4px}
+.tab{background:transparent;border:0;color:#fff;font-family:var(--f-display);font-weight:600;font-size:15px;padding:11px 18px;border-radius:10px 10px 0 0;opacity:.85}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);opacity:1}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+
+/* ---------- prototype layout ---------- */
+.proto{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:14px;min-width:0;position:sticky;top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h4{margin:0 0 10px;font-family:var(--f-display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pers{display:flex;flex-direction:column;gap:6px}
+.pb{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 10px;text-align:left}
+.pb i{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--mq-soft);color:var(--mq-dark);font-style:normal;font-family:var(--f-display);font-weight:700;display:flex;align-items:center;justify-content:center}
+.pb b{font-family:var(--f-display);font-weight:600;font-size:14px;line-height:1.2}
+.pb small{color:var(--muted);font-size:12px;line-height:1.3}
+.pb[aria-pressed="true"]{border-color:var(--mq);background:var(--mq-soft)}
+.pb[aria-pressed="true"] i{background:var(--mq);color:#fff}
+.scn{display:flex;flex-direction:column;gap:8px}
+.sc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;cursor:pointer;background:var(--surface);text-align:left;width:100%}
+.sc > i{grid-row:span 4;width:28px;height:28px;border-radius:50%;background:var(--ph-field);color:var(--muted);font-style:normal;font-family:var(--f-display);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sc > :not(i){grid-column:2;min-width:0}
+.sc b{font-family:var(--f-display);font-weight:600;font-size:15px}
+.sc small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.sc[aria-pressed="true"]{border-color:var(--mq);background:var(--mq-soft)}
+.sc[aria-pressed="true"] > i{background:var(--mq);color:#fff}
+.who{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);margin:2px 0 1px}
+.who em{width:18px;height:18px;border-radius:50%;background:var(--mq-soft);color:var(--mq-dark);font-style:normal;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.sc[aria-pressed="true"] .who em{background:var(--mq);color:#fff}
+.subs{display:flex;gap:5px;margin-top:6px}
+.subs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:12px}
+.subs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.reset{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;align-self:flex-start;padding:2px 4px}
+.stage{display:flex;justify-content:center}
+@media (max-width:820px){.proto{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
+
+/* ---------- phone ---------- */
+/* iPhone 17 Pro style device: titanium band, black border, Dynamic Island, side buttons */
+.phone{position:relative;width:392px;max-width:100%;height:818px;border-radius:64px;padding:13px;flex:none;
+  background:linear-gradient(145deg,#C9CCD1 0%,#8E939B 12%,#E6E8EB 30%,#9EA3AA 55%,#D5D8DC 78%,#7F848C 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),inset 0 0 0 3px #6E737A,inset 0 0 0 7px #0B0C0E,0 40px 70px -30px rgba(40,20,10,.45),0 10px 24px -12px rgba(0,0,0,.25)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#7F848C,#C9CCD1)}
+.phone::before{left:-3px;top:150px;height:30px;box-shadow:0 58px 0 0 #A4A9B0,0 62px 0 0 #A4A9B0,0 120px 0 0 #A4A9B0,0 124px 0 0 #A4A9B0}
+.phone::after{right:-3px;top:230px;height:96px}
+.phone .camctl{position:absolute;right:-3px;top:520px;width:4px;height:58px;border-radius:3px;background:linear-gradient(90deg,#C9CCD1,#7F848C)}
+.phone .island{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:112px;height:33px;border-radius:20px;background:#000;z-index:60;pointer-events:none}
+.phone .island::after{content:"";position:absolute;right:13px;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2A3550,#0A0C12 70%)}
+.phone .hbar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:#1A1A1A;z-index:60;pointer-events:none;opacity:.85}
+.screen{position:relative;width:100%;height:100%;border-radius:51px;overflow:hidden;background:var(--ph-bg);color:var(--ph-ink);font-family:var(--f-display);font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ph-bg)}
+.scr.page{background:var(--ph-page)}
+.sb{height:48px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;font-size:14px;font-weight:600}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.body.cen{justify-content:center}
+.foot{flex:none;padding:10px 18px 24px;display:flex;flex-direction:column;gap:8px;background:var(--ph-bg)}
+.btn{height:48px;border-radius:12px;background:var(--mq);color:#fff;font-weight:600;font-size:15px;border:0;width:100%;font-family:var(--f-display);transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#EDEAE7;color:#B4AEA9;cursor:default}
+.btn.sec{background:var(--ph-bg);color:var(--mq);border:1.5px solid var(--mq)}
+.btn.ghost{background:transparent;color:var(--ph-muted);height:36px;font-weight:500}
+.ib{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;border-radius:50%}
+.h1{font-size:22px;font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+.sm{font-size:13.5px;color:var(--ph-muted);margin:0}
+.tiny{font-size:11.5px;color:var(--ph-muted);margin:0}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#1F1F1F;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;z-index:40;animation:rise .25s var(--q-out)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+
+/* Mashreq app chrome */
+.mqh{background:linear-gradient(160deg,#F2581F 0%,#F57A33 60%,#F79A4A 100%);color:#fff;flex:none;padding-bottom:58px;position:relative;overflow:hidden}
+.mqh::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-120px;background:rgba(255,255,255,.08)}
+.mqtop{display:flex;align-items:center;gap:10px;padding:6px 16px 0;position:relative;z-index:1}
+.mqlogo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px;letter-spacing:.01em;margin-right:auto}
+.mqlogo svg{display:block}
+.mqic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.mqav{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--mq);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.mqhi{padding:12px 16px 0;font-size:13px;opacity:.95;position:relative;z-index:1}
+.mqhi b{display:block;font-size:20px;font-weight:600}
+.mqtabs{display:flex;gap:6px;padding:12px 16px 0;position:relative;z-index:1}
+.mqtabs span{font-size:12px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:500}
+.mqtabs span.on{background:#fff;color:var(--mq);font-weight:600}
+.mqbody{flex:1;overflow-y:auto;margin-top:-46px;padding:0 12px 16px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2;scrollbar-width:none}
+.mqbody::-webkit-scrollbar{display:none}
+.mcard{background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(60,30,10,.08);padding:14px}
+.acc-h{display:flex;justify-content:space-between;align-items:baseline}
+.acc-h b{font-size:14px}.acc-h a{font-size:12px;color:var(--mq);font-weight:600}
+.acc-bal{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.acc-bal small{font-size:11.5px;color:var(--ph-muted)}
+.acc-bal b{font-size:20px;font-weight:600}
+.acc-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ph-line)}
+.flag{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;display:block}
+.acc-row span{flex:1;font-size:12.5px;color:var(--ph-muted)}
+.acc-row span b{display:block;color:var(--ph-ink);font-size:14px}
+.sect{font-size:14px;font-weight:600;padding:4px 4px 0}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.offers div{border-radius:14px;height:76px;padding:10px;font-size:12px;font-weight:600;display:flex;align-items:flex-end;color:#fff}
+.mqnav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ph-line);padding:8px 4px 22px;background:#fff;font-size:10.5px;color:var(--ph-muted);text-align:center}
+.mqnav span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.mqnav span.on{color:var(--mq);font-weight:600}
+.wtot small{font-size:12px;color:var(--ph-muted)}
+.wtot b{display:block;font-size:22px;font-weight:600}
+.sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 8px;gap:2px}
+.sbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ph-muted)}
+.leg span{display:flex;align-items:center;gap:5px}.leg i{width:8px;height:8px;border-radius:2px}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:11px;line-height:1.25}
+.igrid span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rico{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#FFE6D8 70%);box-shadow:inset 0 0 0 1px #FBD9C6;display:flex;align-items:center;justify-content:center;color:var(--mq)}
+.hrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ph-line);font-size:13px}
+.hrow:first-of-type{border-top:0}
+.hrow .tk{width:30px;height:30px;border-radius:50%;background:var(--ph-field);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none}
+.hrow span{flex:1}.hrow small{display:block;font-size:11px;color:var(--ph-muted)}
+.hrow b{font-weight:600}
+
+/* Doshi moment card on Mashreq screens */
+.mc{background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(60,30,10,.08);padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;animation:rise .4s var(--q-out) both}
+.mc-top{display:flex;gap:12px;align-items:center}
+.mc-ic{width:52px;height:52px;flex:none}
+.mc-top b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.mc-top small{display:block;font-size:12.5px;color:var(--ph-muted);margin-top:2px;line-height:1.35}
+.mc-pg{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ph-muted)}
+.mc-pg i{display:block;height:6px;border-radius:3px;background:var(--ph-field);overflow:hidden}
+.mc-pg i u{display:block;height:100%;background:var(--mq);border-radius:3px}
+.mc-act{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.mc-act .mc-btn{margin-left:auto}
+.mc.v1{border:1px solid #F3D3C0;box-shadow:0 14px 30px -12px rgba(242,88,31,.38),0 2px 6px rgba(60,30,10,.05)}
+.mc.v2{background:linear-gradient(135deg,#FFF8F3 0%,#FFE6D7 100%);border:1px solid #FBD3BC;box-shadow:0 10px 24px -12px rgba(242,88,31,.32)}
+.mc.v2 .mc-ic{filter:drop-shadow(0 4px 8px rgba(242,88,31,.22))}
+.mc.v2 .mc-pg i{background:#fff}
+.mc-btn{border:0;background:var(--mq);color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;font-size:13.5px;font-family:var(--f-display)}
+.mc-link{border:0;background:none;color:var(--mq);font-weight:600;font-size:13px;padding:0;font-family:var(--f-display)}
+.mc-by{position:absolute;top:12px;right:14px;font-size:10px;color:#A39B95;letter-spacing:.02em}
+.mc-btn,.mc-link{white-space:nowrap}
+
+/* Doshi embedded space */
+.dzh{flex:none;display:flex;align-items:center;justify-content:space-between;padding:2px 10px 4px;border-bottom:1px solid var(--ph-line)}
+.dzh .t{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
+.dzh .t small{display:block;font-size:10.5px;color:#A39B95;font-weight:500}
+.dznav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ph-line);padding:8px 4px 22px;background:#fff;font-size:11px;color:var(--ph-muted)}
+.dznav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;font-family:var(--f-display);font-size:11px;padding:0}
+.dznav button.on{color:var(--mq);font-weight:600}
+.dznav .cnt{position:absolute;margin:-4px 0 0 18px;background:var(--mq);color:#fff;border-radius:999px;font-size:9.5px;padding:0 5px;line-height:15px}
+.rise{animation:rise .45s var(--q-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+
+/* onboarding */
+.qtop{display:flex;align-items:center;gap:8px;padding:6px 12px 0}
+.lbar{flex:1;height:6px;border-radius:3px;background:var(--ph-field);overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--mq);border-radius:3px;transition:width .4s var(--q-out)}
+.why{font-size:12.5px;color:var(--ph-muted);margin:-4px 0 2px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{position:relative;border:1px solid var(--ph-line);border-radius:12px;padding:13px 40px 13px 14px;font-size:14px;text-align:left;background:var(--ph-bg);width:100%;font-family:var(--f-display);color:var(--ph-ink);transition:border-color .15s,background .15s}
+.opt::after{content:"";position:absolute;right:14px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #D6D0CB}
+.opt.on{border-color:var(--mq);background:var(--mq-soft);font-weight:600}
+.opt.on::after{background:var(--mq);box-shadow:inset 0 0 0 4px #fff,0 0 0 1.5px var(--mq)}
+@keyframes dot{from{transform:scale(.4)}}
+.opt{overflow:hidden}
+.opt.tapfx::before{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(242,88,31,.28);animation:tap .7s ease-out forwards;pointer-events:none}
+@keyframes tap{from{transform:scale(.3);opacity:1}to{transform:scale(6);opacity:0}}
+.btn.press{transform:scale(.97);filter:brightness(.95)}
+.auto{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;cursor:pointer}
+.auto input{accent-color:#F2581F;width:16px;height:16px;margin-top:2px}
+.auto small{display:block;color:var(--muted);font-size:12px}
+.hello{font-size:13px;color:var(--mq);font-weight:600;margin:0}
+.illo{align-self:center;margin:4px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{font-size:12px;background:var(--ph-field);border-radius:999px;padding:5px 10px;color:var(--ph-muted)}
+.prep{list-style:none;margin:6px 0 0;padding:14px;border:1px solid var(--ph-line);border-radius:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.prep li{opacity:.15;animation:pin .3s forwards;display:flex;gap:8px;align-items:center}
+.prep li svg{color:var(--ok)}
+@keyframes pin{to{opacity:1}}
+
+/* My journey */
+.rstrip{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,var(--mq-soft),#FFF7F2);border:1px solid var(--mq-soft2);border-radius:14px;padding:10px 12px}
+.rstrip .rc{width:34px;height:34px;flex:none}
+.rstrip span{flex:1;font-size:12.5px;line-height:1.3}
+.rstrip span b{display:block;font-size:13.5px}
+.rstrip button{border:0;background:none;color:var(--mq);font-weight:600;font-size:12.5px;padding:0;font-family:var(--f-display);white-space:nowrap}
+.gcard{display:flex;gap:12px;align-items:center;border:1px solid var(--ph-line);border-radius:14px;padding:12px;box-shadow:0 4px 14px -8px rgba(0,0,0,.18)}
+.gcard .gi{width:42px;height:42px;border-radius:12px;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.gcard > span:last-child{flex:1;min-width:0}
+.gpb{display:block;height:6px;border-radius:3px;background:var(--ph-field);overflow:hidden;margin-top:7px}
+.gpb i{display:block;height:100%;background:var(--mq);border-radius:3px;min-width:6px;transition:width .5s var(--q-out)}
+.gcard b{display:block;font-size:15px}.gcard small{font-size:12px;color:var(--ph-muted)}
+.jpath2{display:flex;flex-direction:column;padding:2px 0}
+.jrow2{height:84px;margin-bottom:14px;display:flex;align-items:center;gap:22px;animation:jin .5s var(--emph) both;animation-delay:var(--d)}
+.jrow2.a{padding-left:18px}.jrow2.b{padding-left:62px}.jrow2.c{padding-left:106px}
+.jt{flex:1;min-width:0}
+.jt small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7A7A7A;font-weight:500}
+.jt b{display:block;font-size:15px;font-weight:500;line-height:1.3;color:#808080;margin-top:3px}
+.jrow2.cur .jt b,.jrow2.done .jt b{color:var(--ph-ink)}
+.coin{position:relative;width:76px;height:58px;border:0;background:none;padding:0;flex:none;cursor:pointer;animation:cpop .6s var(--spring) both;animation-delay:calc(var(--d) + 80ms)}
+.coin:disabled{cursor:default}
+.coin .cf{position:relative;display:block;z-index:2}
+.coin .cf svg{display:block}
+.coin .csh{position:absolute;left:14px;right:14px;bottom:-9px;height:9px;border-radius:50%;background:rgba(0,0,0,.07);filter:blur(3px);z-index:1}
+.coin.cur .cf{animation:float 2.6s ease-in-out infinite;animation-delay:calc(var(--d) + 650ms)}
+.coin.cur .csh{background:rgba(242,88,31,.28);animation:shad 2.6s ease-in-out infinite;animation-delay:calc(var(--d) + 650ms)}
+.coin .glow{position:absolute;left:-26px;right:-26px;top:-26px;bottom:-22px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,88,31,.10),rgba(242,88,31,0));z-index:0;animation:fade .6s both;animation-delay:calc(var(--d) + 300ms)}
+.coin .rp{position:absolute;left:0;top:0;width:76px;height:51px;border-radius:50%;border:1.5px solid rgba(242,88,31,.22);z-index:1;animation:ripple 2.2s ease-out infinite both;animation-delay:calc(var(--d) + 700ms)}
+.coin .rp.r2{animation-delay:calc(var(--d) + 1800ms)}
+.jbtn{height:58px;border-radius:18px;background:var(--mq);color:#fff;border:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-family:var(--f-display);font-size:17px;font-weight:600;box-shadow:0 10px 24px -12px rgba(242,88,31,.7);transition:transform .15s}
+.jbtn:active{transform:scale(.98)}
+@keyframes jin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cpop{from{transform:scale(.55)}to{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(-1px) scale(1.04)}50%{transform:translateY(-8px) scale(1.07)}}
+@keyframes shad{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.55}}
+@keyframes ripple{0%{transform:scale(1);opacity:0}15%{opacity:.6}100%{transform:scale(1.4);opacity:0}}
+.rwb{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid #FBD3BC;background:var(--mq-soft);color:var(--mq-dark);font-weight:700;font-size:14px;font-family:var(--f-display);animation:pop .6s var(--spring) .3s both;flex:none}
+.rwb{position:relative;border:0!important;width:40px!important;height:40px!important;animation:none!important;background:#FFF4EC!important}
+.rwb .rring{position:absolute;inset:0}
+.rwb svg.rc{width:24px;height:24px}
+.rwb.cmon{z-index:41;animation:cmpulse 1.6s ease-in-out infinite!important;box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px rgba(242,88,31,.35);animation:cmpulse 1.6s ease-in-out infinite}
+@keyframes cmpulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 14px rgba(242,88,31,.12)}}
+.qtop{position:relative;z-index:41}
+.cm-scrim{position:absolute;inset:0;background:rgba(20,12,8,.45);z-index:40;animation:fade .3s}
+.cm{position:absolute;right:14px;top:104px;width:236px;background:#fff;border-radius:16px;padding:14px;z-index:42;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;animation:rise .4s var(--q-out) .2s both}
+.cm::before{content:"";position:absolute;right:16px;top:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.cm b{font-size:15px}.cm p{margin:0;font-size:13px;color:var(--ph-muted);line-height:1.4}
+.cm button{align-self:flex-end;border:0;background:var(--mq);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-family:var(--f-display);font-size:13px;margin-top:4px}
+.rwrow .jt em{display:block;font-style:normal;font-size:11.5px;color:var(--ph-muted);margin-top:2px}
+.giftcoin{width:76px;height:76px;border-radius:50%;border:2px dashed #F3C3A6;background:#FFF6F0;display:flex;align-items:center;justify-content:center;flex:none;padding:0;animation:cpop .6s var(--spring) both;animation-delay:calc(var(--d) + 80ms)}
+.giftcoin svg{width:46px;height:46px;filter:grayscale(.5) opacity(.75)}
+.rwrow.won .giftcoin{border:0;background:radial-gradient(circle at 35% 30%,#FFD2B5,#FFB27A);box-shadow:0 10px 22px -10px rgba(242,88,31,.6)}
+.rwrow.won .giftcoin svg{filter:none}
+.rwrow .jt b{color:var(--mq-dark)!important}
+.wring{position:relative;width:132px;height:132px;align-self:center}
+.wring .rring{position:absolute;inset:0}
+.wring .rring circle{stroke-width:7}
+.wg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wg svg{width:70px;height:70px;animation:pop .6s var(--spring) .2s both}
+.segs{display:flex;gap:6px;justify-content:center}
+.segs i{width:30px;height:6px;border-radius:3px;background:#EDE6E1}
+.segs i.on{background:var(--mq)}
+.burst{position:relative;width:150px;height:150px;align-self:center;display:flex;align-items:center;justify-content:center}
+.burst .badge{width:110px;height:110px;background:radial-gradient(circle at 30% 30%,#FFD2B5,#FFB27A)}
+.burst .badge svg{width:70px;height:70px}
+.burst i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:2px;background:#F2581F;animation:spark 1s var(--q-out) .4s both}
+.burst i:nth-child(1){--a:0deg}.burst i:nth-child(2){--a:60deg;background:#FFB27A}.burst i:nth-child(3){--a:120deg}.burst i:nth-child(4){--a:180deg;background:#FFB27A}.burst i:nth-child(5){--a:240deg}.burst i:nth-child(6){--a:300deg;background:#FFB27A}
+@keyframes spark{from{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}to{transform:rotate(var(--a)) translateY(-74px) scale(1);opacity:0}}
+.shp{display:flex;flex-direction:column;gap:6px;background:var(--mq-soft);border-radius:12px;padding:10px 12px}
+.shp span{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mq-dark)}
+.shp i{display:block;height:6px;border-radius:3px;background:#fff;overflow:hidden}
+.shp u{display:block;height:100%;background:var(--mq);border-radius:3px}
+.scrim{position:absolute;inset:0;background:rgba(20,12,8,.42);z-index:30;animation:fade .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px 24px;display:flex;flex-direction:column;gap:10px;animation:up .34s var(--q-out)}
+.grab{width:40px;height:4px;border-radius:2px;background:#E5DED8;align-self:center;margin-bottom:4px}
+.bigg svg{width:60px;height:60px;filter:drop-shadow(0 8px 14px rgba(242,88,31,.25))}
+.sheet h3{margin:0;font-size:21px;font-weight:600}
+.sheet p{margin:0;font-size:14px;color:var(--ph-muted);line-height:1.45}
+.rwl{list-style:none;margin:4px 0 6px;padding:12px 14px;background:var(--ph-field);border-radius:14px;display:flex;flex-direction:column;gap:9px}
+.rwl li{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.rwl li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mq);flex:none}
+.badge{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFB27A,#F2581F);color:#fff;display:flex;align-items:center;justify-content:center;align-self:center;box-shadow:0 14px 30px -12px rgba(242,88,31,.7);animation:pop .6s var(--spring) both}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.1)}100%{transform:none}}
+.rchip{align-self:center;background:var(--mq-soft);color:var(--mq-dark);border-radius:999px;padding:6px 12px;font-weight:600;font-size:12.5px}
+
+/* lesson player */
+.ltop{display:flex;align-items:center;gap:8px;padding:6px 12px 0}
+.ltop .lbar i{background:var(--mq)}
+.lh{font-size:22px;font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+.lh.big{font-size:34px;line-height:1.12;color:var(--mq);font-weight:700;letter-spacing:-.01em}
+.lh.big.stmt{animation:stmt .6s var(--q-out) both}
+@keyframes stmt{from{clip-path:inset(0 0 100% 0);transform:translateY(24px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+.lp{font-size:16px;line-height:1.45;margin:0;color:var(--ph-ink)}
+.lsub{font-size:11.5px;color:var(--ph-muted);margin:-6px 0 0}
+.rv{display:flex;flex-direction:column}
+.rv div{padding:12px 0;border-bottom:1px solid var(--ph-line);opacity:0;animation:rvin .5s var(--q-out) forwards;animation-delay:calc(.3s + var(--i) * .55s)}
+.rv small{display:block;font-size:11.5px;color:var(--ph-muted)}
+.rv b{display:flex;gap:8px;font-size:14px;font-weight:500}
+.rv b::before{content:"\2192";color:var(--mq)}
+@keyframes rvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;animation:rise .5s var(--q-out) both}
+.col.a{background:#FFF4EC}.col.b{background:#EAF6EF;animation-delay:.25s}
+.col h5{margin:0 0 2px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.col h5::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mq)}
+.col.b h5::before{background:var(--ok)}
+.col span{background:#fff;border-radius:9px;padding:8px;font-size:12.5px;line-height:1.3;opacity:0;animation:rvin .4s var(--q-out) forwards;animation-delay:calc(.35s + var(--i) * .15s)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar .bt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ph-muted)}
+.bar .bt b{color:var(--ph-ink);font-weight:600}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--ph-field);margin-top:5px;overflow:hidden}
+.bar i u{display:block;height:100%;border-radius:6px;transform-origin:left;animation:grow .9s var(--q-out) both;animation-delay:calc(.2s + var(--i) * .25s)}
+@keyframes grow{from{transform:scaleX(0)}}
+.vch{position:relative;height:230px;display:flex;align-items:flex-end;gap:16px;padding:0 6px;border-bottom:1.5px solid #E6DFD9;margin-top:6px}
+.vcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vcol b{font-size:13px;font-weight:600;opacity:0;animation:rvin .4s var(--q-out) forwards;animation-delay:calc(.9s + var(--i) * .22s)}
+.vstack{width:100%;max-width:74px;display:flex;flex-direction:column;border-radius:10px 10px 0 0;overflow:hidden;transform-origin:bottom;animation:growy .9s var(--q-out) both;animation-delay:calc(.2s + var(--i) * .22s)}
+.vstack u{display:block;min-height:0}
+@keyframes growy{from{transform:scaleY(0)}}
+.vref{position:absolute;left:0;right:0;border-top:1.5px dashed #9C928B;z-index:2;animation:fade .5s 1.3s both}
+.vref span{position:absolute;left:0;top:2px;font-size:10.5px;color:#6E6660;background:#fff;padding:0 4px}
+.vlab{display:flex;gap:16px;padding:6px 6px 0}
+.vlab span{flex:1;text-align:center;font-size:12px;color:var(--ph-muted);line-height:1.3}
+.vlab em{display:block;font-style:normal;font-weight:600;color:var(--mq);font-size:12px}
+.dnw{position:relative;align-self:center;margin:4px 0}
+.dnw svg{display:block}
+.dseg{animation:dsg 1s var(--q-out) both;animation-delay:calc(.2s + var(--i) * .35s)}
+@keyframes dsg{from{stroke-dasharray:0 400}}
+.dnc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--ph-muted)}
+.dnc b{font-size:30px;color:var(--ph-ink);font-weight:600;line-height:1.1}
+.dleg2{display:flex;flex-direction:column;gap:8px}
+.dleg2 div{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:10px 12px;background:var(--ph-field);border-radius:12px}
+.dleg2 i{width:10px;height:10px;border-radius:3px}.dleg2 span{flex:1}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbox{min-height:150px;border-radius:14px;background:var(--ph-field);border:1.5px dashed transparent;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;transition:background .15s,border-color .15s}
+.sbox h5{margin:0 0 2px;font-size:12.5px;font-weight:600}
+.sbox.hot{border-color:var(--mq);background:var(--mq-soft)}
+.sbox.armed{border-color:#E9C9B6}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 0;min-height:60px;border-top:1px solid var(--ph-line)}
+.chipd{border:1px solid var(--ph-line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13px;font-family:var(--f-display);color:var(--ph-ink);box-shadow:0 2px 6px rgba(0,0,0,.05);touch-action:none;user-select:none;text-align:left;line-height:1.25;animation:rise .3s var(--q-out) both}
+.chipd{display:inline-flex;align-items:center;gap:8px;cursor:grab;transition:border-color .15s,box-shadow .15s,transform .15s}
+.chipd.held{border-color:var(--mq);box-shadow:0 8px 18px -6px rgba(242,88,31,.45);transform:translateY(-2px)}
+.grip{width:8px;height:14px;flex:none;background-image:radial-gradient(circle,#B9B1AB 1.3px,transparent 1.6px);background-size:4px 4.6px;opacity:.9}
+.chipd.placeholder{opacity:1;background:transparent;border:1.5px dashed #E2D6CE;box-shadow:none;color:transparent}
+.chipd.placeholder .grip{opacity:0}
+.chipd.just{animation:settle .32s var(--q-out)}
+@keyframes settle{0%{transform:scale(1.08);box-shadow:0 10px 22px -8px rgba(242,88,31,.45)}100%{transform:none}}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
+.sbox.armed{border-color:#EBCDBB;background:#FFF9F5}
+.sbox.hot{border-color:var(--mq);background:var(--mq-soft);transform:scale(1.02)}
+.sbox{transition:background .15s,border-color .15s,transform .15s}
+/* a lesson screen re-rendered after a tap keeps still; only the new piece moves */
+.scr.still *:not(.fb){animation:none!important}
+.scr.still .chipd.just{animation:settle .32s var(--q-out)!important}
+.chipd.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chipd.no{border-color:var(--no);background:var(--no-soft)}
+.chipd .mk{margin-left:6px;font-weight:700}
+.chipd.ok .mk{color:var(--ok)}.chipd.no .mk{color:var(--no)}
+.ghost-chip{position:fixed;z-index:9999;pointer-events:none;margin:0;transform:rotate(-2deg) scale(1.05);border-color:var(--mq)!important;box-shadow:0 16px 30px -10px rgba(60,30,10,.35);animation:none!important}
+.sval{background:var(--ph-field);border-radius:14px;padding:14px 16px 10px;text-align:center}
+.sval b{display:block;font-size:26px;font-weight:600}
+.sval input{width:100%;accent-color:#F2581F;margin:10px 0 2px}
+.sval .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mq)}
+.sval .ans{font-size:12.5px;color:var(--ph-muted);margin-top:8px}
+.copt{border:1px solid var(--ph-line);border-radius:12px;padding:13px 14px;font-size:14px;text-align:left;background:#fff;width:100%;font-family:var(--f-display);color:var(--ph-ink);transition:all .15s}
+.copt.on{border-color:var(--mq);background:var(--mq-soft)}
+.copt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.copt.no{border-color:var(--no);background:var(--no-soft)}
+.tfseg{display:flex;gap:4px}.tfseg i{flex:1;height:4px;border-radius:2px;background:var(--ph-line)}
+.tfseg i.on{background:var(--mq)}.tfseg i.ok{background:var(--ok)}.tfseg i.no{background:var(--no)}
+.tfn{font-size:11px;color:var(--ph-muted);letter-spacing:.06em;text-transform:uppercase}
+.tfc{border:1px solid var(--ph-line);border-radius:16px;min-height:130px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:500;line-height:1.35;animation:rise .35s var(--q-out) both;transition:background .2s,border-color .2s}
+.tfc small{font-size:12.5px;font-weight:600;margin-top:8px}
+.tfc.ok{background:var(--ok-soft);border-color:var(--ok)}.tfc.ok small{color:var(--ok)}
+.tfc.no{background:var(--no-soft);border-color:var(--no)}.tfc.no small{color:var(--no)}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tfb button{height:50px;border:1px solid var(--ph-line);border-radius:12px;background:#fff;font-family:var(--f-display);font-size:15px;font-weight:600}
+.tfb button:disabled{color:#BDB6B0}
+.tfr{display:flex;flex-direction:column;gap:6px}
+.tfr div{display:flex;align-items:center;gap:10px;border:1px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.3;animation:rise .35s var(--q-out) both;animation-delay:calc(var(--i) * 90ms)}
+.tfr div.no{border-color:var(--no);background:var(--no-soft)}
+.tfr span{flex:1}.tfr b{font-weight:600}
+.rem{display:flex;gap:10px;align-items:center}
+.rem .sp{width:40px;height:40px;border-radius:50%;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.rem small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ph-muted)}
+.rem b{font-size:16px;font-weight:600;line-height:1.25}
+.remi{background:var(--ph-field);border-radius:12px;padding:12px 14px 12px 16px;font-size:14px;line-height:1.4;position:relative;animation:rise .4s var(--q-out) both;animation-delay:calc(.15s + var(--i) * .12s)}
+.remi::before{content:"";position:absolute;left:8px;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--mq)}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 24px;border-radius:20px 20px 0 0;display:flex;flex-direction:column;gap:8px;z-index:20;animation:up .3s var(--q-out)}
+@keyframes up{from{transform:translateY(100%)}}
+.fb.ok{background:#E9F7EF}.fb.no{background:#FDEDEA}
+.fb .ft{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.fb .ft i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.fb.ok .ft i{background:var(--ok)}.fb.no .ft i{background:var(--no)}
+.fb p{margin:0;font-size:13.5px;line-height:1.45;color:#3B3634}
+.fb .fr{display:flex;gap:8px;margin-top:4px}
+.fb .why2{flex:none;width:84px;height:48px;border:0;border-radius:12px;background:rgba(30,158,90,.14);color:var(--ok);font-weight:600;font-family:var(--f-display)}
+.disc{font-size:11px;color:var(--ph-muted);margin:0}
+
+/* moment 4: Ask */
+.snap{background:#fff;border:1px solid var(--ph-line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 22px -14px rgba(60,30,10,.25)}
+.snap .tt{display:flex;justify-content:space-between;align-items:baseline}
+.snap .tt small{font-size:12px;color:var(--ph-muted)}
+.snap .tt b{font-size:24px;font-weight:600}
+.snap .sbar{margin:0}
+.stand{display:flex;gap:10px;align-items:flex-start;background:var(--mq-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.35}
+.stand b{color:var(--mq-dark)}
+.stand svg{flex:none;color:var(--mq);margin-top:1px}
+.bub{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.45;animation:rise .35s var(--q-out) both}
+.bub.co{align-self:flex-start;background:var(--ph-field);border-bottom-left-radius:6px}
+.bub.me{align-self:flex-end;background:var(--mq);color:#fff;border-bottom-right-radius:6px}
+.sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{white-space:nowrap;flex:none;box-shadow:0 4px 12px -6px rgba(60,30,10,.2)}
+.sugg button{border:1px solid var(--mq-soft2);background:#fff;color:var(--mq-dark);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display)}
+.gap{border:1px solid var(--ph-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff;animation:rise .4s var(--q-out) both;animation-delay:calc(var(--i) * 80ms)}
+.gap .gh{display:flex;gap:10px;align-items:flex-start}
+.gap .gh i{width:32px;height:32px;border-radius:50%;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.gap .gh b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.gap .gh small{font-size:12.5px;color:var(--ph-muted)}
+.gap .ga{display:flex;gap:8px;padding-left:42px}
+.sbtn{border:1px solid var(--ph-line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display);color:var(--ph-ink);display:inline-flex;align-items:center;gap:5px}
+.sbtn.p{border-color:var(--mq);color:var(--mq)}
+.sbtn.done{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.lab{font-size:12px;font-weight:600;color:var(--ph-muted);letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.ans{align-self:flex-start;width:100%;border:1px solid var(--ph-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;animation:rise .4s var(--q-out) both}
+.ans p{margin:0;font-size:13.5px;line-height:1.45}
+.dots10{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.dots10 i{aspect-ratio:1;border-radius:50%;background:var(--ph-field);box-shadow:inset 0 0 0 1px var(--ph-line)}
+.dots10 i.on{background:var(--mq);box-shadow:none}
+.cmp{display:flex;flex-direction:column;gap:8px}
+.cmp div small{font-size:11.5px;color:var(--ph-muted)}
+.compose{flex:none;padding:34px 14px 12px;margin-top:-40px;position:relative;z-index:3;background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.88) 18px,#fff 32px)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ph-field);border-radius:10px;padding:3px;gap:3px}
+.seg3 button{border:0;background:none;border-radius:8px;padding:7px 0;font-size:12.5px;font-weight:600;font-family:var(--f-display);color:var(--ph-muted)}
+.seg3 button.on{background:#fff;color:var(--ph-ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pwrap{display:flex;gap:14px;align-items:center}
+.pie{position:relative;flex:none}.pie svg{display:block}
+.pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:var(--ph-muted);line-height:1.2;padding:0 26px}
+.pc b{font-size:17px;color:var(--ph-ink);font-weight:600}
+.plist{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.plist div{display:grid;grid-template-columns:10px 1fr auto;gap:2px 8px;align-items:center;font-size:12.5px}
+.plist i{width:10px;height:10px;border-radius:3px;grid-row:span 2}
+.plist span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist b{font-weight:600;text-align:right}
+.plist em{grid-column:2/4;font-style:normal;font-size:11px;color:var(--ph-muted)}
+.sim .st{font-size:15px}
+.sl{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ph-muted)}
+.sl span{display:flex;justify-content:space-between}
+.sl em{font-style:normal;font-weight:600;color:var(--ph-ink)}
+.sl input{accent-color:#F2581F;width:100%}
+.simres{display:flex;gap:14px;align-items:center;background:var(--ph-field);border-radius:14px;padding:10px}
+.simnum{display:grid;grid-template-columns:1fr;gap:0;font-size:11.5px;color:var(--ph-muted)}
+.simnum b{font-size:15px;color:var(--ph-ink);font-weight:600;margin-bottom:4px}
+.simnum b.neg{color:var(--no)}.simnum b.pos{color:var(--ok)}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt2 div{background:var(--ph-field);border-radius:12px;padding:10px}
+.opt2 b{display:block;font-size:17px}.opt2 small{font-size:11.5px;color:var(--ph-muted);line-height:1.3;display:block}
+.sugg.wrap{flex-wrap:wrap;overflow:visible}
+.cpill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 12px 28px -10px rgba(60,30,10,.30),0 0 0 1px #EFE8E3}
+.compose input{flex:1;border:0;background:transparent;padding:8px 0;font-family:var(--f-display);font-size:14px;outline:0;color:var(--ph-ink)}
+.cpill button{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--mq);color:#fff;display:flex;align-items:center;justify-content:center}
+.plan{border:1px solid var(--ph-line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;animation:rise .35s var(--q-out) both;animation-delay:calc(var(--i) * 70ms)}
+.plan i{width:38px;height:38px;border-radius:12px;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.plan span{flex:1}.plan b{display:block;font-size:14px;font-weight:600}.plan small{font-size:12px;color:var(--ph-muted)}
+.plan em{font-style:normal;font-size:11px;color:var(--ph-muted)}
+.empty2{border:1.5px dashed var(--ph-line);border-radius:16px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ph-muted);font-size:13.5px}
+.build{border-radius:18px;padding:16px;background:linear-gradient(140deg,#FFF4EC,#FFE6D6);display:flex;flex-direction:column;gap:10px}
+.build b{font-size:18px;font-weight:600;line-height:1.25}
+.build p{margin:0;font-size:13px;color:#5B524C}
+
+/* reward after setup */
+.mgift{background:var(--mq-soft)!important;color:var(--mq-dark)!important;font-weight:600}
+.segs i.last{width:14px;background:#F6D9C8}
+.setcoin{width:60px;height:60px;border-radius:50%;border:2px dashed #E3D6CD;background:#FAF7F5;color:#B9AFA8;display:flex;align-items:center;justify-content:center;flex:none;padding:0;margin-left:8px;animation:cpop .6s var(--spring) both;animation-delay:calc(var(--d) + 80ms)}
+.setcoin svg{width:26px;height:26px}
+.setrow.cur .setcoin{border:0;background:var(--mq);color:#fff;box-shadow:0 10px 22px -8px rgba(242,88,31,.6);cursor:pointer}
+.setrow.done .setcoin{border:0;background:#E9E9E9;color:#fff}
+.setrow .jt em{display:block;font-style:normal;font-size:11.5px;color:var(--ph-muted);margin-top:2px}
+.setrow.cur .jt b{color:var(--ph-ink)}
+.okpill{align-self:center;display:inline-flex;align-items:center;gap:6px;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.shp span+i+span{margin-top:4px}
+
+/* proactive coach for investors */
+.nudge{flex:none;border-radius:18px;padding:14px;background:linear-gradient(140deg,#FFF6EF,#FFE6D6);border:1px solid #FBD3BC;display:flex;flex-direction:column;gap:6px}
+.nudge .nk{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--mq-dark)}
+.nudge > b{font-size:16px;font-weight:600;line-height:1.3}
+.nudge p{margin:0;font-size:13.5px;line-height:1.45;color:#4A423D}
+.nudge .nb{display:flex;align-items:center;gap:14px;margin-top:4px}
+.picks{flex:none;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px}
+.picks::-webkit-scrollbar{display:none}
+.pick{flex:none;width:168px;text-align:left;border:1px solid var(--ph-line);background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;font-family:var(--f-display);color:var(--ph-ink);box-shadow:0 8px 18px -14px rgba(60,30,10,.35)}
+.pick small{font-size:11px;color:var(--ph-muted);margin-top:4px}
+.pick b{font-size:14px;font-weight:600;line-height:1.25}
+.pick span:not(.oi){font-size:12px;color:var(--ph-muted);line-height:1.35}
+.pick em{font-style:normal;font-size:12px;font-weight:600;color:var(--mq);display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:4px}
+.pick em svg{width:14px;height:14px}
+.oi{width:34px;height:34px;border-radius:50%;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.oi svg{width:18px;height:18px}
+.oc{display:flex;gap:10px;border:1px solid var(--ph-line);border-radius:16px;padding:12px;background:#fff}
+.ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ot small{font-size:11px;color:var(--ph-muted)}
+.ot b{font-size:14.5px;font-weight:600}
+.ot p{margin:0;font-size:12.5px;color:var(--ph-muted);line-height:1.4}
+.ofit{font-size:12.5px;line-height:1.35}
+.ofit2{font-size:11.5px;color:var(--mq-dark);background:var(--mq-soft);border-radius:8px;padding:4px 8px;align-self:flex-start;margin-top:2px}
+.ob{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ans .oc{border-color:#F1EAE5}
+.qr{display:flex;flex-wrap:wrap;gap:6px}
+.qr button{border:1px solid var(--mq);background:#fff;color:var(--mq-dark);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display)}
+.sugg button.on{background:var(--mq);color:#fff;border-color:var(--mq)}
+
+/* actionable tips + single idea */
+.tips{display:flex;flex-direction:column;gap:8px;flex:none}
+.tip{flex:none;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ph-line);border-radius:14px;padding:11px 12px;background:#fff;text-align:left;width:100%;font-family:var(--f-display);color:var(--ph-ink);box-shadow:0 6px 16px -14px rgba(60,30,10,.4)}
+.tip em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mq);margin-top:5px}
+.tip em svg{width:13px;height:13px}
+.tip i{margin-top:1px;width:32px;height:32px;border-radius:50%;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.tip span{flex:1;min-width:0}.tip b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}.tip small{font-size:12px;color:var(--ph-muted);line-height:1.35;display:block}
+.mc-btn.sm{padding:8px 11px;font-size:12px;border-radius:9px;flex:none;max-width:104px;white-space:normal;line-height:1.2}
+.orow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid #F1EAE5;border-radius:14px;padding:10px;background:#fff;font-family:var(--f-display);color:var(--ph-ink)}
+.orow .ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.orow small{font-size:11px;color:var(--ph-muted)}.orow b{font-size:14px;font-weight:600}.orow .ot>span{font-size:12px;color:var(--ph-muted)}
+.orow em{font-style:normal;font-size:11.5px;color:var(--mq-dark)}
+.ogo{color:var(--mq);flex:none}
+.dhead{display:flex;gap:12px;align-items:center}
+.dhead small{font-size:12px;color:var(--ph-muted)}
+.oi.big{width:48px;height:48px}.oi.big svg{width:24px;height:24px}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.facts3 span{background:var(--ph-field);border-radius:10px;padding:8px;font-size:11.5px;line-height:1.3;text-align:center}
+.dsim{flex:none;border:1px solid #FBD3BC;background:linear-gradient(140deg,#FFF8F3,#FFEDE2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dsim .st{font-size:15px}
+.src{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mq-dark)}
+.src svg{width:15px;height:15px}
+.dres{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dsec{flex:none;border:1px solid var(--ph-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dsec .st{font-size:15px}
+.ybars{display:flex;flex-direction:column;gap:8px}
+.ybars div{display:grid;grid-template-columns:96px 1fr 62px;gap:8px;align-items:center;font-size:12px}
+.ybars span{color:var(--ph-ink);line-height:1.25}
+.ybars i{display:block;height:12px;border-radius:6px;background:#fff;overflow:hidden}
+.ybars u{display:block;height:100%;border-radius:6px;background:var(--mq);transition:width .2s}
+.ybars u.g{background:#B9AFA8}
+.ybars b{text-align:right;font-weight:600}
+.dres div{background:#fff;border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+.dres small{font-size:11px;color:var(--ph-muted)}.dres b{font-size:13.5px;font-weight:600;line-height:1.3}
+.dres i{display:block;height:6px;border-radius:3px;background:var(--ph-field);overflow:hidden;margin-top:3px}
+.dres u{display:block;height:100%;background:var(--mq);border-radius:3px;transition:width .2s}
+.dq{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.dq button{border:1px solid var(--mq-soft2);background:#fff;color:var(--mq-dark);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display);text-align:left}
+.dq button.on{background:var(--mq-soft)}
+.dq .bub{max-width:100%;margin:0}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frow2 .btn{height:46px;font-size:14px}
+
+/* lean investor home */
+.tip{align-items:center}
+.tip em{margin-top:3px}
+.pick.sm{width:132px;gap:8px}
+.pick.sm b{font-size:13.5px}
+.pick.sm em{padding-top:0}
+
+/* guidance answers, reminders, monthly plan */
+.kv3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv3 div{background:var(--ph-field);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column}
+.kv3 small,.kv3 span{font-size:11px;color:var(--ph-muted)}.kv3 b{font-size:16px;font-weight:600}
+.ask3{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--mq);padding:2px 0 2px 10px;font-size:13px}
+.ask3 b{font-size:12px;color:var(--mq-dark)}
+.way{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:var(--ph-muted)}
+.way i{width:22px;height:22px;border-radius:50%;background:var(--mq-soft);color:var(--mq-dark);font-style:normal;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.way b{display:block;color:var(--ph-ink);font-size:13.5px;font-weight:600}
+.miss{display:flex;flex-wrap:wrap;gap:6px}
+.miss button{border:1px solid var(--mq);background:#fff;color:var(--mq-dark);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{border:1px solid var(--ph-line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;font-family:var(--f-display);color:var(--ph-ink)}
+.days button.on{background:var(--mq);border-color:var(--mq);color:#fff}
+.ups{display:flex;flex-direction:column;border:1px solid var(--ph-line);border-radius:14px;padding:2px 12px;flex:none}
+.up{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ph-line)}
+.up:first-child{border-top:0}
+.ud{font-size:11px;font-weight:600;color:var(--mq-dark);background:var(--mq-soft);border-radius:8px;padding:4px 7px;min-width:58px;text-align:center;flex:none}
+.ut{flex:1;min-width:0}.ut b{display:block;font-size:13px;font-weight:600;line-height:1.3}.ut small{font-size:11.5px;color:var(--ph-muted)}
+.ubell{width:34px;height:34px;border-radius:50%;border:1px solid var(--ph-line);background:#fff;color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
+.ubell.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.resets{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.resetall{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+
+/* returns by year */
+.perfcard{gap:14px;padding:16px}
+.perfcard .days button{flex:1}
+.pbig{display:flex;flex-direction:column;gap:2px}
+.pbig small{font-size:12.5px;color:var(--ph-muted)}
+.pbig b{font-size:28px;font-weight:600;line-height:1.15}
+.pbig span{font-size:13px;font-weight:600}.pbig .pos{color:var(--ok)}.pbig .neg{color:var(--no)}
+.ych i{transition:height .35s var(--q-out)}
+.ych i.grow{animation:growy .45s var(--q-out) both}
+.psrc{margin:0;font-size:11px;line-height:1.45;color:var(--ph-muted);border-top:1px solid #F3DCCD;padding-top:10px}
+.psrc b{display:block;font-size:11.5px;color:var(--ph-ink);margin-bottom:2px}
+.pline{margin:0;font-size:13.5px;line-height:1.45}
+.pline .pos{color:var(--ok)}.pline .neg{color:var(--no)}
+.ych{display:flex;gap:8px;align-items:flex-end;background:#fff;border-radius:12px;padding:10px 10px 8px}
+.ych div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ych .yb{height:58px;display:flex;align-items:flex-end;width:100%;justify-content:center}
+.ych i{display:block;width:70%;max-width:30px;border-radius:5px 5px 0 0;background:var(--mq)}
+.ych i.neg{background:var(--no);opacity:.75}
+.ych small{font-size:10.5px;color:var(--ph-muted)}
+.yv{font-size:11px;font-weight:600}.yv.pos{color:var(--ok)}.yv.neg{color:var(--no)}
+.tline{margin:0;font-size:12px;color:var(--ph-muted)}
+
+/* what-if and drop charts */
+.sbars{position:relative;display:flex;gap:10px;align-items:flex-end;height:170px;padding:0 4px;border-bottom:1.5px solid #E6DFD9}
+.sbars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+.sbars b{font-size:12px;font-weight:600}
+.sbars i{display:block;width:70%;max-width:56px;border-radius:8px 8px 0 0;transition:height .25s var(--q-out)}
+.sbars small{font-size:10.5px;color:var(--ph-muted);text-align:center;line-height:1.2;height:24px}
+.sref{position:absolute;left:0;right:0;border-top:1.5px dashed #9C928B;z-index:2;pointer-events:none}
+.sref span{position:absolute;left:0;top:-16px;font-size:10px;color:#6E6660;background:#fff;padding:0 4px}
+.sline{margin:0;font-size:13px;line-height:1.45}
+.sline .neg{color:var(--no)}.sline .pos{color:var(--ok)}
+.sline.sm2{font-size:12.5px;color:var(--ph-muted)}
+.hint{font-size:11.5px;color:var(--ph-muted);margin-top:-6px}
+.lchart{background:var(--ph-field);border-radius:12px;padding:8px 8px 4px}
+.lx{display:flex;justify-content:space-between;font-size:10px;color:var(--ph-muted);padding:0 2px}
+
+/* autoplay finger */
+.fcur{position:absolute;left:50%;top:60%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(40,25,15,.22);border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:90;pointer-events:none;opacity:0;transition:left .65s cubic-bezier(.45,0,.2,1),top .65s cubic-bezier(.45,0,.2,1),opacity .25s,transform .12s}
+.fcur.show{opacity:1}
+.fcur.press{transform:scale(.78);background:rgba(242,88,31,.35)}
+.fcur.drag{transition:opacity .25s,transform .12s}
+
+/* shared preview: password gate and demo note */
+html.locked,html.locked body{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:1000;background:linear-gradient(150deg,#FFF7F2,#FFE9DC);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.gate-card{width:100%;max-width:380px;background:#fff;border:1px solid #F3D3C0;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -24px rgba(120,50,10,.35);font-family:var(--f-body);color:#1F1B18}
+.gate-k{font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#D4470F}
+.gate-card h2{margin:0;font-family:var(--f-display);font-size:22px;line-height:1.25;text-wrap:balance}
+.gate-card p{margin:0 0 6px;font-size:14px;color:#6E6660}
+.gate-card label{font-size:13px;font-weight:600}
+.gate-card input{height:46px;border:1px solid #E6E0DA;border-radius:12px;padding:0 14px;font-size:15px;font-family:var(--f-body);color:#1F1B18;background:#fff}
+.gate-card input:focus{outline:2px solid #F2581F;outline-offset:1px}
+.gate-err{font-size:13px;color:#D2412A}
+.gate-card button{height:48px;border:0;border-radius:12px;background:#F2581F;color:#fff;font-family:var(--f-display);font-weight:600;font-size:15px;margin-top:4px;cursor:pointer}
+.gate-card small{font-size:12px;color:#6E6660;text-align:center}
+.demo-note{background:#FFF6F0;border-color:#F3D3C0}
+.demo-note b{font-family:var(--f-display);font-size:14px;color:#D4470F}
+.demo-note p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#5B524C}
+.film-note{margin:10px 2px 0;font-size:12.5px;color:#6E6660}
+
+/* comments */
+.cmt-fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:500;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#1F1B18;color:#fff;padding:12px 18px;font-family:var(--f-display);font-weight:600;font-size:14px;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);cursor:pointer}
+.cmt-count{background:#F2581F;border-radius:999px;padding:0 7px;font-size:12px;line-height:20px}
+.cmt-panel{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:501;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#1F1B18;border:1px solid #E6E0DA;border-radius:18px;padding:16px;box-shadow:0 24px 50px -20px rgba(40,20,10,.4);display:flex;flex-direction:column;gap:10px;font-family:var(--f-body)}
+.cmt-panel[hidden]{display:none!important}
+.cmt-head{display:flex;justify-content:space-between;align-items:center}
+.cmt-head h2{margin:0;font-family:var(--f-display);font-size:17px}
+.cmt-x{border:0;background:#F6F3F0;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;color:#1F1B18}
+.cmt-where{margin:0;font-size:12.5px;color:#6E6660}.cmt-where b{color:#D4470F}
+#cmt-form{display:flex;flex-direction:column;gap:6px}
+#cmt-form label{font-size:12.5px;font-weight:600}
+#cmt-form input,#cmt-form textarea{border:1px solid #E6E0DA;border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;color:#1F1B18;background:#fff;resize:vertical}
+#cmt-form input:focus,#cmt-form textarea:focus{outline:2px solid #F2581F;outline-offset:1px}
+#cmt-send{margin-top:4px;height:42px;border:0;border-radius:10px;background:#F2581F;color:#fff;font-family:var(--f-display);font-weight:600;font-size:14px;cursor:pointer}
+#cmt-send:disabled{opacity:.6}
+.cmt-status{margin:0;font-size:12.5px;color:#1E9E5A;min-height:1em}
+.cmt-mine{border-top:1px solid #EFE8E3;padding-top:10px}
+.cmt-mine-h{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.cmt-link{border:0;background:none;color:#D4470F;font-weight:600;font-size:12.5px;cursor:pointer;padding:0}
+#cmt-list{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+#cmt-list li span{display:block}#cmt-list li small{color:#6E6660;font-size:11.5px}
+
+/* onboarding questions: full width, no balanced wrapping */
+.qh{text-wrap:wrap;font-size:21px;line-height:1.3}
+
+/* Arabic lesson: the player mirrors right to left */
+.lnote{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:8px}
+#langs button[lang=ar]{font-family:'IBM Plex Sans Arabic',sans-serif}
+.scr[dir=rtl],.scr[dir=rtl] *{font-family:'IBM Plex Sans Arabic','Outfit',system-ui,sans-serif}
+.scr[dir=rtl] .sb{direction:ltr}
+.scr[dir=rtl] .lh{line-height:1.5}
+.scr[dir=rtl] .lh.big{font-size:31px;line-height:1.4;letter-spacing:0}
+.scr[dir=rtl] .lp{line-height:1.75}
+.scr[dir=rtl] .tfn,.scr[dir=rtl] .rem small{letter-spacing:0;text-transform:none}
+.scr[dir=rtl] .tfc{line-height:1.6}
+.scr[dir=rtl] [data-a="lclose"] svg{transform:scaleX(-1)}
+.scr[dir=rtl] .copt,.scr[dir=rtl] .chipd{text-align:right}
+.scr[dir=rtl] .remi{padding:12px 16px 12px 14px;line-height:1.6}
+.scr[dir=rtl] .remi::before{left:auto;right:8px}
+.scr[dir=rtl] .rv b::before{content:"\2190"}
+.scr[dir=rtl] .bar i u{transform-origin:right}
+.scr[dir=rtl] .vref span{left:auto;right:0}
+.scr[dir=rtl] .chipd .mk{margin-left:0;margin-right:6px}
+.ghost-chip[dir=rtl]{font-family:'IBM Plex Sans Arabic',sans-serif}
+</style>
+<style>
+/* ---------- promo film ---------- */
+.film{border-radius:18px;overflow:hidden;background:#FFF7F2;box-shadow:0 20px 50px -20px rgba(120,50,10,.25);border:1px solid var(--line)}
+.stagebox{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#FFF7F2}
+.fstage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#FFF7F2;font-family:var(--f-display);color:#1F1B18}
+.fbg{position:absolute;right:-220px;top:-160px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFE7D8,#FFF1E8 60%,rgba(255,247,242,0) 72%)}
+.ftop{position:absolute;left:120px;top:70px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:32px;color:#1F1B18;z-index:2}
+.ftop span{font-size:17px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mq);border:2px solid currentColor;border-radius:99px;padding:3px 14px}
+.fdots{position:absolute;right:120px;bottom:64px;display:flex;gap:10px;z-index:2}
+.fdots i{width:12px;height:12px;border-radius:50%;background:#F1D8C9}
+.fdots i.on{background:var(--mq)}
+.fsc{position:absolute;inset:0}
+.cap{position:absolute;left:120px;top:300px;width:760px}
+.cap .n{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mq);margin-bottom:22px}
+.cap h3{font-size:78px;line-height:1.05;color:#1F1B18;margin:0;font-weight:700;letter-spacing:-.01em}
+.cap p{font-size:32px;line-height:1.35;color:#6E6660;margin:26px 0 0;font-family:var(--f-body)}
+.els{position:absolute;left:1000px;top:180px;width:760px;height:720px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.fe{background:#fff;border-radius:28px;padding:28px 32px;box-shadow:0 18px 40px rgba(120,50,10,.10);display:flex;flex-direction:column;gap:12px}
+.fe .k{font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mq)}
+.fe > b{font-size:42px;line-height:1.12;font-weight:600}
+.fe .fp{font-size:24px;color:#6E6660;font-family:var(--f-body)}
+.fbtn{align-self:flex-start;background:var(--mq);color:#fff;font-weight:600;font-size:24px;border-radius:16px;padding:14px 26px}
+.flink{font-size:24px;color:var(--mq);font-weight:600}
+.frow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fchip{font-size:26px;font-weight:600;padding:14px 24px;border-radius:99px;background:#fff;color:#1F1B18;box-shadow:0 10px 26px rgba(120,50,10,.08)}
+.fchip.o{background:var(--mq);color:#fff}
+.fopt{font-size:26px;padding:20px 24px;border:2px solid #EFE7E1;border-radius:18px;background:#fff}
+.fopt.on{border-color:var(--mq);background:var(--mq-soft);font-weight:600}
+.card-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;z-index:1}
+.card-c .sm2{font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mq)}
+.card-c .big{font-weight:700;font-size:104px;line-height:1.02;color:#1F1B18;letter-spacing:-.02em}
+.card-c .big em{font-style:normal;color:var(--mq)}
+.outs{display:flex;gap:26px;margin-top:20px}
+.outs div{background:#fff;border-radius:26px;padding:30px 34px;width:420px;text-align:left;box-shadow:0 14px 34px rgba(120,50,10,.10)}
+.outs b{display:block;font-size:38px;line-height:1.15}
+.outs span{font-size:22px;color:#6E6660;display:block;margin-top:8px;font-family:var(--f-body)}
+.scat{position:relative;width:760px;height:620px}
+.scat span{position:absolute;font-size:28px;font-weight:600;padding:16px 26px;border-radius:99px;background:#fff;color:#9C928B;box-shadow:0 10px 24px rgba(120,50,10,.07)}
+.scat .q{position:absolute;left:120px;top:560px;font-size:32px;font-weight:700;color:var(--mq);background:none;box-shadow:none;padding:0}
+.ppl{display:flex;flex-direction:column;gap:18px}
+.ppl div{display:flex;align-items:center;gap:24px;background:#fff;border-radius:26px;padding:24px 30px;box-shadow:0 14px 34px rgba(120,50,10,.08)}
+.ppl i{width:88px;height:88px;border-radius:50%;background:var(--mq-soft);color:var(--mq-dark);font-style:normal;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ppl b{display:block;font-size:38px}.ppl span{font-size:24px;color:#6E6660;font-family:var(--f-body)}
+.fpath{display:flex;flex-direction:column}
+.fpr{display:flex;align-items:center;gap:30px;height:128px}
+.fpr.b{padding-left:120px}.fpr.c{padding-left:40px}
+.fpr svg{width:150px;height:113px;flex:none}
+.fpr small{display:block;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#8E857F}
+.fpr b{font-size:32px;font-weight:600}
+.fpr.cur svg{filter:drop-shadow(0 16px 20px rgba(242,88,31,.35))}
+.fgift{width:150px;height:113px;display:flex;align-items:center;justify-content:center;flex:none}
+.fgift svg{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(242,88,31,.35))}
+.outs.two div{width:560px;padding:36px 40px}
+.outs .k2{display:block;font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mq);margin:0 0 10px}
+.outs em.op{font-style:normal;color:var(--mq);margin-right:6px}
+.fsort{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fsort div{background:#F6F3F1;border-radius:22px;min-height:180px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fsort h6{margin:0;font-size:22px}
+.fsort span{background:#fff;border-radius:14px;padding:12px 16px;font-size:22px;border:2px solid var(--ok)}
+.fsnap{display:flex;flex-direction:column;gap:16px}
+.fsnap .tot{display:flex;justify-content:space-between;align-items:baseline}
+.fsnap .tot b{font-size:52px}
+.fsbar{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:4px}
+.fstand{background:var(--mq-soft);border-radius:18px;padding:18px 22px;font-size:26px}
+.fstand b{color:var(--mq-dark)}
+.fsaved{align-self:flex-start;font-size:26px;font-weight:600;padding:14px 24px;border-radius:99px;background:var(--ok-soft);color:var(--ok);border:2px solid var(--ok)}
+.ctrl{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;font-family:var(--f-display)}
+.ctrl button.play{background:var(--mq);border-color:var(--mq);color:#fff;min-width:84px}
+.scrub{flex:1 1 220px;position:relative;height:28px;display:flex;align-items:center;cursor:pointer;min-width:0}
+.scrub .tr{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:#F1E6DF}
+.scrub .fl{position:absolute;left:0;height:6px;border-radius:3px;background:var(--mq)}
+.scrub .tk{position:absolute;top:6px;width:2px;height:16px;background:#E2CFC3}
+.ftime{font-variant-numeric:tabular-nums;font-size:13.5px;min-width:80px;text-align:right;color:var(--muted)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.fchips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+.fchips button.on{background:var(--mq);border-color:var(--mq);color:#fff}
+</style>
+
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <span class="gate-k">Doshi × Mashreq · private preview</span>
+    <h2 id="gate-h">Sign in to view the prototype</h2>
+    <p>Use the ID and password shared with the Mashreq team.</p>
+    <label for="gate-id">ID</label>
+    <input id="gate-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <label for="gate-pw">Password</label>
+    <input id="gate-pw" type="password" autocomplete="off" required>
+    <span class="gate-err" id="gate-err" hidden>That ID and password don't match. Check them and try again.</span>
+    <button type="submit">View prototype</button>
+    <small>All content is illustrative, for demo purposes only.</small>
+  </form>
+</div>
+<script>
+/* SHA-256 (fallback for browsers without crypto.subtle, e.g. a file opened locally) */
+function sha256hex(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const b=new TextEncoder().encode(str),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(n-4,l*8);dv.setUint32(n-8,Math.floor(l/0x20000000));
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Uint32Array(64),r=(x,s)=>(x>>>s)|(x<<(32-s));
+ for(let o=0;o<n;o+=64){for(let t=0;t<16;t++)w[t]=dv.getUint32(o+t*4);for(let t=16;t<64;t++){const s0=r(w[t-15],7)^r(w[t-15],18)^(w[t-15]>>>3),s1=r(w[t-2],17)^r(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0}
+  let [a,bb,c,d,e,f,g,hh]=h;for(let t=0;t<64;t++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(hh+S1+ch+K[t]+w[t])>>>0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0}
+  h=[h[0]+a,h[1]+bb,h[2]+c,h[3]+d,h[4]+e,h[5]+f,h[6]+g,h[7]+hh].map(x=>x>>>0)}
+ return h.map(x=>x.toString(16).padStart(8,'0')).join('')}
+(function(){const H='d18ab2ea641ed15bd241ffd6851edcd7728a675943ab4bd750cebc12ffc8230b',g=document.getElementById('gate'),f=document.getElementById('gate-form'),idf=document.getElementById('gate-id'),pw=document.getElementById('gate-pw'),er=document.getElementById('gate-err');
+ const open=()=>{g.hidden=true;document.documentElement.classList.remove('locked');try{sessionStorage.setItem('mq-ok','1')}catch(e){}};
+ try{if(sessionStorage.getItem('mq-ok')==='1'){open();return}}catch(e){}
+ document.documentElement.classList.add('locked');setTimeout(()=>idf.focus(),50);
+ f.addEventListener('submit',e=>{e.preventDefault();const h=sha256hex(idf.value.trim().toLowerCase()+':'+pw.value.trim());if(h===H)open();else{er.hidden=false;pw.select()}});
+})();
+</script>
+<header class="band"><div class="band-in">
+  <h1>Doshi × Mashreq<small>Investing guidance inside the Mashreq app · prototype for discussion</small></h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-film" aria-controls="p-film" aria-selected="false" data-tab="film" hidden>Promo film</button>
+    <button class="tab" role="tab" id="t-proto" aria-controls="p-proto" aria-selected="false" data-tab="proto">Prototype</button>
+  </div>
+</div></header>
+
+<section class="wrap" id="p-film" role="tabpanel" aria-labelledby="t-film">
+  <div class="film">
+    <div class="stagebox" id="stagebox"><div class="fstage" id="fstage"><div class="fbg"></div><div class="ftop" id="ftop">Doshi × Mashreq <span>Concept</span></div><div id="fscenes"></div><div class="fdots" id="fdots"></div></div></div>
+    <div class="ctrl"><button class="play" id="fplay">Play</button><button id="frestart">Restart</button><div class="scrub" id="fscrub" role="slider" aria-label="Film position" tabindex="0" aria-valuemin="0" aria-valuemax="41"><div class="tr"></div><div class="fl" id="ffill"></div></div><span class="ftime" id="ftime">0:00 / 0:41</span></div>
+    <div class="fchips" id="fchips"></div>
+  </div>
+  <p class="film-note">Concept film for discussion. All names, figures and copy are illustrative, for demo purposes only.</p>
+  <div hidden>
+  </div>
+</section>
+
+<section class="wrap" id="p-proto" role="tabpanel" aria-labelledby="t-proto" hidden>
+  <div class="proto">
+    <aside class="rail">
+      <div class="card demo-note"><b>For demo purposes only</b><p>All customers, figures, returns, products and copy in this prototype are illustrative. They are not real data, financial advice or Mashreq product terms.</p></div>
+      <div class="card"><h4>Customer moments</h4><div class="scn" id="moments"></div><label class="auto"><input type="checkbox" id="auto"><span>Autoplay demo<small>Turn on to watch a finger tap through the questions and lessons. Tap anything to take over.</small></span></label></div>
+      <div class="card"><h4>Lesson language</h4><div class="subs" id="langs"><button aria-pressed="true" data-lang="en">English</button><button aria-pressed="false" data-lang="ar" lang="ar">العربية</button></div><small class="lnote">Arabic opens the step 1 lesson, Saving vs investing, right to left, using this customer's numbers.</small></div>
+      <div class="resets"><button class="reset" id="reset">Start this moment again</button><button class="resetall" id="resetall">Reset prototype</button></div>
+    </aside>
+    <div class="stage"><div class="phone"><span class="camctl"></span><div class="screen" id="screen"></div><span class="island"></span><span class="hbar"></span></div></div>
+  </div>
+</section>
+<script>
+/* ---------- icons ---------- */
+const sv=(p,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+ back:sv('<path d="M15 5l-7 7 7 7"/>'),
+ bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',16),
+ restart:sv('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',18),
+ check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,2.6),
+ star:'<svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
+ spark:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>',
+ arrow:sv('<path d="M4 12h16M14 6l6 6-6 6"/>',22),
+ send:sv('<path d="M5 12h14M13 6l6 6-6 6"/>',18,2.4),
+ ask:sv('<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',22),
+ path:sv('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',22),
+ plan:sv('<path d="M6 3h12v18l-6-4-6 4z"/>',22),
+ save:sv('<path d="M6 3h12v18l-6-4-6 4z"/>',14,2.2),
+ book:sv('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',14,2.2),
+ pie:sv('<path d="M12 3v9h9"/><path d="M20 15.5A9 9 0 1 1 8.5 3.7"/>',18),
+ globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',18),
+ repeat:sv('<path d="M4 10a6 6 0 0 1 10-4l2 2M20 14a6 6 0 0 1-10 4l-2-2"/><path d="M16 4v4h-4M8 20v-4h4"/>',18),
+ coins:sv('<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/>',18),
+ target:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',18),
+ clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',18),
+ home:sv('<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>',20),
+ grow:sv('<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',20),
+ safe:sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',20),
+ edu:sv('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',20),
+ sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',20),
+ info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',18),
+ nOverview:sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',20,1.8),
+ nPay:sv('<path d="M4 8h14l-3-3M20 16H6l3 3"/>',20,1.8),
+ nRefer:sv('<path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5h3"/>',20,1.8),
+ nServ:sv('<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',20,1.8)
+};
+const sb=(light)=>`<div class="sb" style="color:${light?'#fff':'var(--ph-ink)'}"><span>9:41</span><svg width="62" height="12" viewBox="0 0 62 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M29 3.5a9 9 0 0 1 11 0l-1.3 1.5a7 7 0 0 0-8.4 0zM31.4 6.3a5.3 5.3 0 0 1 6.2 0l-1.3 1.5a3.3 3.3 0 0 0-3.6 0zM34.5 9l1.3 1.6L34.5 12l-1.3-1.4z"/><rect x="44" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="45.8" y="3.3" width="11" height="5.4" rx="1.2"/></svg></div>`;
+
+/* round illustrated icons, in the Mashreq app's style */
+const ILL={
+ coins:`<svg viewBox="0 0 52 52" class="mc-ic" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF1EA"/><ellipse cx="22" cy="33" rx="11" ry="4.5" fill="#E4501A"/><rect x="11" y="27" width="22" height="6" fill="#E4501A"/><ellipse cx="22" cy="27" rx="11" ry="4.5" fill="#F7853F"/><ellipse cx="31" cy="24" rx="10" ry="4" fill="#D4470F"/><rect x="21" y="16" width="20" height="8" fill="#D4470F"/><ellipse cx="31" cy="16" rx="10" ry="4" fill="#FFB27A"/><text x="31" y="18.5" text-anchor="middle" font-size="7" font-weight="700" fill="#D4470F" font-family="Outfit">AED</text></svg>`,
+ ring:`<svg viewBox="0 0 52 52" class="mc-ic" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF1EA"/><circle cx="26" cy="26" r="14" fill="none" stroke="#FBD9C6" stroke-width="5"/><circle cx="26" cy="26" r="14" fill="none" stroke="#F2581F" stroke-width="5" stroke-linecap="round" stroke-dasharray="44 88" transform="rotate(-90 26 26)"/><path d="M21 26.5l3.5 3.5 7-7" fill="none" stroke="#F2581F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ rocket:`<svg viewBox="0 0 52 52" class="mc-ic" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF1EA"/><path d="M30 12c6 1 9 4 10 10l-9 9-10-10z" fill="#F2581F"/><circle cx="32" cy="20" r="3" fill="#fff"/><path d="M21 21l-6 1-3 5 6 1zM31 31l-1 6-5 3-1-6z" fill="#FFB27A"/><path d="M18 34c-2 0-4 2-4 4 2 0 4-2 4-4z" fill="#F7853F"/></svg>`,
+ pie:`<svg viewBox="0 0 52 52" class="mc-ic" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#FFF1EA"/><circle cx="26" cy="27" r="13" fill="#FBD9C6"/><path d="M26 27V14a13 13 0 0 1 12.4 17z" fill="#F2581F"/><path d="M26 27l12.4 4A13 13 0 0 1 31 39z" fill="#FFB27A"/><circle cx="38" cy="15" r="5" fill="#fff" stroke="#F2581F" stroke-width="2"/><path d="M38 12.5v3.5" stroke="#F2581F" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="18" r="1" fill="#F2581F"/></svg>`,
+ gift:`<svg viewBox="0 0 34 34" class="rc" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#fff"/><rect x="9" y="14" width="16" height="12" rx="2" fill="#F2581F"/><rect x="8" y="11" width="18" height="5" rx="1.5" fill="#F7853F"/><rect x="15.5" y="11" width="3" height="15" fill="#FFE3D4"/><path d="M17 11c-2-4-6-4-6-1.5S15 11 17 11zM17 11c2-4 6-4 6-1.5S19 11 17 11z" fill="none" stroke="#F2581F" stroke-width="1.6"/></svg>`
+};
+
+/* ---------- personas ---------- */
+const PER=[
+ {k:'y',name:'Omar',age:24,tag:'First salary',ini:'OK',m:500,start:1000,bal:'AED 9,850.20',wealth:12000,cash:800,
+  pf:{total:2400,used:3,hold:[['Apple','AAPL',26,1,'Stock'],['NVIDIA','NVDA',24,1,'Stock'],['Tesla','TSLA',22,1,'Stock'],['S&P 500 ETF','VOO',28,0,'ETF']],tech:72,standN:'72%',standT:'of your money is in 3 US tech companies.',
+   gaps:[['coins','You\'ve used 3 of your 10 free trades this month','7 left. They reset on the 1st.','L3','Use my 7 free trades','Decide what to do with this month\'s trades'],
+         ['pie','72% is in 3 tech companies','If tech has a bad month, most of your money does too.','L4','Spread my risk','Take the 4-minute lesson, then review'],
+         ['repeat','No regular investing set up','AED 500 a month adds up over time.','L1','Invest every month','Pick a monthly amount that feels right']]}},
+ {k:'m',name:'Sara',age:36,tag:'Planning for family',ini:'SA',m:2000,start:5000,bal:'AED 18,166.40',wealth:52300,cash:3000,
+  pf:{total:18600,used:5,hold:[['Apple','AAPL',24,1,'Stock'],['Microsoft','MSFT',22,1,'Stock'],['NVIDIA','NVDA',18,1,'Stock'],['S&P 500 ETF','VOO',36,0,'ETF']],tech:64,standN:'64%',standT:'of your money is in 3 US tech companies.',
+   gaps:[['target','No goal linked yet','Linking money to school fees makes it easier to track.',null,'Invest for school fees','Set a target and a date'],
+         ['pie','64% is in 3 tech companies','If tech has a bad month, most of your money does too.','L4','Spread my risk','Take the 4-minute lesson, then review'],
+         ['globe','Nothing outside the US yet','All 4 holdings are US companies or a US fund.','L4','Look beyond the US','Learn how a global ETF works']]}},
+ {k:'o',name:'Khalid',age:54,tag:'Nearing retirement',ini:'KH',m:5000,start:20000,bal:'AED 64,210.75',wealth:410000,cash:15000,
+  pf:{total:64000,used:2,hold:[['S&P 500 ETF','VOO',38,0,'ETF'],['Apple','AAPL',20,1,'Stock'],['Microsoft','MSFT',18,1,'Stock'],['US Growth Fund','Fund',24,0,'Fund']],tech:38,standN:'91%',standT:'of your money is in US companies.',
+   gaps:[['clock','Retiring in about 10 years','Your mix is mostly growth. See how people adjust as retirement gets closer.','L2','Plan my next 10 years','Review your mix once a year'],
+         ['globe','91% is in US companies','One country\'s bad year would hit most of your money.','L4','Spread my risk','Take the 4-minute lesson, then review'],
+         ['coins','You\'ve used 2 of your 10 free trades this month','8 left. They reset on the 1st.','L3','Use my 8 free trades','Decide what to do with this month\'s trades']]}},
+ {k:'p',name:'Rania',age:41,tag:'Invests regularly',ini:'RA',m:5000,start:20000,bal:'AED 42,780.10',wealth:260000,cash:5000,
+  pf:{total:86400,used:9,hold:[['NVIDIA','NVDA',28,1,'Stock'],['Apple','AAPL',22,1,'Stock'],['Microsoft','MSFT',18,1,'Stock'],['Amazon','AMZN',14,1,'Stock'],['S&P 500 ETF','VOO',18,0,'ETF']],tech:82,standN:'82%',standT:'of your money is in 4 US tech companies.',
+   gaps:[['coins','You\'ve used 9 of your 10 free trades this month','1 left. It resets on the 1st.',2,'Plan my last free trade','Decide how to use this month\'s last trade'],
+         ['pie','82% is in 4 tech companies','If tech has a bad month, most of your money does too.',1,'Spread my risk','Take the 4-minute lesson, then review'],
+         ['globe','Nothing outside the US yet','All 5 holdings are US companies or a US fund.',0,'Look beyond the US','Learn how a global ETF works']]}}
+];
+
+/* ---------- onboarding: 3 questions per moment x persona (adapted from the journey builder sets) ---------- */
+const WHY={start:'So your journey starts with what matters to you.',before:'So we don\'t explain what you already know.',month:'So the examples use numbers that feel like yours.',safety:'Investing works best on top of a safety net.',pause:'So we can help with that first.',far:'Building money and living on it need different steps.',drop:'So we show you what ups and downs really look like.',long:'Money you need soon and money for later need different choices.',better:'So your journey covers what you want to improve.',stage:'So your journey starts at the right step.',pension:'Savings through work change what you need to build yourself.',now:'So we build on how you already invest.',swing:'So the steps match how you handle swings.',check:'So we pitch the steps at your pace.'};
+const OB={
+ 1:{intro:['Let\'s see what investing could do for you','A few quick questions, then a journey made for you.'],
+  q:[[['What should your money do?',WHY.start,['Build a safety net','Grow over time','Save for something big','Not sure yet']],['How well do you know investing?',WHY.stage,['Nothing yet','A little','A fair bit']],['Have you invested before?',WHY.before,['Never','A little','Yes, somewhere else']],['Do you have emergency savings?',WHY.safety,['Yes','Some','Not yet']],['How much can you invest a month?',WHY.month,['Under AED 500','AED 500 to 1,000','More than AED 1,000','Not sure yet']]],
+     [['What are you planning for?',WHY.start,['A home','My children\'s education','Growing our savings','Not sure yet']],['Have you invested before?',WHY.before,['Never','A little','I invest somewhere else']],['Do you have savings for emergencies first?',WHY.safety,['Yes','Some','Not yet']]],
+     [['What matters most in the next 10 years?',WHY.start,['Retiring comfortably','Income from my savings','Protecting what I\'ve built','Helping my family']],['How far away is retirement?',WHY.far,['Under 5 years','5 to 10 years','More than 10 years','I\'ve retired']],['If your investments dropped for a while, how would you feel?',WHY.drop,['I\'d want to sell','Worried, but I\'d hold on','Fine, it\'s for the long term']]]]},
+ 2:{intro:['Let\'s finish what you started','A few quick questions, then we\'ll help with whatever is holding you back.'],
+  q:[[['What made you pause?',WHY.pause,['Not sure what I\'ll get','Worried about losing money','I needed a document','Just looking']],['Have you invested before?',WHY.before,['Never','A little','I invest somewhere else']],['How much would you start with?',WHY.month,['AED 100 to 500','AED 500 to 2,000','More than AED 2,000','Not sure yet']]],
+     [['What made you stop your setup?',WHY.pause,['I wasn\'t sure what I\'d get','I\'m worried about losing money','I needed a document','I was just looking']],['What would you like to invest for?',WHY.start,['A home','My children\'s education','Growing our savings','Not sure yet']],['Have you invested before?',WHY.before,['Never','A little','Yes, somewhere else']],['Do you have emergency savings?',WHY.safety,['Yes','Some','Not yet']],['If your investments went down for a while, how would you feel?',WHY.drop,['I\'d want to sell','A bit worried, but I\'d wait','Fine, it\'s for the long term']]],
+     [['What made you pause?',WHY.pause,['Not sure what I\'ll get','Worried about losing money','I needed a document','Just looking']],['How far away is retirement?',WHY.far,['Under 5 years','5 to 10 years','More than 10 years','I\'ve retired']],['If your investments dropped for a while, how would you feel?',WHY.drop,['I\'d want to sell','Worried, but I\'d hold on','Fine, it\'s for the long term']]]]},
+ 3:{intro:['Your funds are in. Let\'s get you ready','A few quick questions before your first trade.'],
+  q:[[['What are you investing for?',WHY.start,['Growing my money','Something big in a few years','The long term','Not sure yet']],['How long could this money stay invested?',WHY.long,['Under 2 years','2 to 5 years','More than 5 years']],['Which sounds most like you?',WHY.before,['I\'ve never bought a share','I\'ve bought one or two','I know the basics']]],
+     [['What are you investing for?',WHY.start,['A home','My children\'s education','Our family\'s future','Not sure yet']],['How long could this money stay invested?',WHY.long,['Under 2 years','2 to 5 years','More than 5 years']],['How do you feel about ups and downs?',WHY.drop,['I\'d rather keep it steady','Some ups and downs are fine','Bigger swings are fine for more growth']]],
+     [['What are you investing for?',WHY.start,['Retirement','An income later','Leaving something for family','Not sure yet']],['How long could this money stay invested?',WHY.long,['Under 2 years','2 to 5 years','More than 5 years']],['Do you save for retirement through work?',WHY.pension,['Yes, a workplace pension','Yes, one of my own','Only my end-of-service benefit','No']],['Would you rather grow it or draw from it?',WHY.far,['Grow it','A bit of both','Draw an income from it']],['If your investments dropped for a while, how would you feel?',WHY.drop,['I\'d want to sell','Worried, but I\'d hold on','Fine, it\'s for the long term']]]]},
+ 4:{intro:['Build your next journey','Pick what you\'d like to get better at. We\'ll do the rest.'],
+  q:[[['What would you like to get better at?',WHY.better,['Spreading my risk','Investing every month','Knowing what I own','Planning for a goal']],['How often do you check your investments?',WHY.check,['Every day','Every week','Every month or less']],['How did you pick your first shares?',WHY.before,['Names I know','Tips from friends or social media','My own research']]],
+     [['What would you like to get better at?',WHY.better,['Spreading my risk','Investing every month','Knowing what I own','Planning for a goal']],['How often do you check your investments?',WHY.check,['Every day','Every week','Every month or less']],['Is any of this money for a set goal?',WHY.start,['School fees','A home','No set goal']]],
+     [['What would you like to get better at?',WHY.better,['Spreading my risk','Planning my income','Knowing what I own','Passing it on']],['How often do you check your investments?',WHY.check,['Every day','Every week','Every month or less']],['When might you start drawing on it?',WHY.far,['Under 5 years','5 to 10 years','Not sure yet']]],
+     [['What would you like help with next?',WHY.better,['Finding new things to invest in','Spreading my risk','Using my trades well','Planning for a goal']],['How do you invest today?',WHY.now,['Mostly single stocks','A mix of stocks and ETFs','Mostly funds and ETFs']],['How often do you check in on your investments?',WHY.check,['Every day','Every week','Every month or less']],['How do you usually pick what to buy?',WHY.before,['My own research','News and analysts','Tips from friends or social media']],['If tech dipped 20% next month, what would you do?',WHY.swing,['Sell some','Hold and wait','Buy more']]]]}
+};
+/* the goal card on the journey takes its title from the first answer */
+const GOAL={'Build a safety net':['Build your safety net','safe'],'Grow over time':['Grow your money over time','grow'],'Save for something big':['Invest for something big','target'],'A home':['Invest towards a home','home'],'My children\'s education':['Invest for your children\'s education','edu'],'Growing our savings':['Grow your family\'s savings','grow'],'Retiring comfortably':['Invest for a comfortable retirement','sun'],'Income from my savings':['Turn savings into income','coins'],'Protecting what I\'ve built':['Protect what you\'ve built','safe'],'Helping my family':['Invest for your family','home'],'Growing my money':['Grow your money','grow'],'Something big in a few years':['Invest for something big','target'],'The long term':['Invest for the long term','grow'],'Our family\'s future':['Invest for your family\'s future','home'],'Retirement':['Invest for retirement','sun'],'An income later':['Build an income for later','coins'],'Leaving something for family':['Leave something for family','home'],'Spreading my risk':['Spread your risk','pie'],'Finding new things to invest in':['Discover new opportunities','grow'],"I wasn't sure what I'd get":['See what you\'d get','info'],"I'm worried about losing money":['Invest without the worry','safe'],'I was just looking':['Get to know investing','grow'],'Using my trades well':['Use your trades well','coins'],'Investing every month':['Invest every month','repeat'],'Knowing what I own':['Know what you own','pie'],'Planning for a goal':['Plan for a goal','target'],'Planning my income':['Plan your income','coins'],'Passing it on':['Plan what you pass on','home'],"Not sure what I'll get":['See what you get','info'],'Worried about losing money':['Invest without the worry','safe'],'I needed a document':['Finish setup, ready to invest','safe'],'Just looking':['Get to know investing','grow']};
+/* journey steps: step 1 is the full lesson for the moment */
+const STEPS={1:[['L1','Saving vs investing'],['p','What a share really is'],['p','What an ETF is'],['p','Starting small'],['p','Ups and downs are normal']],
+ 2:[['L2','Is my money safe?'],['p','Why setup asks these questions'],['p','What happens after setup'],['p','What investing costs'],['p','Your first trade, step by step']],
+ 3:[['L3','Stocks or ETFs?'],['p','Placing your first trade'],['p','Riding the ups and downs'],['p','What investing costs'],['p','Make your free trades count']],
+ 4:[['L4','Don\'t put all your eggs in one basket'],['p','Investing every month'],['p','Reading your portfolio'],['p','Planning for a goal'],['p','Make your free trades count']]};
+const PV={'What an ETF is':['An ETF is a basket of many companies.','One trade buys the whole basket.','It spreads your money across them.'],
+ 'Ups and downs are normal':['Prices move every day.','A fall is only a loss if you sell.','Money you can leave for years can ride it out.'],
+ 'What happens after setup':['Your trading account opens in your name.','You add money from your Mashreq account.','Then you choose your first investment.'],
+ 'Your first trade, step by step':['Pick a stock or ETF.','Choose how much to invest, from $1.','Check the order, then confirm.'],
+ 'What a share really is':['A share is a small piece of a company.','When the company does well, your piece can be worth more.','When it struggles, your piece can be worth less.'],
+ 'Starting small':['You don\'t need a big sum to start.','Small, regular amounts build a habit.','You can add more as you get comfortable.'],
+ 'Your 10 free trades':['NEO PLUS gives you 10 free trades every month.','A trade is one buy or one sell.','They reset on the 1st, so use them or lose them.'],
+ 'Why setup asks these questions':['The questions check investing suits you.','They\'re required for every trading account.','Your answers stay with Mashreq.'],
+ 'What investing costs':['With NEO PLUS, 10 trades a month are fee-free.','Mutual funds have zero fees.','Low FX rates mean more of your money gets invested.'],
+ 'Placing your first trade':['Pick a stock or ETF and choose an amount.','Check the order before you confirm.','You can sell any time the market is open.'],
+ 'Riding the ups and downs':['Prices move every day. That\'s normal.','A fall only becomes a loss if you sell.','Time in the market smooths out bumps.'],
+ 'Make your free trades count':['Plan your trades for the month.','Buying a basket in one trade saves trades.','Unused trades don\'t carry over.'],
+ 'Investing every month':['A fixed amount each month builds a habit.','You buy more when prices are low.','It takes the guesswork out of timing.'],
+ 'Reading your portfolio':['Look at what you own, not just the total.','Check how much sits in one company or sector.','Once a year is often enough to review.'],
+ 'Planning for a goal':['Give the money a job and a date.','Further-off goals can take more ups and downs.','Move to steadier choices as the date gets close.']};
+
+/* ---------- money helpers ---------- */
+const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fv=(m,r,n)=>r?m*((Math.pow(1+r/12,n)-1)/(r/12)):m*n;
+
+/* ---------- four lessons, one player. Screen types copy the console lesson mechanics. ---------- */
+function LES(key,P){
+ const pf=P.pf;
+ if(key==='L1'){const put=P.m*120,s3=fv(P.m,.03,120),s6=fv(P.m,.06,120),mx=s6;
+  return {title:'Saving vs investing',scr:[
+  {t:'hook',h:`Your salary lands. Some of it is left over.`,p:`Here's what saving and investing would each do with ${aed(P.m)} a month.`},
+  {t:'cols',h:'Your money can do two different jobs.',a:['Saving',['Kept safe','Ready any time','Grows slowly']],b:['Investing',['Owns small parts of companies','Can rise and fall','Built for years, not weeks']],p:'Most people need both, for different things.'},
+  {t:'sort',h:'Saving or investing? Sort each one.',boxes:['Saving','Investing'],chips:[['Money for emergencies',0],['A deposit you need next year',0],['Money for 20 years from now',1],['Growing money for 10 years',1]],ok:'Money you need soon belongs in savings. Money you can leave for years can be invested.',no:'Money you need soon, like emergencies or next year\'s deposit, belongs in savings. Money for 10 or 20 years can be invested.'},
+  {t:'vbars',h:`${aed(P.m)} a month for 10 years. Where does it end up?`,cols:[['Kept as cash',put,0,'#C9C2BC'],['Saved at 3%',put,s3-put,'#F7A06C'],['Invested at 6%',put,s6-put,'#F2581F']],max:s6,fmt:n=>aed(Math.round(n/100)*100),legend:[['What you put in','#D9D3CE'],['What it earned','#F2581F']],p:'Same money in. Time does the rest. An illustration, not a forecast; investments can fall as well as rise.'},
+  {t:'slider',h:`You invest ${aed(P.m)} a month for 10 years. Roughly how much have you put in yourself?`,min:0,max:put*2,step:P.m*6,ans:put,tol:.1,fmt:aed,ok:`${aed(P.m)} × 120 months. Anything on top of that is what your money earned.`,no:`It's ${aed(put)}: ${aed(P.m)} × 120 months. Anything on top is what your money earned.`},
+  {t:'tf',h:'Judge each claim about investing.',items:[['Investing is only for people with lots of money.',false],['Saving and investing can work side by side.',true],['Investments always go up over time.',false],['Starting small still counts.',true]]},
+  {t:'remember',title:'Saving vs investing',items:['Savings are for money you need soon.','Investing is for money you can leave for years.','Starting small, regularly, still counts.']}]}}
+ if(key==='L2'){const S=P.start;
+  return {title:'Is my money safe?',scr:[
+  {t:'hook',h:'You\'re almost set up. One question stops a lot of people.',p:'What actually happens to my money once it\'s invested?'},
+  {t:'reveal',h:'Here\'s where your money sits.',items:[['Your trading account','Opened in your name, inside the Mashreq app.'],['The shares you buy','Held for you. They\'re yours, not the bank\'s.'],['Cash you haven\'t invested','Waits in your account until you choose.'],['Selling','You can sell any time the market is open.']],p:'Prices can go up and down. Where your money sits doesn\'t change that.'},
+  {t:'tf',h:'Judge each worry.',items:[['If the price drops, my money is gone for good.',false],['I can sell any time the market is open.',true],['One company\'s bad day hits every investment.',false],['Prices can fall as well as rise.',true]]},
+  {t:'vbars',h:'A fall isn\'t the end of the story.',cols:[['You invest',S,0,'#C9C2BC'],['A bad year',S*.85,0,'#F7A06C'],['3 years later',S*1.12,0,'#F2581F']],max:S*1.15,ref:S,refL:'What you put in',fmt:aed,p:'An illustration, not a forecast. Markets have recovered from falls before, but not always quickly.'},
+  {t:'choice',h:'Your investment drops 10% in a week. What has actually happened?',opts:['You\'ve lost 10% for good','It\'s a loss on paper unless you sell','Mashreq keeps the difference'],ans:1,ok:'A fall only becomes a real loss when you sell. Until then, the price can recover.',no:'It\'s a loss on paper. It only becomes real if you sell, and prices can recover.'},
+  {t:'remember',title:'Is my money safe?',items:['Your shares are held for you, in your name.','Prices move. A fall becomes a loss only if you sell.','Invest money you can leave for a while.']}]}}
+ if(key==='L3')return {title:'Stocks or ETFs?',scr:[
+  {t:'hook',h:'Your funds are in. Now: one company, or many?',p:'Most first trades are one of two things. Let\'s see which suits you.'},
+  {t:'cols',h:'Two ways to buy.',a:['A stock',['One company','Moves with that company\'s news','You pick each one']],b:['An ETF',['A basket of many companies','One trade buys them all','Spreads your risk']],p:'Both trade the same way in the Mashreq app.'},
+  {t:'slider',h:'An ETF that follows the S&P 500 holds roughly how many companies?',min:0,max:1000,step:10,ans:500,tol:.1,fmt:n=>'about '+Math.round(n),ok:'About 500 of the biggest US companies, in one trade.',no:'About 500: the biggest US companies, all in one trade.'},
+  {t:'sort',h:'Stock or ETF? Sort each one.',boxes:['Stock','ETF'],chips:[['Apple',0],['A basket of 500 US companies',1],['Tesla',0],['A global basket of 1,500 companies',1]],ok:'Single names are stocks. Baskets are ETFs.',no:'Apple and Tesla are single companies, so stocks. The baskets are ETFs.'},
+  {t:'vbars',h:'One company falls 20%. What do you lose?',cols:[['Owning just that stock',20,0,'#F2581F'],['An ETF where it\'s 2%',.4,0,'#F7A06C']],max:20,fmt:n=>'−'+(n<1?n.toFixed(1):Math.round(n))+'%',p:'If a company is 2% of an ETF, a 20% fall moves the ETF about 0.4%. A whole market can still fall together.'},
+  {t:'choice',h:'You have 10 free trades this month. Buying one ETF uses how many?',opts:['1','10','500'],ans:0,ok:'One trade, one basket. Your other 9 are still free this month.',no:'Just 1. An ETF is one trade, however many companies it holds.'},
+  {t:'remember',title:'Stocks or ETFs?',items:['A stock is one company. An ETF is a basket.','Spreading out softens one company\'s bad day.','One ETF is one trade of your 10 free trades.']}]};
+ /* L4 for investors, built on their own portfolio */
+ const drop=Math.round(pf.tech*.2);
+ return {title:'Don\'t put all your eggs in one basket',scr:[
+  {t:'hook',h:`${pf.standN} ${pf.standT}`,p:'That can work well, until that part of the market has a bad year. Let\'s look at your mix.'},
+  {t:'sort',h:'Sort what you own.',boxes:['Tech companies','Spread across sectors'],chips:pf.hold.map(h=>[h[0],h[3]?0:1]),ok:'Single tech names sit in one basket. Funds and ETFs spread across many.',no:'Your single tech names all sit in one basket. Funds and ETFs spread across many sectors.'},
+  {t:'donut',h:'Here\'s your mix.',parts:[['Tech companies',pf.tech,'#F2581F'],['Everything else',100-pf.tech,'#D9D3CE']],c:pf.tech+'%',cl:'in tech',p:'From your Mashreq portfolio today.'},
+  {t:'slider',h:'If tech fell 20%, roughly how much would your whole portfolio fall?',min:0,max:20,step:1,ans:drop,tol:0,abs:2,fmt:n=>'about '+Math.round(n)+'%',ok:`About ${drop}%: ${pf.tech}% of your money × a 20% fall.`,no:`About ${drop}%: ${pf.tech}% of your money × a 20% fall.`},
+  {t:'tf',h:'Judge each claim.',items:[['Owning a few big names means you\'re spread out.',false],['An ETF can spread across hundreds of companies.',true],['Spreading out means you can\'t lose money.',false],['Countries matter too, not just sectors.',true]]},
+  {t:'remember',title:'Don\'t put all your eggs in one basket',items:['Check how much sits in one sector or country.','ETFs and funds spread risk in a single trade.','Spreading out softens falls. It doesn\'t remove them.']}]};
+}
+/* ---------- Arabic: the step 1 lesson, right to left ---------- */
+const aedA=n=>Math.round(n).toLocaleString('en-US')+' درهم';
+const LES_AR={L1(P){const put=P.m*120,s3=fv(P.m,.03,120),s6=fv(P.m,.06,120);
+ return {title:'الادخار أم الاستثمار؟',scr:[
+  {t:'hook',h:'وصل راتبك، وبقي منه جزء.',p:`إليك ما يفعله الادخار، وما يفعله الاستثمار، بمبلغ ${aedA(P.m)} كل شهر.`},
+  {t:'cols',h:'يمكن لأموالك أن تؤدي مهمتين مختلفتين.',a:['الادخار',['في أمان','متاح في أي وقت','ينمو ببطء']],b:['الاستثمار',['تملك حصصاً صغيرة في شركات','قد يرتفع وقد ينخفض','مصمَّم لسنوات، لا لأسابيع']],p:'معظم الناس يحتاجون الاثنين، كلٌّ لغرض مختلف.'},
+  {t:'sort',h:'ادخار أم استثمار؟ صنّف كل واحد.',boxes:['ادخار','استثمار'],chips:[['مال للطوارئ',0],['دفعة مقدّمة تحتاجها العام القادم',0],['مال لما بعد 20 عاماً',1],['تنمية المال على مدى 10 سنوات',1]],ok:'المال الذي تحتاجه قريباً مكانه الادخار. والمال الذي يمكنك تركه لسنوات يمكن استثماره.',no:'المال الذي تحتاجه قريباً، مثل الطوارئ أو دفعة العام القادم، مكانه الادخار. أما مال 10 أو 20 عاماً فيمكن استثماره.'},
+  {t:'vbars',h:`${aedA(P.m)} شهرياً لمدة 10 سنوات. أين ينتهي بها المطاف؟`,cols:[['نقداً',put,0,'#C9C2BC'],['ادخار بعائد 3%',put,s3-put,'#F7A06C'],['استثمار بعائد 6%',put,s6-put,'#F2581F']],max:s6,fmt:n=>aedA(Math.round(n/100)*100),legend:[['ما وضعته','#D9D3CE'],['ما كسبته أموالك','#F2581F']],p:'المبلغ نفسه، والوقت يتكفّل بالباقي. هذا توضيح وليس توقعاً، وقد تنخفض قيمة الاستثمارات كما قد ترتفع.'},
+  {t:'slider',h:`تستثمر ${aedA(P.m)} شهرياً لمدة 10 سنوات. كم وضعت من مالك تقريباً؟`,min:0,max:put*2,step:P.m*6,ans:put,tol:.1,fmt:aedA,ok:`${aedA(P.m)} × 120 شهراً. وكل ما يزيد على ذلك هو ما كسبته أموالك.`,no:`الجواب ${aedA(put)}: أي ${aedA(P.m)} × 120 شهراً. وكل ما يزيد على ذلك هو ما كسبته أموالك.`},
+  {t:'tf',h:'احكم على كل عبارة عن الاستثمار.',items:[['الاستثمار للأثرياء فقط.',false],['يمكن للادخار والاستثمار أن يعملا جنباً إلى جنب.',true],['الاستثمارات ترتفع دائماً مع الوقت.',false],['البداية بمبلغ صغير لها قيمة أيضاً.',true]]},
+  {t:'remember',title:'الادخار أم الاستثمار؟',items:['الادخار للمال الذي تحتاجه قريباً.','الاستثمار للمال الذي يمكنك تركه لسنوات.','البداية الصغيرة المنتظمة لها قيمة.']}]}}};
+/* lesson player chrome, per language */
+const TX={en:{cont:'Continue',check:'Check answer',drag:'Drag each one into a box. Or tap it, then tap the box.',sorted:'All sorted. Check when you\'re ready.',close:'No need to be exact. Close counts.',ans:x=>`The answer is ${x}.`,of:(a,b)=>`${a} of ${b}`,right:(a,b)=>`${a} of ${b} right`,pass:'3 or more right passes.',yes:'Correct!',no:'Not quite.',its:v=>`Not quite. It's ${v?'true':'false'}.`,T:'True',F:'False',rem:'Remember this',fin:'Finish lesson',why:'Why?',back:'Back',restart:'Restart lesson',est:'Your estimate',tfok:'Claims like these are what hold first-time investors back. Now you can spot them.',tfno:'Have another look at the ones in red. Each is a common worry, not a fact.',done:'Lesson complete. Nice work.'},
+ ar:{cont:'متابعة',check:'تحقّق من الإجابة',drag:'اسحب كل عنصر إلى خانة، أو اضغط عليه ثم على الخانة.',sorted:'تم التصنيف. تحقّق عندما تكون جاهزاً.',close:'لا داعي للدقة. التقريب يكفي.',ans:x=>`الإجابة هي ${x}.`,of:(a,b)=>`${a} من ${b}`,right:(a,b)=>`${a} من ${b} إجابات صحيحة`,pass:'3 إجابات صحيحة أو أكثر للنجاح.',yes:'إجابة صحيحة!',no:'ليس تماماً.',its:v=>`ليس تماماً. العبارة ${v?'صحيحة':'خاطئة'}.`,T:'صحيح',F:'خطأ',rem:'تذكّر',fin:'إنهاء الدرس',why:'لماذا؟',back:'رجوع',restart:'إعادة الدرس',est:'تقديرك',tfok:'عبارات مثل هذه هي ما يمنع المستثمرين الجدد من البدء. الآن يمكنك تمييزها.',tfno:'ألقِ نظرة أخرى على العبارات باللون الأحمر. كلٌّ منها قلق شائع، وليس حقيقة.',done:'أحسنت، أكملت الدرس.'}};
+</script>
+<script>
+/* ---------- state ---------- */
+const MOM=[[1,'Discover',0,'Has never invested. Sees a card on Home or Wealth.'],[2,'During setup',1,'Started the trading account setup and dropped off.'],[4,'Investing',3,'Invests often. Gets ideas on what to explore next.']];
+const S0={p:0,m:1,v:'home',ar:false};
+let st,prepT=0;
+const fresh=()=>({drop:null,rem:{},sell:null,mp:null,ex:null,watch:{},sim:{m:-20,g:0},snapv:'hold',view:'mq',dz:'intro',qi:0,ans:[],sel:null,J:null,done:{},pv:null,les:null,tab:'ask',chat:[],plans:[],saved:{}});
+const P_=()=>PER[S0.p];
+const ndone=()=>Object.keys(st.done).length;
+const RWP=()=>(ndone()+(st.setup?1:0))/(NS()+1);
+const NS=()=>st.J?st.J.steps.length:4;
+const alldone=()=>!!st.J&&ndone()>=NS();
+const LOGO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6V3M5.6 8.6L3.5 6.5M18.4 8.6l2.1-2.1"/></svg>';
+
+/* ---------- Mashreq screens (theirs) ---------- */
+function mcard(){
+ const m=S0.m,J=st.J,n=ndone();
+ const X=(ic,t,d,pg,btn,lnk)=>`<div class="mc ${m<3?'v1':'v2'}"><div class="mc-top">${ic}<span><b>${t}</b><small>${d}</small></span></div>${pg?`<div class="mc-pg"><span>${pg[1]}</span><i><u style="width:${pg[0]*100}%"></u></i></div>`:''}<div class="mc-act">${lnk?`<button class="mc-link" data-a="${lnk[1]}">${lnk[0]}</button>`:''}<button class="mc-btn" data-a="${btn[1]}">${btn[0]}</button></div></div>`;
+ const lk=m===1?['Set up trading account','setup']:m===2?['Continue setup','setup']:null;
+ if(m<4&&J){if(n<NS())return X(ILL.coins,'Your investing journey',`Next: ${J.steps[n][1]}`,[n/NS(),`${NS()-n} steps left, then set up to unlock 10 free trades`],['Continue','open'],lk);
+  if(!st.setup)return X(ILL.rocket,'You\'re ready to invest','Set up your account to unlock 10 free trades.',null,[RWGO[m][0],'dosetup'],null);
+  return X(ILL.gift.replace('class="rc"','class="mc-ic"'),'You unlocked 10 free trades','Use them on US stocks & ETFs.',null,['Make my first trade','firsttrade'],null)}
+ if(m===1)return X(ILL.coins,'Your money could do more','See how investing works.',null,['Learn More','open'],lk);
+ if(m===2)return X(ILL.ring,'Almost there. Any questions?','Finish setup to unlock 10 free trades.',[.5,'Setup: step 4 of 8'],['Learn More','open'],lk);
+ if(m===3)return X(ILL.rocket,'Ready for your first trade?','Your funds are in.',null,['Learn More','open']);
+ return X(ILL.pie,'3 new ideas for your portfolio','Picked to help it grow. Ready when you are.',null,['Take a look','open']);
+}
+function mqR(){
+ const P=P_(),m=S0.m,w=m===1?S0.v:m===2?'home':'wealth';
+ const head=`<div class="mqh">${sb(true)}<div class="mqtop"><span class="mqlogo">${LOGO}mashreq</span><span class="mqic">${I.bell}</span><span class="mqav">${P.ini}</span></div><div class="mqhi">Good morning<b>${P.name}</b></div><div class="mqtabs">${['Accounts','Cards','Loans','Wealth'].map(t=>`<span class="${(w==='home'&&t==='Accounts')||(w==='wealth'&&t==='Wealth')?'on':''}">${t}</span>`).join('')}</div></div>`;
+ let body;
+ if(w==='home'){
+  body=`<div class="mcard"><div class="acc-h"><b>2 Accounts</b><a>View all</a></div><div class="acc-bal"><small>Available balance</small><b>${P.bal}</b></div><div class="acc-row"><svg class="flag" viewBox="0 0 30 30"><rect width="30" height="30" fill="#fff"/><rect width="30" height="10" fill="#00732F"/><rect y="20" width="30" height="10" fill="#000"/><rect width="9" height="30" fill="#FF0000"/></svg><span>Current Account<b>${P.bal}</b></span><small class="tiny">1234567890</small></div></div>
+  ${mcard()}
+  <div class="sect">Offers on your card</div><div class="offers"><div style="background:linear-gradient(140deg,#F7853F,#D4470F)">10% back on dining</div><div style="background:linear-gradient(140deg,#7A6A60,#3E3430)">Cinema 2 for 1</div></div>`;
+ }else{
+  const seg=m<3?[['Savings',70,'#F2581F'],['Fixed deposits',30,'#FFB27A']]:m===3?[['Savings',62,'#F2581F'],['Fixed deposits',28,'#FFB27A'],['US stocks cash',10,'#7A6A60']]:[['Savings',50,'#F2581F'],['Fixed deposits',25,'#FFB27A'],['US stocks & ETFs',25,'#7A6A60']];
+  const us=m===3?`<div class="mcard"><div class="acc-h"><b>US Stocks &amp; ETFs</b><a>Trade</a></div><div class="acc-bal"><small>Cash available · not invested yet</small><b>${usd(P.cash)}</b></div></div>`
+   :m===4?`<div class="mcard"><div class="acc-h"><b>US Stocks &amp; ETFs</b><a>Trade</a></div><div class="acc-bal"><small>Invested</small><b>${usd(P.pf.total)}</b></div><div style="margin-top:6px">${P.pf.hold.map(h=>`<div class="hrow"><span class="tk">${h[1].slice(0,4)}</span><span>${h[0]}<small>${h[4]}</small></span><b>${h[2]}%</b></div>`).join('')}</div></div>`:'';
+  body=`<div class="mcard wtot"><small>Wealth portfolio</small><b>${aed(P.wealth)}</b><div class="sbar">${seg.map(s=>`<i style="width:${s[1]}%;background:${s[2]}"></i>`).join('')}</div><div class="leg">${seg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} ${s[1]}%</span>`).join('')}</div></div>
+  ${mcard()}${us}
+  <div class="mcard"><div class="acc-h" style="margin-bottom:12px"><b>Invest</b><a>View all</a></div><div class="igrid">${[['US Stocks & ETFs',I.grow],['Mutual Funds',I.pie],['IPOs',I.spark],['Gold & Silver',I.coins]].map(x=>`<span data-a="mqx"><span class="rico">${x[1]}</span>${x[0].replace('&','&amp;')}</span>`).join('')}</div></div>`;
+ }
+ const nav=`<div class="mqnav">${[['Overview',I.nOverview],['Pay',I.nPay],['Refer & Earn',I.nRefer],['Services',I.nServ]].map((x,i)=>`<span class="${i===0?'on':''}">${x[1]}${x[0].replace('&','&amp;')}</span>`).join('')}</div>`;
+ return `<div class="scr page">${head}<div class="mqbody">${body}</div>${nav}</div>`;
+}
+
+/* ---------- Doshi space ---------- */
+const bar=(back,pct,rw,x)=>`${sb(false)}<div class="qtop">${back?`<button class="ib" data-a="${back}" aria-label="${x?'Close':'Back'}">${x?I.x:I.back}</button>`:'<span class="ib"></span>'}${pct!=null?`<div class="lbar"><i style="width:${pct}%"></i></div>`:'<span style="flex:1"></span>'}${rw?`<button class="rwb ${st.cm?'cmon':''}" data-a="reward" aria-label="10 free trades every month">${ring(RWP(),40,NS()+1)}${ILL.gift}</button>`:'<span class="ib"></span>'}</div>`;
+function hdr(){const d=st.dz,rw=!!st.J&&GAME()&&d!=='q'&&d!=='prep';
+ if(S0.m===4&&st.tab==='ask'&&st.ex)return bar('exback',null);
+ if(S0.m===4&&st.tab!=='journey')return bar('exit',null);
+ if(d==='q')return bar('qback',(st.qi+1)/(OB[S0.m].q[S0.p].length+1)*100);
+ if(d==='prep')return bar(null,100);
+ if(d==='ready'||d==='won'||d==='unlocked')return bar('tojourney',null,rw);
+ if(d==='preview')return bar('pvclose',null,rw);
+ return st.J?bar('exit',null,rw,1):bar('exit',0)}
+
+/* reward: finish every step to unlock 10 free trades */
+const GAME=()=>S0.m<4;
+const ring=(p,sz=40,N=NS(),w=3.5)=>{const c=sz/2,r=c-w/2-1,gap=N>1?14:0,seg=360/N,done=Math.round(p*N);
+ const arc=(a0,a1)=>{const rad=a=>(a-90)*Math.PI/180,x0=c+r*Math.cos(rad(a0)),y0=c+r*Math.sin(rad(a0)),x1=c+r*Math.cos(rad(a1)),y1=c+r*Math.sin(rad(a1));return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
+ return `<svg class="rring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${Array.from({length:N},(_,k)=>`<path d="${arc(k*seg+gap/2,(k+1)*seg-gap/2)}" fill="none" stroke="${k<done?'#F2581F':'#F6D9C8'}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}</svg>`};
+function wonParts(){const n=ndone(),N=NS(),left=N-n;
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,N+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">Step ${n} done!</h2><p class="sm rise" style="--i:4">${left} more ${left===1?'step':'steps'}, then set up your account to unlock <b style="color:var(--mq-dark)">10 free trades</b>.</p><div class="segs rise" style="--i:5">${Array.from({length:N+1},(_,i)=>`<i class="${i<n?'on':''} ${i===N?'last':''}"></i>`).join('')}</div></div>`,
+  foot:`<button class="btn" data-a="tojourney">Continue journey</button>`}}
+const cmR=()=>`<div class="cm-scrim" data-a="cmx"></div><div class="cm" role="dialog" aria-label="Your reward"><b>Your reward: 10 free trades</b><p>Your ${NS()} steps help you feel ready. Set up your trading account after, and your 10 free trades unlock.</p><button data-a="cmx">Got it</button></div>`;
+const RWGO={1:['Set up trading account','Opens Mashreq\'s trading account setup.'],2:['Finish setup','Opens Mashreq\'s trading account setup.'],3:['Choose my first trade','Opens Mashreq\'s US Stocks & ETFs.'],4:['Go to US Stocks & ETFs','Opens Mashreq\'s US Stocks & ETFs.']};
+const sheetR=()=>{const g=RWGO[S0.m],n=ndone(),N=NS(),ready=alldone(),won=!!st.setup;return `<div class="scrim" data-a="sheetx"></div><div class="sheet" role="dialog" aria-label="10 free trades every month"><span class="grab"></span><span class="bigg">${ILL.gift}</span><h3>${won?'You unlocked 10 free trades':'Unlock 10 free trades'}</h3><p>${won?'Buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.':'Your steps help you feel ready. Setting up your trading account unlocks the trades: buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.'}</p><div class="shp"><span><b>Your ${N} steps</b>${n>=N?'Done':`${n} of ${N}`}</span><i><u style="width:${n/N*100}%"></u></i><span><b>Trading account</b>${won?'Set up':'Not set up yet'}</span></div><ul class="rwl"><li>1 trade is 1 buy or 1 sell</li><li>Resets on the 1st of every month</li></ul>${won?'<button class="btn" data-a="firsttrade">Make my first trade</button>':ready?`<button class="btn" data-a="dosetup">${g[0]}</button>`:'<button class="btn" data-a="sheetx">Keep going</button>'}</div>`};
+const coinSvg=s=>{const C={lock:['#E5E5E5','#A6A6A6','#F6F6F6','#C8C8C8'],cur:['#FFCBB3','#F2581F','#FFF4EE','#F2581F'],done:['#E9E9E9','#B4B4B4','#F7F7F7','#BDBDBD']}[s];return `<svg viewBox="0 0 80 60" width="76" height="57" aria-hidden="true"><ellipse cx="40" cy="33.5" rx="38" ry="25" fill="${C[1]}"/><rect x="2" y="26" width="76" height="7.5" fill="${C[1]}"/><ellipse cx="40" cy="26" rx="38" ry="25" fill="${C[0]}"/><ellipse cx="40" cy="26" rx="26" ry="17" fill="${C[2]}"/><ellipse cx="40" cy="26" rx="19" ry="12.5" fill="${C[3]}"/>${s==='done'?'<path d="M32.5 26.5l5 3.8 10-7.6" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>':'<rect x="31" y="23.6" width="18" height="4.8" rx="2.4" fill="#fff"/><rect x="37.6" y="19.4" width="4.8" height="13.2" rx="2.4" fill="#fff"/>'}</svg>`};
+const BIGCOINS=`<svg class="illo" width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="100" rx="58" ry="7" fill="#F3E6DD"/><g><ellipse cx="55" cy="84" rx="30" ry="11" fill="#E4501A"/><rect x="25" y="70" width="60" height="14" fill="#E4501A"/><ellipse cx="55" cy="70" rx="30" ry="11" fill="#F7853F"/><ellipse cx="55" cy="70" rx="19" ry="6.5" fill="#FFB27A"/></g><g><ellipse cx="96" cy="66" rx="28" ry="10" fill="#D4470F"/><rect x="68" y="40" width="56" height="26" fill="#D4470F"/><ellipse cx="96" cy="40" rx="28" ry="10" fill="#FF9A5C"/><ellipse cx="96" cy="40" rx="17" ry="6" fill="#FFD2B5"/></g><path d="M112 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F2581F"/><path d="M34 34l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#FFB27A"/></svg>`;
+function qParts(){
+ const P=P_(),Q=OB[S0.m],qs=Q.q[S0.p];
+ if(st.dz==='intro')return {body:`<div class="body cen"><p class="hello rise">Hi ${P.name},</p><h2 class="h1 rise" style="--i:1">${Q.intro[0]}</h2><p class="sm rise" style="--i:2">${Q.intro[1]}</p><div class="rise" style="--i:3;display:flex;justify-content:center">${BIGCOINS}</div><div class="meta rise" style="--i:4"><span>5 quick questions</span><span>About a minute</span>${S0.m<4?'<span class="mgift">10 free trades once you\'re set up</span>':''}</div></div>`,foot:`<button class="btn" data-a="qstart">Let's go</button>`};
+ if(st.dz==='q'){const q=qs[st.qi];
+  return {body:`<div class="body" style="padding-top:22px"><h2 class="h1 qh rise">${q[0]}</h2><p class="why rise" style="--i:1">${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button class="opt rise ${st.sel===j?'on':''}" style="--i:${j+2}" data-o="${j}">${o}</button>`).join('')}</div></div>`,
+   foot:`<button class="btn" data-a="qnext" ${st.sel==null?'disabled':''}>Continue</button>`}}
+ /* prep */
+ clearTimeout(prepT);prepT=setTimeout(()=>{if(st.dz==='prep'){st.dz='journey';render()}},1900);
+ return {body:`<div class="body cen"><div style="display:flex;justify-content:center">${BIGCOINS}</div><h2 class="h1">Building your journey</h2><p class="sm">We'll turn what you told us into a few short steps.</p><ul class="prep">${['Reading your answers','Picking your steps',S0.m<4?'Adding your 10 free trades reward':'Matching it to your portfolio'].map((t,i)=>`<li style="animation-delay:${.2+i*.5}s">${I.check}${t}</li>`).join('')}</ul></div>`,foot:''};
+}
+function buildJourney(){const a=st.ans,qs=OB[S0.m].q[S0.p],first=qs[0][2][a[0]];
+ st.J={goal:GOAL[first]||['Get started with investing','grow'],steps:STEPS[S0.m]};st.done={};st.cm=GAME()}
+function jParts(){
+ const P=P_(),J=st.J,n=ndone(),m=S0.m;
+ const strip=m<4?`<div class="rstrip rise">${ILL.gift}<span><b>10 free trades every month</b>Your NEO PLUS benefit in US stocks &amp; ETFs</span><button data-a="neo">Learn More</button></div>`
+  :`<div class="rstrip rise">${ILL.gift}<span><b>${P.pf.used} of 10 free trades used</b>This month · they reset on the 1st</span></div>`;
+ const rows=J.steps.map((s,k)=>{const stt=st.done[k]?'done':k===n?'cur':'lock',pos=['a','b','c','b'][k%4];
+  const txt=`<span class="jt"><small>Step ${k+1}</small><b>${s[1]}</b></span>`;
+  const btn=`<button class="coin ${stt}" ${stt==='lock'?'disabled':''} data-a="step" data-s="${k}" aria-label="Step ${k+1}: ${s[1]}">${stt==='cur'?'<span class="glow"></span><span class="rp"></span><span class="rp r2"></span>':''}<span class="cf">${coinSvg(stt)}</span><span class="csh"></span></button>`;
+  return `<div class="jrow2 ${pos} ${stt}" style="--d:${k*120}ms">${btn+txt}</div>`}).join('')+(GAME()?`<div class="jrow2 c setrow ${st.setup?'done':alldone()?'cur':'lock'}" style="--d:${J.steps.length*120}ms"><button class="setcoin" data-a="dosetup" ${alldone()&&!st.setup?'':'disabled'} aria-label="Set up your trading account">${st.setup?I.check:I.safe}</button><span class="jt"><small>Last step</small><b>Set up your trading account</b><em>${st.setup?'Done':'Inside the Mashreq app'}</em></span></div><div class="jrow2 a rwrow ${st.setup?'won':''}" style="--d:${(J.steps.length+1)*120}ms"><button class="giftcoin" data-a="reward" aria-label="Reward: 10 free trades">${ILL.gift}</button><span class="jt"><small>Reward</small><b>10 free trades</b><em>${st.setup?'Unlocked':'Unlocks when your account is set up'}</em></span></div>`:'');
+ const body=`<div class="body" style="padding-top:12px"><div class="rise" style="--i:1"><p class="tiny" style="margin:2px 0 6px">${n?'Welcome back':'Based on what you told us'}</p><div class="gcard"><span class="gi">${I[J.goal[1]]||I.grow}</span><span><b>${J.goal[0]}</b><small>${NS()} steps</small><span class="gpb"><i style="width:${n/NS()*100}%"></i></span></span></div></div><div class="jpath2">${rows}</div></div>`;
+ const foot=n<NS()?`<button class="btn" data-a="step" data-s="${n}">${n?'Continue to step '+(n+1):'Start step 1'}</button>`
+  :m<4?(st.setup?`<button class="btn" data-a="firsttrade">Make my first trade</button>`:`<button class="btn" data-a="dosetup">${RWGO[m][0]}</button>`):`<button class="btn" data-a="rebuild">Build another journey</button>`;
+ return {body,foot};
+}
+function pvParts(){const k=st.pv,t=st.J.steps[k][1],pts=PV[t]||[];
+ return {body:`<div class="body"><p class="tiny" style="text-transform:uppercase;letter-spacing:.06em;color:var(--mq);font-weight:600">Step ${k+1} of ${NS()}</p><p class="lh big stmt">${t}</p>${pts.map((x,i)=>`<div class="remi" style="--i:${i}">${x}</div>`).join('')}<p class="tiny rise" style="--i:5">In the full version, this is an interactive lesson like step 1.</p></div>`,
+  foot:`<button class="btn" data-a="pvdone">Complete step</button>`}}
+function readyParts(){const g=RWGO[S0.m];
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,NS()+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">You're ready to invest</h2><p class="sm rise" style="--i:4">All ${NS()} steps done. One last thing: set up your trading account, and your <b style="color:var(--mq-dark)">10 free trades</b> unlock.</p><span class="rchip rise" style="--i:5">About 5 minutes in the Mashreq app</span></div>`,
+  foot:`<button class="btn" data-a="dosetup">${g[0]}</button><button class="btn ghost" data-a="tojourney">Back to my journey</button>`}}
+function unlockedParts(){
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="burst"><i></i><i></i><i></i><i></i><i></i><i></i><span class="badge">${ILL.gift}</span></span><span class="okpill rise" style="--i:2">${I.check} Trading account set up</span><h2 class="h1 rise" style="--i:3">You unlocked 10 free trades!</h2><p class="sm rise" style="--i:4">Buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.</p><span class="rchip rise" style="--i:5">NEO PLUS · every month</span></div>`,
+  foot:`<button class="btn" data-a="firsttrade">Make my first trade</button><button class="btn ghost" data-a="tojourney">Back to my journey</button>`}}
+
+/* moment 4: Ask */
+const SUGG=[['Find new opportunities for me','explore'],['Which sectors am I missing?','missing'],['Put my $5,000 cash to work','cash'],['Protect my $70,800 in tech','outside'],['Plan my monthly investing','plan'],['Should I sell Apple?',3]];
+/* what Mashreq offers beyond US stocks. Ideas to explore, never advice. Facts are illustrative for the demo */
+const OPP=[
+ {id:'glob',src:'MSCI ACWI index',r:[19,-18,22,18,22],comp:[['US',62],['Europe',15],['Emerging markets',10],['Japan',6],['Other',7]],y:-18,cat:'Global ETF',ic:'globe',name:'Global All-World ETF',what:'Thousands of companies across 40+ countries.',why:'Adds the rest of the world to your US-only mix.',t:25,f:['About 3,600 companies','40+ countries','Uses 1 free trade'],qa:[['How much of it is US?','About 60% is US companies. The rest spans Europe, Japan, the UK and emerging markets.'],['Does it overlap with what I own?','Partly. It holds Apple, NVIDIA and Microsoft too, but as a much smaller slice than today.']]},
+ {id:'em',src:'MSCI Emerging Markets index',r:[-3,-20,10,8,30],comp:[['China',25],['India',20],['Taiwan',18],['Korea',10],['Other',27]],y:-20,cat:'Global ETF',ic:'globe',name:'Emerging Markets ETF',what:'Companies in fast-growing economies like India and Brazil.',why:'Growth that doesn\'t hang on the US.',t:22,f:['About 1,400 companies','24 countries','Uses 1 free trade'],qa:[['Is it riskier?','It can swing more than US shares, so it suits money you can leave for years.'],['Does it overlap with what I own?','No. None of your holdings are in emerging markets.']]},
+ {id:'gold',src:'gold price (LBMA)',r:[-4,0,13,27,64],comp:[['Gold',80],['Silver',20]],y:0,cat:'Commodities',ic:'coins',name:'Gold & Silver Edge',what:'Gold and silver, held through your Mashreq account.',why:'Often moves differently from shares like yours.',t:0,f:['Tracks gold and silver prices','Held in your Mashreq account','Buy any amount'],qa:[['How does gold behave when tech falls?','Often, not always, it holds up. In 2022, when US tech fell about a third, gold ended roughly flat. Past moves don\'t predict the future.'],['How would I sell it later?','The same way you buy: pick an amount in the Mashreq app, and the money lands back in your account.']]},
+ {id:'hc',src:'S&P 500 Health Care sector',r:[26,-2,2,2,14],comp:[['Pharma',45],['Medical devices',25],['Biotech',15],['Health services',15]],y:-2,cat:'Theme ETF',ic:'safe',name:'Healthcare ETF',what:'Drug makers, hospitals and medical technology.',why:'A sector you don\'t own yet.',t:0,f:['About 60 companies','Pharma, hospitals, devices','Uses 1 free trade'],qa:[['Why healthcare?','People need healthcare in good times and bad, so it has often moved differently from tech.'],['Does it overlap with my stocks?','No. None of your current holdings are healthcare companies.']]},
+ {id:'clean',src:'S&P Global Clean Energy index',r:[-24,-5,-20,-26,45],comp:[['Solar',40],['Wind',25],['Batteries',20],['Other',15]],y:-5,cat:'Theme ETF',ic:'sun',name:'Clean Energy ETF',what:'Solar, wind and battery companies.',why:'A long-term theme outside big tech.',t:10,f:['About 100 companies','Solar, wind, batteries','Uses 1 free trade'],qa:[['Is it volatile?','Yes, themes like this can swing a lot. Many people keep them to a small slice.'],['Does it overlap with my stocks?','Very little. A few holdings are tech-adjacent.']]},
+ {id:'div',src:'Dow Jones US Dividend 100 index',r:[30,-3,5,12,4],comp:[['Consumer',25],['Financials',20],['Industrials',20],['Energy',15],['Other',20]],y:-3,cat:'Income ETF',ic:'coins',name:'Dividend Income ETF',what:'Established companies that pay regular dividends.',why:'Steadier, with income along the way.',t:8,f:['About 100 companies','Pays out every quarter','Uses 1 free trade'],qa:[['How much income could it pay?','Recently around 3% a year, paid every quarter. Payouts can change.'],['Does it overlap with my stocks?','A little. It holds some large US companies, but few in tech.']]},
+ {id:'uae',src:'FTSE ADX General index',r:[68,20,-6,-2,6],comp:[['Banks',40],['Property',20],['Telecoms',15],['Energy',15],['Other',10]],y:10,cat:'UAE equities',ic:'home',name:'UAE Equities',what:'Companies listed on ADX and DFM.',why:'Invest closer to home, in AED.',t:3,f:['Listed on ADX and DFM','Trades in AED','Through Mashreq UAE equities'],qa:[['Which companies?','Banks, property, telecoms and energy companies listed in the UAE.'],['Does it overlap with my stocks?','No. All your holdings are US companies.']]},
+ {id:'ipo',comp:null,y:null,cat:'IPOs',ic:'spark',name:'Upcoming IPOs',what:'New listings you can subscribe to through Mashreq.',why:'Be early on new companies.',t:0,f:['New UAE listings','Subscribe in the app','Allocation not guaranteed'],qa:[['How do IPOs work?','You apply for shares before the listing. If it\'s popular, you may get fewer than you asked for.'],['Is it risky?','New companies can swing a lot in their first months.']]}];
+const WANTS=[['Steady growth','steady',['div','glob']],['Something outside tech','outside',['hc','gold','glob']],['A theme I believe in','theme',['clean','hc']],['Protection when markets fall','protect',['gold','div']],['Closer to home','home',['uae','ipo']]];
+const oget=id=>OPP.find(o=>o.id===id);
+/* how an amount would have moved in 2022, when US tech fell about a third. Illustrative figures for the concept */
+const YRS=[2021,2022,2023,2024,2025],TECHR=[27,-33,54,25,21];
+/* compact idea row: tap to open the idea on its own */
+function optCard(o){
+ return `<button class="orow" data-a="ex" data-x="${o.id}"><span class="oi">${I[o.ic]}</span><span class="ot"><small>${o.cat}</small><b>${o.name}</b><span>${o.why}</span><em>Explore this</em></span><span class="ogo">${I.send}</span></button>`}
+const PALL=['#F2581F','#F7853F','#FFB27A','#FFD9C2','#B9AFA8'];
+const PIE=['#F2581F','#F7853F','#FFB27A','#FFD9C2','#7A6A60','#B9AFA8'];
+/* donut from [label,pct,color] parts */
+function pie(parts,sz,ctr,ctrL){const r=sz/2-12,C=2*Math.PI*r;let off=0;
+ return `<div class="pie" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#F3EEEA" stroke-width="20"/>${parts.map(p=>{const len=Math.max(0,p[1]/100*C-2);const el=`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${p[2]}" stroke-width="20" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`;off+=p[1]/100*C;return el}).join('')}</svg><span class="pc"><b>${ctr}</b>${ctrL}</span></div>`}
+function snapView(v){const pf=P_().pf;
+ let parts;
+ if(v==='sector')parts=[['Tech',pf.tech,'#F2581F'],['Everything else',100-pf.tech,'#B9AFA8']];
+ else if(v==='type'){const t={Stock:0,ETF:0,Fund:0};pf.hold.forEach(h=>t[h[4]]+=h[2]);parts=[['Single stocks',t.Stock,'#F2581F'],['ETFs',t.ETF,'#FFB27A'],['Funds',t.Fund,'#7A6A60']].filter(p=>p[1])}
+ else parts=pf.hold.map((h,i)=>[h[0],h[2],PIE[i]]);
+ return `${pie(parts,150,usd(pf.total),'US Stocks &amp; ETFs')}<div class="plist">${parts.map(p=>`<div><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${p[1]}%</b><em>${usd(pf.total*p[1]/100)}</em></div>`).join('')}</div>`}
+function askParts(){
+ if(st.ex)return exParts();
+ const P=P_(),pf=P.pf,T=pf.total,hit=T*pf.tech/100*.2,nv=pf.hold[0];
+ const tips=[['coins',`${usd(P.cash)} is sitting uninvested`,'Put it to work','cash'],
+  ['pie',`${nv[0]} is ${nv[2]}% of your money`,'See the risk','nvda'],
+  ['clock',`${10-pf.used} free trade left this month`,'Use it before the 1st','trades']];
+ const tipsH=`<div class="lab">Things to look out for</div><div class="tips">${tips.map((t,k)=>`<button class="tip rise" style="--i:${k}" data-a="tip" data-x="${t[3]}"><i>${I[t[0]]}</i><span><b>${t[1]}</b><em>${t[2]} ${I.send}</em></span></button>`).join('')}</div>`;
+ const up=[['r-reset','Your free trades reset','1 Dec','10 new trades to use','Free trades reset'],['r-ipo','A UAE IPO opens for subscription','3 Dec','You looked at IPOs','IPO opens'],['r-nvda','NVIDIA reports results','Next week','28% of your money','NVIDIA results']];
+ const upH=`<div class="lab">Coming up</div><div class="ups">${up.map(u=>`<div class="up"><span class="ud">${u[2]}</span><span class="ut"><b>${u[1]}</b><small>${u[3]}</small></span><button class="ubell ${st.rem[u[0]]?'on':''}" data-a="remind" data-x="${u[0]}" data-t="${u[1]} · ${u[2]}" data-k="${u[4]}" aria-label="Remind me">${st.rem[u[0]]?I.check:I.bell}</button></div>`).join('')}</div>`;
+ const picks=`<div class="lab">Explore other sectors</div><div class="picks">${['gold','glob','hc','clean','uae'].map((id,k)=>{const o=oget(id);return `<button class="pick sm rise" style="--i:${k+3}" data-a="ex" data-x="${id}"><span class="oi">${I[o.ic]}</span><b>${o.name}</b><em>Explore ${I.send}</em></button>`}).join('')}</div>`;
+ const thread=st.chat.map(c=>`<div class="bub me">${c.q}</div>${c.html}`).join('');
+ const asked=st.chat.filter(c=>c.ci!=null).map(c=>c.ci);
+ st.left=SUGG.map((s,i)=>[s[0],i]).filter(x=>!asked.includes(x[1]));
+ const body=`<div class="body" id="askbody" style="padding-top:14px;padding-bottom:30px"><p class="hello">Hi ${P.name}</p><h2 class="h1" style="font-size:20px;margin-top:-6px">Your next moves</h2>${tipsH}${picks}<div class="bub co">Ask me anything about your money.</div>${thread}</div>`;
+ return {body,foot:null,compose:true};
+}
+/* one idea on its own: what you'd own, how it has behaved, ask about it, then act */
+/* grow amount a through the last per years of returns */
+function grow(a,rs,per){return rs.slice(-per).reduce((v,r)=>v*(1+r/100),a)}
+function perf(o,a,per){if(!o.r)return null;const v=grow(a,o.r,per),t=grow(a,TECHR,per);return {v,t,pct:Math.round((v/a-1)*100),tpct:Math.round((t/a-1)*100)}}
+function perfHTML(o,a,per){const p=perf(o,a,per),yrs=YRS.slice(-per),rs=o.r.slice(-per),mx=Math.max(...o.r.map(Math.abs),1),ago=per===1?'A year ago':per+' years ago';
+ return `<div class="pbig"><small>${ago}, ${usd(a)} would now be about</small><b>${usd(p.v)}</b><span class="${p.pct<0?'neg':'pos'}">${p.pct>0?'+':''}${p.pct}% in ${per} year${per>1?'s':''}</span></div>
+ <div class="ych">${rs.map((r,i)=>`<div><span class="yv ${r<0?'neg':'pos'}">${r>0?'+':''}${r}%</span><span class="yb"><i class="${r<0?'neg':''}" style="height:${Math.max(3,Math.abs(r)/mx*56)}px"></i></span><small>${yrs[i]}</small></div>`).join('')}</div>
+ <p class="tline">Same ${usd(a)} in US tech (Nasdaq-100): about ${usd(p.t)}, ${p.tpct>0?'+':''}${p.tpct}%</p>`}
+function exParts(){const o=oget(st.ex.x),P=P_(),a=st.ex.a,q=st.ex.q;
+ const comp=o.comp?`<div class="dsec"><b class="st">What you'd own</b><div class="pwrap">${pie(o.comp.map((c,i)=>[c[0],c[1],PALL[i]]),112,o.comp[0][1]+'%',o.comp[0][0])}<div class="plist">${o.comp.map((c,i)=>`<div><i style="background:${PALL[i]}"></i><span>${c[0]}</span><b>${c[1]}%</b></div>`).join('')}</div></div></div>`:'';
+ const per=st.ex.per||5;
+ const beh=o.r?`<div class="dsim perfcard"><b class="st">How your money would have done</b>
+  <div class="days" id="pers">${[1,3,5].map(n=>`<button class="${per===n?'on':''}" data-a="per" data-x="${n}">Past ${n} year${n>1?'s':''}</button>`).join('')}</div>
+  <label class="sl"><span>Amount<em id="da">${usd(a)}</em></span><input type="range" min="500" max="${P.cash}" step="250" value="${a}" data-dsim="a" aria-label="Amount"></label>
+  <div id="perf">${perfHTML(o,a,per)}</div>
+  <p class="psrc"><b>Where this comes from</b>Yearly returns of the ${o.src}, rounded to the nearest percent. We grow your amount by each year's return in turn. Fees, currency moves and taxes aren't included. Illustrative, and past performance isn't a guide to the future.</p></div>`:`<div class="dsim"><b class="st">Before you apply</b><p class="sm">Each listing has its own dates and minimums. Mashreq shows them before you subscribe.</p></div>`;
+ return {body:`<div class="body" style="padding-top:10px">
+ <div class="dhead"><span class="oi big">${I[o.ic]}</span><span><small>${o.cat}</small><h2 class="h1">${o.name}</h2></span></div>
+ <p class="sm" style="margin-top:-4px">${o.what} ${o.why}</p>
+ <div class="facts3">${o.f.map(x=>`<span>${x}</span>`).join('')}</div>
+ ${comp}${beh}
+ <div class="lab">Ask about it</div><div class="dq">${o.qa.map((x,k)=>`<button class="${q===k?'on':''}" data-a="dq" data-x="${k}">${x[0]}</button>${q===k?`<p class="bub co">${x[1]}</p>`:''}`).join('')}</div>
+ </div>`,
+ foot:`<div class="frow2"><button class="btn sec" data-a="wsave" data-x="${o.id}">${st.watch[o.id]?'Tracking':'Keep track'}</button><button class="btn" data-a="addplan" data-x="${o.id}">${st.saved['p-'+o.id]?'Added to plan':'Add '+usd(a)+' to plan'}</button></div>`}}
+/* the what-if simulator: tech move + money added to a global ETF (about 25% tech) */
+function simCalc(){const pf=P_().pf,T=pf.total,tech=T*pf.tech/100,oth=T-tech,s=st.sim;
+ const tech1=tech*(1+s.m/100),after=tech1+oth,chg=after-T,need=Math.max(0,T-after),withNew=after+s.g,techShare=(tech1+.25*s.g)/withNew*100;
+ return {T,after,chg,need,withNew,share0:pf.tech,share:techShare}}
+/* three bars: today, after the move, after adding new money, against a dashed line at today's value */
+function simBars(c){const mx=Math.max(c.T,c.after,c.withNew)*1.08,H=120,h=v=>Math.max(4,v/mx*H);
+ const cols=[['Today',c.T,'#B9AFA8'],['After the move',c.after,c.chg<0?'#E8806A':'#7FC4A0'],['With new money',c.withNew,'#F2581F']];
+ return `<div class="sbars"><div class="sref" style="bottom:${h(c.T)+22}px"><span>Today ${usd(c.T)}</span></div>${cols.map(x=>`<div><b>${usd(x[1])}</b><i style="height:${h(x[1])}px;background:${x[2]}"></i><small>${x[0]}</small></div>`).join('')}</div>`}
+function simRes(){const s=st.sim,c=simCalc(),up=c.chg>=0;
+ return `${simBars(c)}
+ <p class="sline">${up?`A ${s.m}% tech rise adds about <b class="pos">${usd(c.chg)}</b>.`:`A ${Math.abs(s.m)}% tech fall takes off about <b class="neg">${usd(-c.chg)}</b>.`}${!up&&c.need>0?` To get back to ${usd(c.T)}, you'd need about <b>${usd(c.need)}</b> of new money${s.g>=c.need?', and your new money covers it.':'.'}`:''}</p>
+ ${s.g>0?`<p class="sline sm2">The ${usd(s.g)} goes into a global ETF: thousands of companies worldwide, only about a quarter in tech. So it also spreads your risk: tech goes from ${c.share0}% to <b>${Math.round(c.share)}%</b> of your money, and the next tech fall hurts less.</p>`:''}`}
+function simCard(){const s=st.sim;
+ const sv=`<button class="sbtn ${st.saved.sim?'done':'p'}" data-a="csave" data-k="sim" data-t="Stress-test: tech ${s.m>0?'+':''}${s.m}%, +${usd(s.g)} new money" data-n="Re-run after your next trade">${st.saved.sim?I.check+'Added to plan':I.save+'Add to plan'}</button>`;
+ return `<div class="ans sim" id="simcard"><b class="st">Try a what-if</b>
+ <label class="sl"><span>1. If tech moves<em id="simm">${s.m>0?'+':''}${s.m}%</em></span><input type="range" min="-50" max="50" step="5" value="${s.m}" data-sim="m" aria-label="Tech moves"></label>
+ <label class="sl"><span>2. And you add new money<em id="simg">${usd(s.g)}</em></span><input type="range" min="0" max="40000" step="1000" value="${s.g}" data-sim="g" aria-label="New money"></label>
+ <small class="hint">New money goes into a global ETF, so it spreads beyond tech.</small>
+ <div id="simres">${simRes()}</div>
+ <p class="disc">A simulation on your current holdings, not a forecast or a recommendation.</p><div style="display:flex;gap:8px">${sv}</div></div>`}
+function simUpdate(){const s=st.sim,q=id=>document.getElementById(id);if(!q('simcard'))return;
+ q('simm').textContent=(s.m>0?'+':'')+s.m+'%';q('simg').textContent=usd(s.g);q('simres').innerHTML=simRes()}
+/* one stock drops: what it costs, and an illustrative path back */
+function dropRes(h,p){const pf=P_().pf,T=pf.total,val=T*h[2]/100,loss=val*p/100,after=T-loss,g=1.07,yrs=Math.log(T/after)/Math.log(g);
+ const W=300,H=110,pad=8,mx=T*1.25,mn=after*.92,x=i=>pad+i*(W-2*pad)/5,y=v=>H-pad-(v-mn)/(mx-mn)*(H-2*pad);
+ const pts=[0,1,2,3,4,5].map(i=>[x(i),y(after*Math.pow(g,i))]);
+ return `<p class="sline">${h[0]} is ${h[2]}% of your money (${usd(val)}). A ${p}% drop takes off <b class="neg">${usd(loss)}</b>, taking your portfolio from ${usd(T)} to <b>${usd(after)}</b> (−${(loss/T*100).toFixed(1)}%).</p>
+ <div class="lchart"><svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true"><line x1="${pad}" x2="${W-pad}" y1="${y(T)}" y2="${y(T)}" stroke="#9C928B" stroke-dasharray="4 4"/><text x="${W-pad}" y="${y(T)-5}" text-anchor="end" font-size="10" fill="#6E6660">Today ${usd(T)}</text><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#F2581F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#F2581F"/>`).join('')}</svg><div class="lx">${['Now','1y','2y','3y','4y','5y'].map(t=>`<span>${t}</span>`).join('')}</div></div>
+ <p class="sline sm2">If your portfolio then grows 7% a year, a typical long-run average for shares, it's back to today's value in about <b>${yrs<1?'under a year':Math.ceil(yrs)+' year'+(Math.ceil(yrs)>1?'s':'')}</b>.</p>`}
+/* answers: direct, numbers first, no basics; never buy/sell advice */
+function chatAnswer(k,q){
+ const P=P_(),pf=P.pf,T=pf.total,tech=T*pf.tech/100;
+ const sv=(key,t,nx)=>`<button class="sbtn ${st.saved[key]?'done':'p'}" data-a="csave" data-k="${key}" data-t="${t}" data-n="${nx}">${st.saved[key]?I.check+'Added to plan':I.save+'Add to plan'}</button>`;
+ const simb=`<button class="sbtn" data-a="sim">${I.spark}Simulate</button>`;
+ if(k===0)return simCard();
+ if(k==='cash')return `<div class="ans"><p>You have <b>${usd(P.cash)}</b> uninvested in your US Stocks &amp; ETFs account. Three ways people with a mix like yours put spare cash to work:</p>${['gold','glob','hc'].map(id=>optCard(oget(id))).join('')}<p class="disc">Ideas to explore, not recommendations. Tap one to dig in.</p></div>`;
+ if(k==='trades')return `<div class="ans"><p>You've used ${pf.used} of your 10 free trades. With ${10-pf.used} left, one ETF gets you hundreds of companies in a single trade.</p><div class="dots10">${Array.from({length:10},(_,i)=>`<i class="${i<pf.used?'on':''}"></i>`).join('')}</div>${optCard(oget('glob'))}</div>`;
+ if(k==='explore')return `<div class="ans"><p>Let's make it concrete. What do you want your next ${usd(P.cash)} to do?</p><div class="qr">${WANTS.map(w=>`<button data-a="want" data-x="${w[1]}">${w[0]}</button>`).join('')}</div></div>`;
+ if(k==='outside'){const tech=T*pf.tech/100,hit=tech*.2,add=P.cash,t2=Math.round(tech/(T+add)*100),mv=Math.round((tech-.6*T)/100)*100;
+  return `<div class="ans"><p>A 20% tech fall would cost you about <b>${usd(hit)}</b> today. Three ways investors usually soften that, if you want to:</p>
+  <div class="way"><i>1</i><span><b>Add new money outside tech</b>Your ${usd(add)} cash would take tech from ${pf.tech}% to ${t2}%.</span></div>
+  <div class="way"><i>2</i><span><b>Rebalance</b>Moving about ${usd(mv)} out of tech gets you to 60%.</span></div>
+  <div class="way"><i>3</i><span><b>Keep an eye on it</b>Get a nudge if tech drops 10%, so you can decide calmly.</span></div>
+  <div class="ob"><button class="sbtn p" data-a="ex" data-x="hc">${I.spark}Explore other sectors</button>${remBtn('r-tech','Remind me if tech drops 10%','Tech alert')}</div><p class="disc">Ways to think about it, not a recommendation.</p></div>`}
+ if(k==='missing')return `<div class="ans"><p>All your money is in US tech and one US fund. Sectors you don't own yet:</p><div class="miss">${[['Healthcare','hc'],['Commodities','gold'],['Outside the US','glob'],['Energy & clean tech','clean'],['UAE companies','uae']].map(x=>`<button data-a="ex" data-x="${x[1]}">${x[0]}</button>`).join('')}</div><p class="disc">Tap one to see what it is. Ideas to explore, not recommendations.</p></div>`;
+ if(k==='plan'){const pl=st.mp||(st.mp={a:1000,d:'25th'});
+  return `<div class="ans" id="plancard"><p>Investing a set amount each month is how most regular investors stay on track. Pick an amount and a day, and I'll remind you.</p>
+  <label class="sl"><span>Each month<em id="mpa">${usd(pl.a)}</em></span><input type="range" min="250" max="5000" step="250" value="${pl.a}" data-mp="a" aria-label="Amount each month"></label>
+  <div class="days">${['1st','15th','25th'].map(d=>`<button class="${pl.d===d?'on':''}" data-a="mpd" data-x="${d}">${d==='25th'?'25th · after payday':d}</button>`).join('')}</div>
+  <p class="sm" id="mpy" style="font-size:12.5px">That's ${usd(pl.a*12)} a year, invested on the ${pl.d}.</p>
+  <div class="ob">${remBtn('r-monthly',`Invest ${usd(pl.a)} on the ${pl.d}`,'Monthly reminder')}</div></div>`}
+ if(typeof k==='string'&&k.startsWith('want:')){const w=WANTS.find(x=>x[1]===k.slice(5));return `<div class="ans"><p>For "${w[0].toLowerCase()}", here's where you could start:</p>${w[2].map(id=>optCard(oget(id))).join('')}<p class="disc">Ideas to explore, not recommendations. Tap one to dig in.</p></div>`}
+ if(k===1||k==='drop'){const name=(q&&q.n)||'NVIDIA',h=pf.hold.find(x=>x[0]===name)||pf.hold[0];st.drop={n:h[0],p:(q&&q.p)||30};
+  return `<div class="ans" id="dropcard"><label class="sl"><span>If ${h[0]} drops<em id="dropp">${st.drop.p}%</em></span><input type="range" min="10" max="60" step="5" value="${st.drop.p}" data-dsl="p" aria-label="Drop size"></label><div id="dropres">${dropRes(h,st.drop.p)}</div><p class="disc">Illustrative. Real recoveries can be faster, slower, or not happen.</p><div class="ob">${remBtn('r-'+h[0]+'d',`Remind me if ${h[0]} drops 10%`,'Price alert')}${sv('c1',`Stress-test: ${h[0]} −${st.drop.p}%`,'Re-run after your next trade')}<button class="sbtn" data-a="sim">${I.spark}Try a what-if</button></div></div>`}
+ if(k===2||k==='under'){const t=((q&&q.p)||60)/100,move=tech-t*T,add=(tech-t*T)/t;
+  return `<div class="ans"><p>Tech is ${pf.tech}% (${usd(tech)}). Two ways the numbers get you to ${Math.round(t*100)}%:</p><div class="opt2"><div><b>${usd(move)}</b><small>moved from tech into non-tech holdings</small></div><div><b>${usd(add)}</b><small>of new money into non-tech holdings</small></div></div><p class="disc">The maths, not a recommendation. Which route suits you is your call.</p><div style="display:flex;gap:8px">${sv('c2',`Bring tech to ${Math.round(t*100)}%`,'Choose a route and a timeframe')}${simb}</div></div>`}
+ if(k===3||k==='sell'){const name=(q&&q.n)||'Apple',h=pf.hold.find(x=>x[0]===name)||pf.hold[1],val=T*h[2]/100;st.sell=st.sell||{n:h[0],p:50};const sc=sellCalc(h,st.sell.p);
+  return `<div class="ans" id="sellcard"><p>That's your call, and I won't tell you to buy or sell. Here's what to weigh first.</p>
+  <div class="kv3"><div><small>${h[0]} today</small><b>${usd(val)}</b><span>${h[2]}% of your money</span></div><div><small>Your trades left</small><b>${10-pf.used} of 10</b><span>Selling uses 1</span></div></div>
+  <div class="ask3"><b>Ask yourself</b><span>Why did I buy it?</span><span>Has that reason changed?</span><span>Would I buy it today at this price?</span></div>
+  <label class="sl"><span>See what selling would change<em id="sellp">${st.sell.p}% of it</em></span><input type="range" min="0" max="100" step="25" value="${st.sell.p}" data-ssim="p" aria-label="Share of ${h[0]} to sell"></label>
+  <div class="dres"><div><small>Tech share</small><b id="sellt">${pf.tech}% → ${sc.t}%</b></div><div><small>Biggest holding</small><b id="sellb">${sc.big}</b></div></div>
+  <div class="ob">${remBtn('r-'+h[0],`Remind me if ${h[0]} moves 10%`,'Price alert')}${sv('c3',`Decide on ${h[0]}`,'Weigh it up, then come back')}</div></div>`}
+ if(k===4)return `<div class="ans"><p>You've used ${pf.used} of your 10 free trades this month. ${10-pf.used} left, and they reset on the 1st.</p><div class="dots10">${Array.from({length:10},(_,i)=>`<i class="${i<pf.used?'on':''}"></i>`).join('')}</div><div style="display:flex;gap:8px">${sv('c4','Plan my last free trade','Decide how to use this month\'s last trade')}</div></div>`;
+ if(k==='sector')return chatAnswer('missing');
+ return `<div class="ans"><p>In the full version I answer that from your Mashreq portfolio. For this demo, try:</p><div class="sugg wrap">${SUGG.map((s,i)=>`<button data-a="chip" data-c="${i}">${s[0]}</button>`).join('')}</div></div>`;
+}
+const NAMES=[['nvidia|nvda','NVIDIA'],['apple|aapl','Apple'],['microsoft|msft','Microsoft'],['amazon|amzn','Amazon'],['s&p|voo|etf','S&P 500 ETF']];
+function route(q){const t=q.toLowerCase(),num=(t.match(/(\d+)\s*%?/)||[])[1],nm=(NAMES.find(n=>new RegExp(n[0]).test(t))||[])[1];
+ if(/cash|put .* to work|uninvested|\$?5,?000/.test(t))return ['cash'];
+ if(/what.?s new|new on/.test(t))return ['explore'];
+ if(/outside tech|not tech|non.?tech|other than tech/.test(t))return ['outside'];
+ if(/explore|opportunit|increase|invest more|grow my|diversif|something (else|new|different)|options|ideas/.test(t))return ['explore'];
+ if(/should i|buy|sell/.test(t))return ['sell',{n:nm||'Apple'}];
+ if(nm&&/drop|fall|crash|down|lose|tank/.test(t))return ['drop',{n:nm,p:+num||30}];
+ if(/under|below|reduce|lower|less|cut/.test(t)&&/tech|concentr|risk/.test(t))return ['under',{p:+num||60}];
+ if(/simulat|what.?if|scenario|stress/.test(t))return [0];
+ if(/sector|missing|split|breakdown|break down|allocation|mix/.test(t))return ['missing'];
+ if(/remind|plan|monthly|regular|every month/.test(t))return ['plan'];
+ if(/trade|free/.test(t))return [4];
+ return ['other']}
+function planParts(){
+ const ws=OPP.filter(o=>st.watch[o.id]);
+ const rs=Object.entries(st.rem);
+ const rems=rs.length?`<div class="lab">Reminders</div>${rs.map(([id,r],i)=>`<div class="plan" style="--i:${i}"><i>${I.bell}</i><span><b>${r.t}</b><small>${r.k}</small></span><em>On</em></div>`).join('')}`:'';
+ const saved=ws.length?`<div class="lab">Keeping track</div>${ws.map((o,i)=>`<div class="plan" style="--i:${i}"><i>${I[o.ic]}</i><span><b>${o.name}</b><small>${o.why}</small></span><button class="sbtn p" data-a="planex" data-x="${o.id}">Open</button></div>`).join('')}`:'';
+ const list=st.plans.length?st.plans.map((p,i)=>`<div class="plan" style="--i:${i}"><i>${I.plan}</i><span><b>${p.t}</b><small>Next: ${p.n}</small></span><em>Today</em></div>`).join('')
+  :(ws.length||rs.length)?'':`<div class="empty2">${I.plan}<span>Nothing saved yet.<br>Plans and ideas you save in Ask show up here.</span><button class="sbtn p" data-a="tab" data-t="ask">Go to Ask</button></div>`;
+ return {body:`<div class="body" style="padding-top:14px"><h2 class="h1">Your plans</h2><p class="sm" style="margin-top:-6px">Everything you save from Ask, with the next step.</p>${rems}${saved}${st.plans.length?'<div class="lab">Plans</div>':''}${list}</div>`,foot:null};
+}
+function buildCard(){const Q=OB[4];
+ return {body:`<div class="body" style="padding-top:14px"><h2 class="h1">My journey</h2><div class="build rise"><b>${Q.intro[0]}</b><p>${Q.intro[1]}</p><div class="meta"><span style="background:#fff">5 quick questions</span><span style="background:#fff">A few short steps</span></div><button class="btn" data-a="qstart">Start</button></div><p class="tiny rise" style="--i:2">Your journey uses what's in your Mashreq portfolio, so the examples are about your money.</p></div>`,foot:null}}
+
+function dzR(){
+ const m=S0.m;let p;
+ if(m<4){p=st.dz==='journey'?jParts():st.dz==='won'?wonParts():st.dz==='unlocked'?unlockedParts():st.dz==='ready'?readyParts():st.dz==='preview'?pvParts():qParts();
+  return `<div class="scr">${hdr()}${p.body}${p.foot?`<div class="foot">${p.foot}</div>`:''}${st.cm&&st.dz==='journey'?cmR():''}${st.sheet?sheetR():''}</div>`}
+ const t=st.tab;
+ if(t==='ask')p=askParts();
+ else if(t==='plan')p=planParts();
+ else p=st.dz==='preview'?pvParts():(st.dz==='q'||st.dz==='prep')?qParts():st.J?jParts():buildCard();
+ const nav=`<div class="dznav">${[['ask','Ask',I.ask],['journey','My journey',I.path],['plan','Plan',I.plan]].map(x=>`<button class="${t===x[0]?'on':''}" data-a="tab" data-t="${x[0]}">${x[2]}${x[1]}${x[0]==='plan'&&(st.plans.length+Object.keys(st.watch).length+Object.keys(st.rem).length)?`<span class="cnt">${st.plans.length+Object.keys(st.watch).length+Object.keys(st.rem).length}</span>`:''}</button>`).join('')}</div>`;
+ const compose=p.compose&&!st.ex?`<div class="compose">${st.left&&st.left.length?`<div class="sugg">${st.left.map(x=>`<button data-a="chip" data-c="${x[1]}">${x[0]}</button>`).join('')}</div>`:''}<div class="cpill"><input id="askin" placeholder="Ask about your investments" aria-label="Ask about your investments"><button data-a="send" aria-label="Send">${I.send}</button></div></div>`:'';
+ return `<div class="scr">${hdr()}${p.body}${p.foot?`<div class="foot">${p.foot}</div>`:''}${compose}${nav}${st.sheet?sheetR():''}</div>`;
+}
+
+/* ---------- lesson player ---------- */
+function startLesson(key,step,ret){const ar=S0.ar&&!!LES_AR[key];st.les={key,step,ret,ar,d:ar?LES_AR[key](P_()):LES(key,P_()),i:0};resetScr();render()}
+const tx=k=>TX[st.les&&st.les.ar?'ar':'en'][k];
+function resetScr(){Object.assign(st.les,{fb:null,sel:null,place:{},held:null,val:null,tf:{k:0,a:[],show:false},checked:false,why:false})}
+function lessonR(){
+ const L=st.les,s=L.d.scr[L.i],n=L.d.scr.length,done=L.fb||s.t==='remember';
+ const top=`${sb(false)}<div class="ltop"><button class="ib" data-a="lclose" aria-label="${tx('back')}">${I.back}</button><div class="lbar"><i style="width:${(L.i+(done?1:0))/n*100}%"></i></div><button class="ib" data-a="lrestart" aria-label="${tx('restart')}">${I.restart}</button></div>`;
+ let body='',foot='';
+ const cont=`<button class="btn" data-a="lnext">${tx('cont')}</button>`;
+ if(s.t==='hook'){body=`<div class="body cen" style="padding:0 22px 40px"><p class="lh big stmt">${s.h}</p><p class="lp rise" style="--i:6">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='reveal'){body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="rv">${s.items.map((it,i)=>`<div style="--i:${i}"><small>${it[0]}</small><b>${it[1]}</b></div>`).join('')}</div><p class="lp" style="font-size:14.5px;opacity:0;animation:rvin .5s var(--q-out) forwards;animation-delay:${.3+s.items.length*.55}s">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='cols'){body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="cols"><div class="col a"><h5>${s.a[0]}</h5>${s.a[1].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><div class="col b"><h5>${s.b[0]}</h5>${s.b[1].map((x,i)=>`<span style="--i:${i+3}">${x}</span>`).join('')}</div></div><p class="lp rise" style="--i:8;font-size:14.5px">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='vbars'){const H=170,mx=s.max;
+  body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="vch">${s.ref?`<div class="vref" style="bottom:${s.ref/mx*H}px"><span>${s.refL}</span></div>`:''}${s.cols.map((c,i)=>{const tot=c[1]+c[2];return `<div class="vcol" style="--i:${i}"><b>${s.fmt(tot)}</b><div class="vstack" style="height:${Math.max(4,tot/mx*H)}px">${c[2]?`<u style="flex:${c[2]};background:${c[3]}"></u><u style="flex:${c[1]};background:#D9D3CE"></u>`:`<u style="flex:1;background:${c[3]}"></u>`}</div></div>`}).join('')}</div><div class="vlab">${s.cols.map(c=>`<span>${c[0]}${c[2]?`<em>+${s.fmt(c[2])}</em>`:''}</span>`).join('')}</div>${s.legend?`<div class="leg" style="justify-content:center">${s.legend.map(l=>`<span><i style="background:${l[1]}"></i>${l[0]}</span>`).join('')}</div>`:''}<p class="lp rise" style="--i:6;font-size:13.5px;color:var(--ph-muted)">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='donut'){const C=2*Math.PI*62;let off=0;
+  body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="dnw"><svg viewBox="0 0 160 160" width="190" height="190" aria-hidden="true"><circle cx="80" cy="80" r="62" fill="none" stroke="#F3EEEA" stroke-width="22"/>${s.parts.map((p,i)=>{const len=p[1]/100*C;const el=`<circle class="dseg" cx="80" cy="80" r="62" fill="none" stroke="${p[2]}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)" style="--i:${i}"/>`;off+=len;return el}).join('')}</svg><span class="dnc"><b>${s.c}</b>${s.cl}</span></div><div class="dleg2">${s.parts.map(p=>`<div><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${p[1]}%</b></div>`).join('')}</div><p class="lp rise" style="--i:6;font-size:13.5px;color:var(--ph-muted)">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='bars'){body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="bars">${s.rows.map((r,i)=>`<div class="bar rise" style="--i:${i+1}"><div class="bt"><span>${r[0]}</span><b>${s.fmt(r[1])}</b></div><i><u style="width:${Math.max(1.5,r[1]/r[2]*100)}%;background:${r[3]};--i:${i}"></u></i></div>`).join('')}</div><p class="lp rise" style="--i:6;font-size:14px;color:var(--ph-muted)">${s.p}</p></div>`;foot=cont}
+ else if(s.t==='sort'){
+  const chip=(c,ci)=>{const pl=L.place[ci],ok=L.checked&&pl===c[1];return `<button class="chipd ${L.held===ci?'held':''} ${L.checked?(ok?'ok':'no'):''}" data-chip="${ci}">${L.checked?'':'<span class="grip" aria-hidden="true"></span>'}${c[0]}${L.checked?`<span class="mk">${ok?'✓':'✗'}</span>`:''}</button>`};
+  const all=s.chips.every((_,ci)=>L.place[ci]!=null);
+  body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><p class="lsub">${tx('drag')}</p><div class="boxes">${s.boxes.map((b,bi)=>`<div class="sbox ${L.held!=null?'armed':''}" data-box="${bi}"><h5>${b}</h5>${s.chips.map((c,ci)=>L.place[ci]===bi?chip(c,ci):'').join('')}</div>`).join('')}</div><div style="flex:1"></div><div class="pool">${s.chips.map((c,ci)=>L.place[ci]==null?chip(c,ci):'').join('')||`<span class="tiny" style="align-self:center">${tx('sorted')}</span>`}</div></div>`;
+  foot=L.checked?'':`<button class="btn" data-a="lcheck" ${all?'':'disabled'}>${tx('check')}</button>`}
+ else if(s.t==='slider'){const v=L.val==null?s.min:L.val;
+  body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><p class="lsub">${tx('close')}</p><div class="sval rise" style="--i:1"><b id="slv">${s.fmt(v)}</b><input type="range" id="sl" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}"  aria-label="${tx('est')}" ${L.checked?'disabled':''}><div class="ends"><span>${s.fmt(s.min)}</span><span>${s.fmt(s.max)}</span></div>${L.checked?`<div class="ans">${tx('ans')(s.fmt(s.ans))}</div>`:''}</div></div>`;
+  foot=L.checked?'':`<button class="btn" data-a="lcheck" id="slc" ${L.val==null?'disabled':''}>${tx('check')}</button>`}
+ else if(s.t==='choice'){body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p><div class="opts">${s.opts.map((o,j)=>`<button class="copt rise ${L.checked?(j===s.ans?'ok':j===L.sel?'no':''):L.sel===j?'on':''}" style="--i:${j+1}" data-a="lo" data-o="${j}">${o}</button>`).join('')}</div></div>`;
+  foot=L.checked?'':`<button class="btn" data-a="lcheck" ${L.sel==null?'disabled':''}>${tx('check')}</button>`}
+ else if(s.t==='tf'){const T=L.tf,k=T.k;
+  const seg=`<div class="tfseg">${s.items.map((it,i)=>`<i class="${i<T.a.length?(T.a[i]===it[1]?'ok':'no'):i===k?'on':''}"></i>`).join('')}</div>`;
+  if(k<s.items.length){const it=s.items[k],shown=T.a.length>k,ok=shown&&T.a[k]===it[1];
+   body=`<div class="body" style="padding-top:22px"><p class="lh rise">${s.h}</p>${seg}<span class="tfn">${tx('of')(k+1,s.items.length)}</span><div class="tfc ${shown?(ok?'ok':'no'):''}" ${shown?'':`style="animation-delay:.05s"`}>${it[0]}${shown?`<small>${ok?tx('yes'):tx('its')(it[1])}</small>`:''}</div><div class="tfb"><button data-a="tf" data-v="0" ${shown?'disabled':''}>${tx('F')}</button><button data-a="tf" data-v="1" ${shown?'disabled':''}>${tx('T')}</button></div></div>`;
+   foot=`<button class="btn" disabled>${tx('check')}</button>`}
+  else{const right=s.items.filter((it,i)=>T.a[i]===it[1]).length;
+   body=`<div class="body" style="padding-top:22px"><p class="lh">${s.h}</p><span class="tfn" style="text-transform:none;letter-spacing:0;font-size:13px">${tx('right')(right,s.items.length)}</span><div class="tfr">${s.items.map((it,i)=>`<div class="${T.a[i]===it[1]?'':'no'}" style="--i:${i}"><span>${it[0]}</span><b>${it[1]?tx('T'):tx('F')}</b></div>`).join('')}</div><p class="tiny">${tx('pass')}</p></div>`;
+   foot=L.checked?'':`<button class="btn" data-a="lcheck">${tx('check')}</button>`}}
+ else if(s.t==='remember'){body=`<div class="body" style="padding-top:22px"><div class="rem rise"><span class="sp">${I.spark}</span><span><small>${tx('rem')}</small><b>${s.title}</b></span></div>${s.items.map((x,i)=>`<div class="remi" style="--i:${i}">${x}</div>`).join('')}</div>`;foot=`<button class="btn" data-a="lfin">${tx('fin')}</button>`}
+ let fb='';
+ if(L.fb){const ok=L.fb.ok;fb=`<div class="fb ${ok?'ok':'no'}"><div class="ft"><i>${ok?'✓':'✕'}</i>${ok?tx('yes'):tx('no')}</div>${!ok||L.why?`<p>${L.fb.text}</p>`:''}<div class="fr">${ok&&!L.why?`<button class="why2" data-a="lwhy">${tx('why')}</button>`:''}<button class="btn" data-a="lnext">${tx('cont')}</button></div></div>`}
+ return `<div class="scr"${L.ar?' dir="rtl" lang="ar"':''}>${top}${body}${foot?`<div class="foot">${foot}</div>`:''}${fb}</div>`;
+}
+function lcheck(){const L=st.les,s=L.d.scr[L.i];let ok,text;
+ if(s.t==='sort'){ok=s.chips.every((c,ci)=>L.place[ci]===c[1]);L.held=null;text=ok?s.ok:s.no}
+ else if(s.t==='slider'){const tol=s.abs!=null?s.abs:s.ans*s.tol;ok=Math.abs(L.val-s.ans)<=tol;text=ok?s.ok:s.no}
+ else if(s.t==='choice'){ok=L.sel===s.ans;text=ok?s.ok:s.no}
+ else if(s.t==='tf'){const r=s.items.filter((it,i)=>L.tf.a[i]===it[1]).length;ok=r>=3;text=ok?tx('tfok'):tx('tfno')}
+ L.checked=true;L.fb={ok,text};render()}
+function lnext(){const L=st.les;if(L.i<L.d.scr.length-1){L.i++;resetScr();render()}}
+function lfin(){const L=st.les,msg=tx('done');
+ if(L.step!=null)st.done[L.step]=true;
+ st.les=null;
+ if(L.step==null){render();toast(msg);return}
+ if(GAME()){st.dz=alldone()?'ready':'won';render()}else{render();toast(msg)}}
+
+/* ---------- rendering + rail ---------- */
+const scrEl=document.getElementById('screen');
+function selOpt(){scrEl.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',+b.dataset.o===st.sel));const c=scrEl.querySelector('[data-a="qnext"]');if(c)c.disabled=st.sel==null}
+/* presenting: each customer's answers are pre-set and tapped for them */
+const ANS={1:[1,0,0,1,1],2:[1,1,0,1,1],3:[0,2,2,1,1],4:[0,0,0,0,1]};
+let autoT=[],lastW=0;const cancelAuto=()=>{autoT.forEach(clearTimeout);autoT=[]};
+/* autoplay: a visible finger moves to each target and taps it, at a reading pace */
+const AUTO=()=>{const a=document.getElementById('auto');return !!(a&&a.checked)};
+let lpT=[];const clearLp=()=>{lpT.forEach(clearTimeout);lpT=[]};
+const later=(ms,fn,list)=>{(list||autoT).push(setTimeout(fn,ms))};
+const PH=()=>document.querySelector('.phone');
+function finger(){let f=PH().querySelector('.fcur');if(!f){f=document.createElement('span');f.className='fcur';PH().appendChild(f)}return f}
+function hideFinger(){const f=PH()&&PH().querySelector('.fcur');if(f)f.classList.remove('show')}
+function fingerTo(el,list,cb){if(!el){return}
+ const sc=el.closest('.body');if(sc){const r=el.getBoundingClientRect(),b=sc.getBoundingClientRect();if(r.bottom>b.bottom-8||r.top<b.top+8)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ later(350,()=>{const f=finger(),p=PH().getBoundingClientRect(),r=el.getBoundingClientRect();
+  f.classList.add('show');f.style.left=(r.left-p.left+Math.min(r.width*.5,r.width-18))+'px';f.style.top=(r.top-p.top+r.height*.55)+'px';
+  later(720,()=>cb&&cb(f),list)},list)}
+function tapEl(el,list,after){fingerTo(el,list,f=>{f.classList.add('press');if(el.classList.contains('opt'))el.classList.add('tapfx');
+  later(150,()=>{f.classList.remove('press');el.click();if(after)after()},list)})}
+function slideTo(input,val,list,after){const p=PH().getBoundingClientRect(),r=input.getBoundingClientRect(),mn=+input.min,mx=+input.max,from=+input.value,f=finger();
+ const xAt=v=>r.left-p.left+8+(v-mn)/(mx-mn)*(r.width-16);
+ f.classList.add('show');f.style.left=xAt(from)+'px';f.style.top=(r.top-p.top+r.height/2)+'px';
+ later(700,()=>{f.classList.add('press','drag');const t0=performance.now(),D=1100;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,raw=from+(val-from)*e,st2=+input.step||1,v=Math.round(raw/st2)*st2;
+   input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));f.style.left=xAt(v)+'px';
+   if(k<1)requestAnimationFrame(step);else{f.classList.remove('press','drag');if(after)after()}};requestAnimationFrame(step)},list)}
+/* onboarding: intro, questions, coach mark */
+function autoOnb(){if(!AUTO()||st.les||st.view!=='dz'||st.qmanual)return;
+ if(S0.m===4&&st.tab!=='journey')return;
+ if(st.dz==='intro'&&!st.J){later(1800,()=>tapEl(scrEl.querySelector('[data-a="qstart"]')));return}
+ if(st.dz==='q'&&st.sel==null){const pick=ANS[S0.m][st.qi],qi=st.qi;
+  later(1400,()=>{if(st.qi!==qi)return;tapEl(scrEl.querySelector(`.opt[data-o="${pick}"]`),null,()=>later(650,()=>{if(st.qi===qi)tapEl(scrEl.querySelector('[data-a="qnext"]'))}))});return}
+ if(st.dz==='journey'&&st.cm){later(2600,()=>tapEl(scrEl.querySelector('.cm button')))}}
+/* lessons: one next action per render, chosen from the lesson state */
+const READ={hook:2800,cols:3400,vbars:3800,donut:3200,bars:3000};
+function autoLesson(){clearLp();const L=st.les;if(!AUTO()||!L||L.manual)return;const s=L.d.scr[L.i],q=sel=>scrEl.querySelector(sel);
+ if(L.fb){later(L.fb.ok?1900:2800,()=>tapEl(q('.fb [data-a="lnext"]'),lpT),lpT);return}
+ if(READ[s.t]||s.t==='reveal'){const ms=s.t==='reveal'?(300+s.items.length*550+2000):READ[s.t];later(ms,()=>tapEl(q('.foot [data-a="lnext"]'),lpT),lpT);return}
+ if(s.t==='sort'){if(L.checked)return;const ci=s.chips.findIndex((c,k)=>L.place[k]==null);
+  if(ci<0){later(900,()=>tapEl(q('[data-a="lcheck"]'),lpT),lpT);return}
+  if(L.held==null){later(ci===0?1600:800,()=>tapEl(q(`.pool [data-chip="${ci}"]`),lpT),lpT)}
+  else later(500,()=>tapEl(q(`[data-box="${s.chips[L.held][1]}"]`),lpT),lpT);return}
+ if(s.t==='slider'){if(L.checked)return;later(1600,()=>{const inp=q('#sl');if(!inp)return;fingerTo(inp,lpT,()=>slideTo(inp,s.ans,lpT,()=>later(700,()=>tapEl(q('[data-a="lcheck"]'),lpT),lpT)))},lpT);return}
+ if(s.t==='choice'){if(L.checked)return;later(1800,()=>tapEl(q(`[data-a="lo"][data-o="${s.ans}"]`),lpT,()=>later(700,()=>tapEl(q('[data-a="lcheck"]'),lpT),lpT)),lpT);return}
+ if(s.t==='tf'){const T=L.tf;if(T.k<s.items.length){if(T.a.length>T.k)return;later(1500,()=>tapEl(q(`[data-a="tf"][data-v="${s.items[T.k][1]?1:0}"]`),lpT),lpT)}else if(!L.checked)later(1600,()=>tapEl(q('[data-a="lcheck"]'),lpT),lpT);return}
+ if(s.t==='remember'){later(3000,()=>tapEl(q('[data-a="lfin"]'),lpT),lpT)}}
+let lastKey='';
+function render(){cancelAuto();scrEl.innerHTML=st.les?lessonR():st.view==='mq'?mqR():dzR();
+ const key=st.les?st.les.key+':'+st.les.i:'';const still=!!key&&key===lastKey;lastKey=key;const sc0=scrEl.firstElementChild;if(sc0)sc0.classList.toggle('still',still);
+ if(st.les&&st.les.just!=null){const j=scrEl.querySelector(`[data-chip="${st.les.just}"]`);if(j)j.classList.add('just');st.les.just=null}
+ const bi=scrEl.querySelector('.lbar i');if(bi){const w=parseFloat(bi.style.width)||0;bi.style.transition='none';bi.style.width=lastW+'%';bi.offsetWidth;bi.style.transition='';bi.style.width=w+'%';lastW=w}else lastW=0;
+ if(st.les)autoLesson();else{clearLp();autoOnb()}
+ if(!st.les&&!(st.view==='dz'&&AUTO()))hideFinger();
+ const ab=document.getElementById('askbody');if(ab&&st.scrollAsk){ab.scrollTop=ab.scrollHeight;st.scrollAsk=false}}
+function rail(){
+ document.getElementById('moments').innerHTML=MOM.map(([k,n,pi,d],ix)=>{const p=PER[pi];return `<div class="sc" role="button" tabindex="0" aria-pressed="${S0.m===k}" data-m="${k}"><i>${ix+1}</i><b>${n}</b><span class="who"><em>${p.name[0]}</em>${p.name}, ${p.age} · ${p.tag}</span><small>${d}</small>${k===1?`<div class="subs">${[['home','On Home'],['wealth','On Wealth']].map(([v,l])=>`<button aria-pressed="${S0.m===1&&S0.v===v}" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}
+function restart(){clearTimeout(prepT);S0.p=MOM.find(x=>x[0]===S0.m)[2];st=fresh();rail();render()}
+let toastT;
+function toast(t){scrEl.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;scrEl.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2200)}
+
+function setLang(ar){S0.ar=ar;document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='ar')===ar));
+ cancelAuto();if(ar)startLesson('L1',null,'rail');else if(st.les&&st.les.ar){st.les=null;render()}}
+document.querySelector('.rail').addEventListener('click',e=>{
+ const lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang==='ar');return}
+ const v=e.target.closest('[data-v]');if(v){S0.m=1;S0.v=v.dataset.v;restart();return}
+ const m=e.target.closest('[data-m]');if(m){S0.m=+m.dataset.m;restart();return}
+ if(e.target.closest('#resetall')){if(S0.ar)setLang(false);S0.m=1;S0.v='home';document.getElementById('auto').checked=false;restart();return}
+ if(e.target.closest('#reset'))restart();
+});
+document.querySelector('.rail').addEventListener('keydown',e=>{const m=e.target.closest('[data-m]');if(m&&(e.key==='Enter'||e.key===' ')&&e.target===m){e.preventDefault();S0.m=+m.dataset.m;restart()}});
+
+/* ---------- actions ---------- */
+let dragJust=false;
+scrEl.addEventListener('click',e=>{
+ if(e.isTrusted){cancelAuto();if(st.les){st.les.manual=true;clearLp()}if(e.target.closest('[data-o],[data-a="qnext"],[data-a="qback"]'))st.qmanual=true;hideFinger()}
+ if(dragJust){dragJust=false;return}
+ const L=st.les;
+ const chip=e.target.closest('[data-chip]');
+ if(L&&chip){if(L.checked)return;const ci=+chip.dataset.chip;if(L.place[ci]!=null){delete L.place[ci];L.held=null}else L.held=L.held===ci?null:ci;render();return}
+ const box=e.target.closest('[data-box]');
+ if(L&&box&&L.held!=null&&!L.checked){L.place[L.held]=+box.dataset.box;L.just=L.held;L.held=null;render();return}
+ const o=e.target.closest('[data-o]');
+ if(o&&!e.target.closest('[data-a="lo"]')){st.sel=+o.dataset.o;selOpt();return}
+ const a=e.target.closest('[data-a]');if(!a)return;
+ const k=a.dataset.a;
+ switch(k){
+  case 'open':st.view='dz';if(S0.m===4){st.tab='ask'}else st.dz=st.J?(st.setup?'unlocked':alldone()?'ready':'journey'):'intro';break;
+  case 'exit':st.view='mq';st.dz=st.J?'journey':'intro';break;
+  case 'setup':toast('Opens Mashreq\'s trading account setup.');return;
+  case 'neo':toast('Opens Mashreq\'s NEO PLUS page.');return;
+  case 'mqx':toast('Mashreq\'s own screen.');return;
+  case 'qstart':st.dz='q';st.qi=0;st.ans=[];st.sel=null;break;
+  case 'qback':if(st.qi>0){st.qi--;st.sel=st.ans[st.qi];}else{st.dz='intro'}break;
+  case 'qnext':st.ans[st.qi]=st.sel;if(st.qi<OB[S0.m].q[S0.p].length-1){st.qi++;st.sel=st.ans[st.qi]??null}else{st.dz='prep';buildJourney()}break;
+  case 'redo':st.J=null;st.done={};st.dz='q';st.qi=0;st.sel=st.ans[0]??null;break;
+  case 'rebuild':st.J=null;st.done={};st.dz='intro';break;
+  case 'step':{const s=+a.dataset.s,stp=st.J.steps[s];if(stp[0]==='p'){st.pv=s;st.dz='preview'}else{startLesson(stp[0],s,'journey');return}break}
+  case 'pvclose':st.dz='journey';break;
+  case 'pvdone':st.done[st.pv]=true;if(GAME())st.dz=alldone()?'ready':'won';else{st.dz='journey';toast('Step complete.')}break;
+  case 'ready':st.dz='ready';break;
+  case 'tojourney':st.dz='journey';break;
+  case 'reward':st.cm=false;st.sheet=true;break;
+  case 'cmx':st.cm=false;break;
+  case 'sheetx':st.sheet=false;break;
+  case 'rwgo':st.sheet=false;render();toast(RWGO[S0.m][1]);return;
+  case 'dosetup':if(!alldone()){toast(RWGO[S0.m][1]);return}st.sheet=false;st.setup=true;st.view='dz';st.dz='unlocked';render();toast('Trading account set up in the Mashreq app.');return;
+  case 'firsttrade':st.sheet=false;render();toast('Opens Mashreq\'s US Stocks & ETFs.');return;
+  case 'tab':st.tab=a.dataset.t;if(st.tab==='journey'&&st.dz==='preview')st.dz='journey';break;
+  case 'glearn':{const g=P_().pf.gaps[+a.dataset.g];startLesson(g[3],g[3]==='L4'&&st.J?0:null,'ask');return}
+  case 'gsave':{const i=+a.dataset.g,g=P_().pf.gaps[i];if(!st.saved['g'+i]){st.saved['g'+i]=1;st.plans.unshift({t:g[4],n:g[5]});toast('Added to plan.')}break}
+  case 'csave':{const key=a.dataset.k;if(!st.saved[key]){st.saved[key]=1;st.plans.unshift({t:a.dataset.t,n:a.dataset.n});toast('Added to plan.')}refreshChat();break}
+  case 'chip':{const c=+a.dataset.c;if(st.chat.some(x=>x.ci===c)){st.ex=null;st.scrollAsk=true;break}askQ(SUGG[c][0],SUGG[c][1],c);return}
+  case 'want':{const w=WANTS.find(x=>x[1]===a.dataset.x);askQ(w[0],'want:'+w[1]);return}
+  case 'ex':st.ex={x:a.dataset.x,a:Math.round(P_().cash/2),q:null};break;
+  case 'remind':{const id=a.dataset.x;if(st.rem[id])delete st.rem[id];else{st.rem[id]={t:a.dataset.t,k:a.dataset.k};toast('Reminder set. Find it in Plan.')}refreshChat();break}
+  case 'per':{st.ex.per=+a.dataset.x;const o=oget(st.ex.x),w=document.getElementById('perf');scrEl.querySelectorAll('#pers button').forEach(b=>b.classList.toggle('on',+b.dataset.x===st.ex.per));if(w){w.innerHTML=perfHTML(o,st.ex.a,st.ex.per);w.querySelectorAll('.ych i').forEach(x=>x.classList.add('grow'))}return}
+  case 'mpd':{st.mp.d=a.dataset.x;refreshChat();break}
+  case 'dq':{const k2=+a.dataset.x;st.ex.q=st.ex.q===k2?null:k2;break}
+  case 'addplan':{const o=oget(a.dataset.x),key='p-'+o.id;if(!st.saved[key]){st.saved[key]=1;st.plans.unshift({t:`Put ${usd(st.ex.a)} into ${o.name}`,n:'Review it, then invest in the Mashreq app when you\'re ready'});toast('Added to your plan.')}break}
+  case 'tip':{const t=a.dataset.x,m={cash:['Put my $5,000 cash to work','cash',2],nvda:['If NVIDIA drops 30%, what do I lose?',1,null],trades:['Use my last free trade well','trades',null]}[t];askQ(m[0],m[1],m[2]);return}
+  case 'exback':st.ex=null;break;
+  case 'wsave':{const id=a.dataset.x;if(st.watch[id])delete st.watch[id];else{st.watch[id]=1;toast('Keeping track of it in Plan.')}refreshChat();break}
+  case 'planex':st.tab='ask';st.ex={x:a.dataset.x,a:Math.round(P_().cash/2),q:null};break;
+  case 'viewmq':toast('Opens '+oget(a.dataset.x).name+' in the Mashreq app.');return;
+  case 'sim':{st.sim={m:-30,g:10000};st.chat=st.chat.filter(c=>!c.sim);askQ(SUGG[3][0],0,3);return}
+  case 'snapv':{st.snapv=a.dataset.v;const w=document.getElementById('snapv');if(w){w.innerHTML=snapView(st.snapv);scrEl.querySelectorAll('.seg3 button').forEach(b=>{b.classList.toggle('on',b.dataset.v===st.snapv);b.setAttribute('aria-selected',b.dataset.v===st.snapv)})}return}
+  case 'send':sendAsk();return;
+  case 'lesson':startLesson(a.dataset.l,null,'ask');return;
+  case 'lclose':st.les=null;break;
+  case 'lrestart':st.les.i=0;resetScr();break;
+  case 'lnext':lnext();return;
+  case 'lcheck':lcheck();return;
+  case 'lwhy':st.les.why=true;break;
+  case 'lfin':lfin();return;
+  case 'lo':if(!st.les.checked){st.les.sel=+a.dataset.o;scrEl.querySelectorAll('.copt').forEach(b=>b.classList.toggle('on',+b.dataset.o===st.les.sel));const c=scrEl.querySelector('[data-a="lcheck"]');if(c)c.disabled=false}return;
+  case 'tf':{const T=st.les.tf;if(T.a.length>T.k)return;T.a.push(a.dataset.v==='1');render();setTimeout(()=>{if(st.les&&st.les.tf===T){T.k++;render()}},950);return}
+ }
+ render();
+});
+function sendAsk(){const inp=document.getElementById('askin');const q=(inp&&inp.value||'').trim();if(!q)return;askQ(q.replace(/[<>&]/g,''),null)}
+function askQ(text,k,ci){const r=k!=null?[k]:route(text);if(r[0]==='sector')st.snapv='sector';if(r[0]===0&&st.chat.some(c=>c.sim))st.chat=st.chat.filter(c=>!c.sim);
+ st.ex=null;st.chat.push({k:r[0],par:r[1],ci:ci,q:text,sim:r[0]===0,html:chatAnswer(r[0],r[1])});st.scrollAsk=true;render()}
+function sellCalc(h,p){const pf=P_().pf,T=pf.total,v=T*h[2]/100*p/100,tech=T*pf.tech/100-(h[3]?v:0);const rest=pf.hold.map(x=>[x[0],x[0]===h[0]?x[2]*(1-p/100):x[2]]).sort((a,b)=>b[1]-a[1]);return {t:Math.round(tech/T*100),big:`${rest[0][0]}, ${Math.round(rest[0][1])}%`}}
+const remBtn=(id,t,k)=>`<button class="sbtn ${st.rem[id]?'done':'p'}" data-a="remind" data-x="${id}" data-t="${t}" data-k="${k}">${st.rem[id]?I.check+'Reminder set':I.bell+t}</button>`;
+function refreshChat(){st.chat.forEach(c=>{c.html=c.sim?simCard():chatAnswer(c.k,c.par)})}
+scrEl.addEventListener('keydown',e=>{if(e.target.id==='askin'&&e.key==='Enter'){e.preventDefault();sendAsk()}});
+scrEl.addEventListener('input',e=>{const dd=e.target.dataset||{};
+ if(dd.ssim&&st.sell){st.sell.p=+e.target.value;const h=P_().pf.hold.find(x=>x[0]===st.sell.n),c=sellCalc(h,st.sell.p),g=id=>document.getElementById(id);g('sellp').textContent=st.sell.p+'% of it';g('sellt').textContent=`${P_().pf.tech}% → ${c.t}%`;g('sellb').textContent=c.big;return}
+ if(dd.mp&&st.mp){st.mp.a=+e.target.value;const g=id=>document.getElementById(id);g('mpa').textContent=usd(st.mp.a);g('mpy').textContent=`That's ${usd(st.mp.a*12)} a year, invested on the ${st.mp.d}.`;const b=document.querySelector('#plancard [data-a="remind"]');if(b&&!st.rem['r-monthly']){b.dataset.t=`Invest ${usd(st.mp.a)} on the ${st.mp.d}`;b.lastChild.textContent=b.dataset.t}return}
+ const ds=e.target.dataset&&e.target.dataset.dsim;if(ds&&st.ex){st.ex.a=+e.target.value;const o=oget(st.ex.x),a=st.ex.a,g=id=>document.getElementById(id);g('da').textContent=usd(a);if(o.r)g('perf').innerHTML=perfHTML(o,a,st.ex.per||5);const b=scrEl.querySelector('[data-a="addplan"]');if(b&&!st.saved['p-'+st.ex.x])b.textContent='Add '+usd(a)+' to plan';return}
+ const sm=e.target.dataset&&e.target.dataset.sim;if(sm){st.sim[sm]=+e.target.value;simUpdate();return}
+ if(e.target.dataset&&e.target.dataset.dsl&&st.drop){st.drop.p=+e.target.value;const h=P_().pf.hold.find(x=>x[0]===st.drop.n);document.getElementById('dropp').textContent=st.drop.p+'%';document.getElementById('dropres').innerHTML=dropRes(h,st.drop.p);return}if(e.target.id!=='sl'||!st.les)return;const s=st.les.d.scr[st.les.i];st.les.val=+e.target.value;document.getElementById('slv').textContent=s.fmt(st.les.val);const b=document.getElementById('slc');if(b)b.disabled=false});
+
+/* drag to sort, with tap as the fallback */
+let drag=null;
+scrEl.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-chip]');if(!c||!st.les||st.les.checked)return;const r=c.getBoundingClientRect();drag={ci:+c.dataset.chip,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,el:c,g:null}});
+window.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  drag.g=drag.el.cloneNode(true);drag.g.classList.remove('held','just');drag.g.classList.add('ghost-chip');if(st.les&&st.les.ar)drag.g.dir='rtl';drag.g.style.width=drag.w+'px';document.body.appendChild(drag.g);
+  drag.el.classList.add('placeholder');scrEl.querySelectorAll('.sbox').forEach(b=>b.classList.add('armed'));document.body.classList.add('dragging')}
+ e.preventDefault();
+ drag.g.style.left=(e.clientX-drag.ox)+'px';drag.g.style.top=(e.clientY-drag.oy)+'px';
+ drag.g.style.display='none';const under=document.elementFromPoint(e.clientX,e.clientY);drag.g.style.display='';
+ scrEl.querySelectorAll('.sbox').forEach(b=>b.classList.toggle('hot',!!under&&b.contains(under)))});
+window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;document.body.classList.remove('dragging');if(!d.g)return;
+ d.g.style.display='none';const under=document.elementFromPoint(e.clientX,e.clientY);d.g.remove();
+ const box=under&&under.closest('[data-box]');if(box&&st.les){st.les.place[d.ci]=+box.dataset.box;st.les.held=null;st.les.just=d.ci}
+ dragJust=true;setTimeout(()=>dragJust=false,50);render()});
+</script>
+<script>
+/* ---------- promo film: problem, then the four moments, then the value ---------- */
+const fcoin=(s)=>coinSvg(s).replace('width="76" height="57"','width="150" height="113"');
+const FILM=[
+ {t0:0,t1:4,label:'The offer',k:'card',html:`<div class="card-c"><div class="sm2" data-in=".1">Mashreq NEO PLUS · Investing</div><div class="big" data-in=".3">From drop-off<br>to <em>first trade.</em></div></div>`},
+ {t0:4,t1:10,label:'The gap',html:`<div class="cap"><div class="n" data-in=".1">The gap</div><h3 data-in=".2">The offer is there. Many customers never make a first trade.</h3><p data-in=".6">Investing feels new, risky, or not for them. So they look, start setup, or add funds, and stop.</p></div>
+  <div class="els"><div class="scat">${[['Is this for me?',30,20],['Set up trading account',330,110],['What if I lose money?',40,240],['Funds added, not invested',300,350],['Where do I start?',90,460]].map(([t,x,y],i)=>`<span style="left:${x}px;top:${y}px" data-in="${(.8+i*.35).toFixed(2)}">${t}</span>`).join('')}<span class="q" data-in="3">They stop one step before the first trade.</span></div></div>`},
+ {t0:10,t1:14,label:'The customers',html:`<div class="cap"><div class="n" data-in=".1">Meet the customers</div><h3 data-in=".2">Three customers, three moments</h3><p data-in=".5">Each one is at a different step, so each gets a different nudge.</p></div>
+  <div class="els"><div class="ppl">${MOM.map((m,i)=>{const p=PER[m[2]];return `<div data-in="${(.5+i*.3).toFixed(2)}"><i>${p.name[0]}</i><span><b>${p.name}, ${p.age}</b><span>${m[1]} · ${p.tag}</span></span></div>`}).join('')}</div></div>`},
+ {t0:14,t1:19,label:'01 Discover',html:`<div class="cap"><div class="n" data-in=".1">01 · Discover</div><h3 data-in=".2">It starts with Learn More, not a sales pitch</h3><p data-in=".5">A few quick questions, shaped by the moment and the customer.</p></div>
+  <div class="els"><div class="fe" data-in=".4"><span class="k">On Home or Wealth</span><b>Your money could do more</b><span class="fp">Find out how investing works, in a few minutes.</span><div class="frow"><span class="fbtn">Learn More</span><span class="flink">Set up trading account</span></div></div>
+  <div class="fe" data-in="1.4"><b style="font-size:34px">What would you like your money to do?</b>${['Build a safety net','Grow over time','Save for something big'].map((t,i)=>`<span class="fopt" data-in="${(1.8+i*.2).toFixed(1)}" ${i===1?'data-on="2.9"':''}>${t}</span>`).join('')}</div></div>`},
+ {t0:19,t1:25,label:'02 Their journey',html:`<div class="cap"><div class="n" data-in=".1">02 · Their journey</div><h3 data-in=".2">A journey with a reward at the end</h3><p data-in=".5">Short lessons in their own numbers build confidence. Setting up their account unlocks 10 free trades.</p></div>
+  <div class="els"><div class="fpath">${[['Step 1','Saving vs investing','done','a'],['Step 2','What a share really is','cur','b'],['Step 3','Starting small','lock','c']].map(([k,t,s,p],i)=>`<div class="fpr ${p} ${s}" data-in="${(.4+i*.3).toFixed(1)}">${p==='c'?`<span><small>${k}</small><b>${t}</b></span>${fcoin(s)}`:`${fcoin(s)}<span><small>${k}</small><b>${t}</b></span>`}</div>`).join('')}</div>
+  <div class="fpr b" data-in="2.2"><span class="fgift">${ILL.gift}</span><span><small>Unlocks after setup</small><b style="color:#D4470F">10 free trades</b></span></div></div>`},
+ {t0:25,t1:30,label:'03 Back on track',html:`<div class="cap"><div class="n" data-in=".1">03 · During setup</div><h3 data-in=".2">A reason to finish setup</h3><p data-in=".5">The journey answers their doubts. Finishing setup unlocks 10 free trades. No setup data needed.</p></div>
+  <div class="els"><div class="fe" data-in=".5"><span class="k">During setup</span><b>Almost there. Any questions?</b><span class="fp">Finish setup to unlock 10 free trades.</span><div class="frow"><span class="fbtn">Learn More</span><span class="flink">Continue setup</span></div></div>
+  <div class="frow"><span class="fsaved" data-in="1.8">✓ Trading account set up</span></div>
+  <div class="frow"><span class="fchip o" data-in="2.6">You unlocked 10 free trades!</span></div></div>`},
+ {t0:30,t1:37,label:'04 For investors',html:`<div class="cap"><div class="n" data-in=".1">04 · For investors</div><h3 data-in=".2">Spotting what's next for them</h3><p data-in=".5">It reads their portfolio, surfaces what Mashreq offers beyond it, and lets them save ideas for later. No product push.</p></div>
+  <div class="els"><div class="fe fsnap" data-in=".4"><div class="tot"><span class="fp">US Stocks &amp; ETFs</span><b>$86,400</b></div><div class="fsbar"><i style="width:82%;background:#F2581F"></i><i style="width:18%;background:#FFB27A"></i></div><div class="fstand" data-in="1.3"><b>82%</b> of your money is in 4 US tech companies.</div></div>
+  <div class="fe" data-in="2.2"><span class="k">Picked for you</span><b style="font-size:34px">Gold &amp; Silver Edge</b><span class="fp">Often moves differently from shares.</span></div>
+  <span class="fsaved" data-in="3.4">✓ Saved for later</span></div>`},
+ {t0:37,t1:41,label:'Outcome',k:'card',html:`<div class="card-c"><div class="sm2" data-in=".1">Why Doshi, inside Mashreq</div><div class="big" data-in=".3">Guidance for them.<br><em>Insight for you.</em></div><div class="outs two"><div data-in="1"><span class="k2">For your customers</span><b>Personalised guidance</b><span>We get to know each customer, then build the journey that takes them to a first trade.</span></div><div data-in="1.4"><span class="k2">For Mashreq</span><b>Know why they stop</b><span>Not just where customers drop off, but why. Every answer shows what's holding them back.</span></div></div></div>`}];
+const DUR=41;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const io=(lt,d,a=.5,b=.45)=>Math.min(ease(lt/a),ease((d-lt)/b));
+const fscenes=document.getElementById('fscenes');
+fscenes.innerHTML=FILM.map((s,i)=>`<div class="fsc" data-s="${i}">${s.html}</div>`).join('');
+document.getElementById('fdots').innerHTML=FILM.map(()=>'<i></i>').join('');
+document.getElementById('fchips').innerHTML=FILM.map(s=>`<button data-t="${s.t0}">${s.label}</button>`).join('');
+document.getElementById('fscrub').insertAdjacentHTML('beforeend',FILM.slice(1).map(s=>`<span class="tk" style="left:${s.t0/DUR*100}%"></span>`).join(''));
+let ft=0,playing=false,last=0;
+function seek(t){
+ t=Math.max(0,Math.min(DUR-0.001,t));ft=t;
+ const i=FILM.findIndex(s=>t>=s.t0&&t<s.t1),sc=FILM[i],lt=t-sc.t0,d=sc.t1-sc.t0;
+ fscenes.querySelectorAll('.fsc').forEach((el,k)=>{
+  if(k!==i){el.style.opacity=0;el.style.visibility='hidden';return}
+  el.style.visibility='visible';el.style.opacity=io(lt,d,k===0?.01:.45,k===FILM.length-1?.01:.4);
+  el.querySelectorAll('[data-in]').forEach(x=>{const a=ease((lt-+x.dataset.in)/.6);x.style.opacity=a;x.style.transform=`translateY(${((1-a)*28).toFixed(1)}px)`});
+  el.querySelectorAll('[data-on]').forEach(x=>x.classList.toggle('on',lt>=+x.dataset.on));
+ });
+ document.getElementById('ftop').style.opacity=sc.k==='card'?0:1;
+ document.querySelectorAll('#fdots i').forEach((e,k)=>e.classList.toggle('on',k===i));
+ document.getElementById('ffill').style.width=(t/DUR*100)+'%';
+ const f=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;document.getElementById('ftime').textContent=`${f(t)} / ${f(DUR)}`;
+ document.querySelectorAll('#fchips button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ document.getElementById('fscrub').setAttribute('aria-valuenow',Math.round(t));
+}
+function loop(now){if(!playing)return;const dt=(now-last)/1000;last=now;if(ft+dt>=DUR){seek(DUR-0.001);setPlay(false);return}seek(ft+dt);requestAnimationFrame(loop)}
+function setPlay(p){playing=p;document.getElementById('fplay').textContent=p?'Pause':'Play';if(p){if(ft>=DUR-0.05)seek(0);last=performance.now();requestAnimationFrame(loop)}}
+document.getElementById('fplay').onclick=()=>setPlay(!playing);
+document.getElementById('frestart').onclick=()=>{seek(0);setPlay(true)};
+document.getElementById('fchips').onclick=e=>{const b=e.target.closest('[data-t]');if(b){seek(+b.dataset.t+.01);if(!playing)seek(+b.dataset.t+2.6)}};
+const scrub=document.getElementById('fscrub');
+const scrubTo=e=>{const r=scrub.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)};
+scrub.addEventListener('pointerdown',e=>{scrubTo(e);scrub.setPointerCapture(e.pointerId);const mv=ev=>scrubTo(ev),up=()=>{scrub.removeEventListener('pointermove',mv);scrub.removeEventListener('pointerup',up)};scrub.addEventListener('pointermove',mv);scrub.addEventListener('pointerup',up)});
+scrub.addEventListener('keydown',e=>{if(e.key==='ArrowRight')seek(ft+1);if(e.key==='ArrowLeft')seek(ft-1)});
+function fitStage(){const b=document.getElementById('stagebox');if(b.clientWidth)document.getElementById('fstage').style.transform=`scale(${b.clientWidth/1920})`}
+window.addEventListener('resize',fitStage);
+
+/* ---------- tabs ---------- */
+function showTab(name){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===name));
+ document.getElementById('p-film').hidden=name!=='film';document.getElementById('p-proto').hidden=name!=='proto';
+ if(name!=='film'&&playing)setPlay(false);if(name==='film')fitStage();
+ try{history.replaceState(null,'','#'+name)}catch(e){}}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+restart();
+showTab('proto');
+seek(2.8);
+</script>
+<button class="cmt-fab" id="cmt-fab" type="button" aria-haspopup="dialog" aria-controls="cmt-panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Leave a comment<span class="cmt-count" id="cmt-count" hidden></span></button>
+<aside class="cmt-panel" id="cmt-panel" role="dialog" aria-labelledby="cmt-h" hidden>
+  <div class="cmt-head"><h2 id="cmt-h">Comment on this screen</h2><button type="button" class="cmt-x" id="cmt-close" aria-label="Close comments">×</button></div>
+  <p class="cmt-where">On: <b id="cmt-ctx">Discover · Mashreq home</b></p>
+  <form id="cmt-form">
+    <label for="cmt-name">Your name</label>
+    <input id="cmt-name" type="text" autocomplete="name" placeholder="e.g. Sanju" required>
+    <label for="cmt-text">Comment</label>
+    <textarea id="cmt-text" rows="4" placeholder="What works, what doesn't, what's missing?" required></textarea>
+    <button type="submit" id="cmt-send">Send comment</button>
+    <p class="cmt-status" id="cmt-status" role="status"></p>
+  </form>
+  <div class="cmt-mine"><div class="cmt-mine-h"><b>Your comments</b><button type="button" id="cmt-copy" class="cmt-link">Copy all</button></div><ol id="cmt-list"></ol></div>
+</aside>
+<script>
+/* Comments: each one is tagged with the moment and screen, kept on this device, and sent to the team's Google Sheet. */
+const COMMENTS_URL=''; /* paste the Google Apps Script web app URL here (see README) */
+(function(){
+ const $=id=>document.getElementById(id),KEY='mq-comments',NAME='mq-name';
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+ const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+ const mom=()=>{const m=(typeof MOM!=='undefined'&&typeof S0!=='undefined')?MOM.find(x=>x[0]===S0.m):null;return m?`${m[1]} (${PER[m[2]].name})`:'Prototype'};
+ function screenLabel(){try{
+  if(st.les){const L=st.les;return `Lesson "${L.d.title}" · screen ${L.i+1} of ${L.d.scr.length}`}
+  if(st.view==='mq')return 'Mashreq '+(S0.m===1&&S0.v==='wealth'?'Wealth tab':S0.m===1||S0.m===2?'Home':'Wealth tab');
+  if(S0.m===4&&st.tab!=='journey')return st.tab==='plan'?'Plan tab':st.ex?`Idea: ${oget(st.ex.x).name}`:'Ask';
+  const d={intro:'Onboarding intro',q:`Onboarding question ${st.qi+1}`,prep:'Building the journey',journey:'My journey',won:'Step complete',ready:'Ready to invest',unlocked:'10 free trades unlocked',preview:'Step preview'}[st.dz];return d||st.dz}catch(e){return 'Prototype'}}
+ const ctx=()=>`${mom()} · ${screenLabel()}`;
+ function list(){const a=load();$('cmt-list').innerHTML='';a.slice().reverse().forEach(c=>{const li=document.createElement('li');const w=document.createElement('small');w.textContent=c.where+(c.sent?' · sent':' · not sent yet');const t=document.createElement('span');t.textContent=c.text;li.append(t,w);$('cmt-list').append(li)});
+  $('cmt-count').hidden=!a.length;$('cmt-count').textContent=a.length;$('cmt-copy').hidden=!a.length}
+ async function send(c){if(!COMMENTS_URL)return false;try{await fetch(COMMENTS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(c)});return true}catch(e){return false}}
+ async function flush(){const a=load();let ch=false;for(const c of a){if(!c.sent&&await send(c)){c.sent=true;ch=true}}if(ch){save(a);list()}}
+ function openP(){$('cmt-ctx').textContent=ctx();$('cmt-panel').hidden=false;try{$('cmt-name').value=localStorage.getItem(NAME)||''}catch(e){}( $('cmt-name').value?$('cmt-text'):$('cmt-name') ).focus();$('cmt-status').textContent='';list()}
+ $('cmt-fab').addEventListener('click',openP);$('cmt-close').addEventListener('click',()=>{$('cmt-panel').hidden=true;$('cmt-fab').focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cmt-panel').hidden){$('cmt-panel').hidden=true}});
+ $('cmt-form').addEventListener('submit',async e=>{e.preventDefault();const name=$('cmt-name').value.trim(),text=$('cmt-text').value.trim();if(!name||!text)return;
+  try{localStorage.setItem(NAME,name)}catch(e){}
+  const c={name,text,where:ctx(),moment:mom(),screen:screenLabel(),at:new Date().toISOString(),sent:false};const a=load();a.push(c);save(a);
+  $('cmt-send').disabled=true;$('cmt-status').textContent='Sending…';c.sent=await send(c);
+  const a2=load();a2[a2.length-1].sent=c.sent;save(a2);$('cmt-send').disabled=false;$('cmt-text').value='';
+  $('cmt-status').textContent=c.sent?'Thanks, your comment was sent.':(COMMENTS_URL?"Saved on this device. We'll send it when you're back online.":'Saved on this device. Use Copy all to share your comments.');list()});
+ $('cmt-copy').addEventListener('click',async()=>{const t=load().map(c=>`[${c.where}] ${c.name}: ${c.text}`).join('\n');try{await navigator.clipboard.writeText(t);$('cmt-status').textContent='Copied all your comments.'}catch(e){$('cmt-status').textContent='Copy did not work here. Select your comments in the list instead.'}});
+ window.addEventListener('online',flush);setTimeout(flush,1500);list();
+})();
+</script>
+</body>
+</html>
