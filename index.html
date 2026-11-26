@@ -403,6 +403,9 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .route.on{border-color:var(--mq);background:var(--mq-soft)}
 .route .ri{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ph-field);color:var(--mq-dark);display:flex;align-items:center;justify-content:center}
 .route.on .ri{background:#fff}
+.route.mini{flex-direction:column;gap:2px;padding:10px 14px;border-width:1px}.route.mini b{font-family:var(--f-display);font-size:14.5px;font-weight:600}.route.mini small{font-size:12.5px;color:var(--ph-muted)}
+.route.mini.on{border-width:1.5px}.rlab{margin:8px 0 -2px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.route.best{padding:16px 14px}
 .rtx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .rtx em{font-style:normal;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--mq);border-radius:99px;padding:2px 8px;margin-bottom:2px}
 .rtx b{font-family:var(--f-display);font-size:15.5px;font-weight:600}
@@ -1154,8 +1157,8 @@ function jParts(){
   :m<4?(J.route==='safe'?`<button class="btn" data-a="savego">Explore Mashreq savings</button>`:st.setup?`<button class="btn" data-a="firsttrade">${RW().go}</button>`:`<button class="btn" data-a="dosetup">${RWGO[m][0]}</button>`):`<button class="btn" data-a="rebuild">Build another journey</button>`;
  return {body,foot};
 }
-function routesParts(){const f=st.fit,order=[f,...['safe','steady','long'].filter(r=>r!==f)];
- return {body:`<div class="body" style="padding-top:14px"><p class="tiny rise" style="margin:0 0 4px">Based on what you told us</p><h2 class="h1 rise" style="--i:1">Routes that fit you</h2><p class="sm rise" style="--i:2">There's no single right product. Here's where your answers point.</p><div class="routes">${order.map((r,i)=>{const R=ROUTES[r];return `<button class="route rise ${st.rt===r?'on':''}" style="--i:${i+3}" data-a="rpick" data-r="${r}"><span class="ri">${I[R.ic]||I.grow}</span><span class="rtx">${r===f?'<em>Best fit</em>':''}<b>${R.t}</b><small>${R.d}</small>${r===f?`<span class="rwhy">${fitWhy(r)}</span>`:''}<span class="rhas">${R.has.map(x=>`<i>${x}</i>`).join('')}</span></span></button>`}).join('')}</div><p class="tiny rise" style="--i:7">Not advice. Before you invest, Mashreq's risk profile confirms what suits you.</p></div>`,
+function routesParts(){const f=st.fit,others=['safe','steady','long'].filter(r=>r!==f),R=ROUTES[f];
+ return {body:`<div class="body" style="padding-top:18px"><h2 class="h1 rise">Your best route</h2><p class="sm rise" style="--i:1">Based on your answers. You can pick another.</p><div class="routes"><button class="route best rise ${st.rt===f?'on':''}" style="--i:2" data-a="rpick" data-r="${f}"><span class="ri">${I[R.ic]||I.grow}</span><span class="rtx"><em>Best fit</em><b>${R.t}</b><span class="rwhy">${fitWhy(f)}</span></span></button><p class="tiny rise rlab" style="--i:3">Other routes</p>${others.map((r,i)=>`<button class="route mini rise ${st.rt===r?'on':''}" style="--i:${i+4}" data-a="rpick" data-r="${r}"><b>${ROUTES[r].t}</b><small>${ROUTES[r].d}</small></button>`).join('')}</div></div>`,
   foot:`<button class="btn" data-a="rgo">Start this route</button>`}}
 const SCN={steady:{y:4,s:[['Calm',[1.04,1.05,1.04,1.05]],['Bumpy',[1.07,.94,1.08,1.05]],['Rough',[.9,.97,1.08,1.09]]]},long:{y:7,s:[['Calm',[1.07,1.08,1.06,1.09,1.07,1.08,1.07]],['Bumpy',[1.14,.86,1.16,1.06,.93,1.18,1.08]],['Rough',[.72,.93,1.2,1.16,1.1,1.12,1.09]]]}};
 function scenHTML(){const r=st.J.route,S=SCN[r]||SCN.long,A=AMT[ffv('a')??1],k=st.sc||0,path=[A];S.s[k][1].forEach(g=>path.push(path[path.length-1]*g));
