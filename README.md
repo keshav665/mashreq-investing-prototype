@@ -13,13 +13,13 @@ Sign in with the **ID and password shared with your team**. One login works for 
 
 ## What to try
 
-The left panel lists three customer moments. Pick one, then tap through the phone as the customer would.
+The left panel lists the customer moments. Pick one, then tap through the phone as the customer would.
 
 | Moment | Customer | What happens |
 |---|---|---|
-| 1. Discover | Omar, 24, first salary | Sees a card on Home or Wealth, answers 5 quick questions, gets a 5-step learning journey |
-| 2. During setup | Sara, 36, dropped off during setup | Gets help with what stopped her, then a reason to finish setup: 10 free trades once her account is set up |
-| 3. Investing | Rania, 41, invests regularly | Sees what to look out for in her portfolio, explores other sectors, asks questions in her own numbers, and adds ideas to her plan |
+| 1. Discover | Omar, 28, has AED 50,000 and asks where to put it | Answers why he's investing, when he'll need the money, how much, and how much risk he can take. Sees the routes that fit (keep it safe, steady growth, long-term growth), then gets short lessons for his route, a scenario on his own amount, and a hand-off to Mashreq's risk profile |
+| 2. During setup | Sara, 36, dropped off during setup | Tells us what stopped her, answers the same questions, gets a route and lessons that deal with her worry, then a reason to finish setup |
+| 3. Investing | Rania, 41, invests regularly | Not active in this version |
 
 - **Autoplay demo:** tick it in the left panel to watch a finger tap through the questions and lessons. Tap anything to take over.
 - **Lesson language:** switch the first lesson to Arabic, right to left.

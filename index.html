@@ -54,6 +54,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pb[aria-pressed="true"]{border-color:var(--mq);background:var(--mq-soft)}
 .pb[aria-pressed="true"] i{background:var(--mq);color:#fff}
 .scn{display:flex;flex-direction:column;gap:8px}
+.sc.off{opacity:.45;cursor:default;background:var(--ph-field,#F6F3F1)}
+.ptag{display:inline-block;margin-left:8px;vertical-align:2px;font-family:var(--f-body,inherit);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px}
+.ptag.pilot{background:#FFEDE3;color:#B8400D}.ptag.future{background:#EEEAE7;color:#6B625C}
+.fnote{display:block;margin-top:4px;padding:7px 9px;border-radius:8px;background:#F7F4F2;font-size:11.5px!important}
+.fml{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:8px;font-size:12.5px;line-height:1.4;color:var(--muted)}.fml b{color:var(--ink);font-weight:600}
 .sc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;cursor:pointer;background:var(--surface);text-align:left;width:100%}
 .sc > i{grid-row:span 4;width:28px;height:28px;border-radius:50%;background:var(--ph-field);color:var(--muted);font-style:normal;font-family:var(--f-display);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .sc > :not(i){grid-column:2;min-width:0}
@@ -393,6 +398,28 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .rem .sp{width:40px;height:40px;border-radius:50%;background:var(--mq-soft);color:var(--mq);display:flex;align-items:center;justify-content:center;flex:none}
 .rem small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ph-muted)}
 .rem b{font-size:16px;font-weight:600;line-height:1.25}
+.routes{display:flex;flex-direction:column;gap:10px;margin:14px 0 10px;flex:none}
+.route{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--ph-line);border-radius:14px;padding:13px 12px;background:var(--ph-bg);color:var(--ph-ink);font-family:inherit;transition:border-color .15s,background .15s}
+.route.on{border-color:var(--mq);background:var(--mq-soft)}
+.route .ri{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ph-field);color:var(--mq-dark);display:flex;align-items:center;justify-content:center}
+.route.on .ri{background:#fff}
+.rtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rtx em{font-style:normal;align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--mq);border-radius:99px;padding:2px 8px;margin-bottom:2px}
+.rtx b{font-family:var(--f-display);font-size:15.5px;font-weight:600}
+.rtx small{font-size:13px;color:var(--ph-muted,#6B625C)}
+.rwhy{font-size:12.5px;line-height:1.4;color:var(--mq-dark);margin-top:2px}
+.rhas{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.rhas i{font-style:normal;font-size:11.5px;background:var(--ph-field);border-radius:99px;padding:3px 8px}
+.route.on .rhas i{background:#fff}
+.scchips{display:flex;gap:8px;margin:14px 0 10px}
+.scchips button{flex:1;border:1.5px solid var(--ph-line);border-radius:99px;padding:9px 0;background:var(--ph-bg);font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--ph-ink)}
+.scchips button.on{border-color:var(--mq);background:var(--mq-soft);color:var(--mq-dark)}
+.sccard{border:1px solid var(--ph-line);border-radius:14px;padding:12px;margin-bottom:10px;flex:none}
+.sclg{display:flex;gap:14px;font-size:11.5px;color:var(--ph-muted);margin-bottom:6px}.sclg span{display:flex;align-items:center;gap:6px}.sclg i{width:16px;height:0;border-top:3px solid var(--mq)}.sclg i.dash{border-top:2px dashed #C9C2BC}
+.scsvg{display:block}.scsvg path{transition:d .4s}
+.scstats{display:flex;gap:10px;margin-top:8px}.scstats span{flex:1;background:var(--ph-field);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.scstats small{font-size:11.5px;color:var(--ph-muted,#6B625C)}.scstats b{font-family:var(--f-display);font-size:16px}.scstats b.dn{color:#8A817B}
+.cm .rwtag{align-self:flex-start;margin:0}
+.rwtag{display:inline-block;align-self:center;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mq-dark);background:var(--mq-soft);border-radius:99px;padding:3px 9px;margin-bottom:6px}
 .remi{background:var(--ph-field);border-radius:12px;padding:12px 14px 12px 16px;font-size:14px;line-height:1.4;position:relative;animation:rise .4s var(--q-out) both;animation-delay:calc(.15s + var(--i) * .12s)}
 .remi::before{content:"";position:absolute;left:8px;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--mq)}
 .fb{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 24px;border-radius:20px 20px 0 0;display:flex;flex-direction:column;gap:8px;z-index:20;animation:up .3s var(--q-out)}
@@ -822,9 +849,6 @@ function sha256hex(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3
     <div class="ctrl"><button class="play" id="fplay">Play</button><button id="frestart">Restart</button><div class="scrub" id="fscrub" role="slider" aria-label="Film position" tabindex="0" aria-valuemin="0" aria-valuemax="41"><div class="tr"></div><div class="fl" id="ffill"></div></div><span class="ftime" id="ftime">0:00 / 0:41</span></div>
     <div class="fchips" id="fchips"></div>
   </div>
-  <p class="film-note">Concept film for discussion. All names, figures and copy are illustrative, for demo purposes only.</p>
-  <div hidden>
-  </div>
 </section>
 
 <section class="wrap" id="p-proto" role="tabpanel" aria-labelledby="t-proto" hidden>
@@ -886,7 +910,7 @@ const ILL={
 
 /* ---------- personas ---------- */
 const PER=[
- {k:'y',name:'Omar',age:24,tag:'First salary',ini:'OK',m:500,start:1000,bal:'AED 9,850.20',wealth:12000,cash:800,
+ {k:'y',name:'Omar',age:28,tag:'Has savings to invest',ini:'OK',m:500,start:1000,bal:'AED 58,420.50',wealth:64000,cash:800,
   pf:{total:2400,used:3,hold:[['Apple','AAPL',26,1,'Stock'],['NVIDIA','NVDA',24,1,'Stock'],['Tesla','TSLA',22,1,'Stock'],['S&P 500 ETF','VOO',28,0,'ETF']],tech:72,standN:'72%',standT:'of your money is in 3 US tech companies.',
    gaps:[['coins','You\'ve used 3 of your 10 free trades this month','7 left. They reset on the 1st.','L3','Use my 7 free trades','Decide what to do with this month\'s trades'],
          ['pie','72% is in 3 tech companies','If tech has a bad month, most of your money does too.','L4','Spread my risk','Take the 4-minute lesson, then review'],
@@ -909,15 +933,15 @@ const PER=[
 ];
 
 /* ---------- onboarding: 3 questions per moment x persona (adapted from the journey builder sets) ---------- */
-const WHY={start:'So your journey starts with what matters to you.',before:'So we don\'t explain what you already know.',month:'So the examples use numbers that feel like yours.',safety:'Investing works best on top of a safety net.',pause:'So we can help with that first.',far:'Building money and living on it need different steps.',drop:'So we show you what ups and downs really look like.',long:'Money you need soon and money for later need different choices.',better:'So your journey covers what you want to improve.',stage:'So your journey starts at the right step.',pension:'Savings through work change what you need to build yourself.',now:'So we build on how you already invest.',swing:'So the steps match how you handle swings.',check:'So we pitch the steps at your pace.'};
+const WHY={risk:'So we know how much risk feels right for you.',amount:'So the examples use your own numbers.',start:'So your journey starts with what matters to you.',before:'So we don\'t explain what you already know.',month:'So the examples use numbers that feel like yours.',safety:'Investing works best on top of a safety net.',pause:'So we can help with that first.',far:'Building money and living on it need different steps.',drop:'So we show you what ups and downs really look like.',long:'Money you need soon and money for later need different choices.',better:'So your journey covers what you want to improve.',stage:'So your journey starts at the right step.',pension:'Savings through work change what you need to build yourself.',now:'So we build on how you already invest.',swing:'So the steps match how you handle swings.',check:'So we pitch the steps at your pace.'};
 const OB={
- 1:{intro:['Let\'s see what investing could do for you','A few quick questions, then a journey made for you.'],
-  q:[[['What should your money do?',WHY.start,['Build a safety net','Grow over time','Save for something big','Not sure yet']],['How well do you know investing?',WHY.stage,['Nothing yet','A little','A fair bit']],['Have you invested before?',WHY.before,['Never','A little','Yes, somewhere else']],['Do you have emergency savings?',WHY.safety,['Yes','Some','Not yet']],['How much can you invest a month?',WHY.month,['Under AED 500','AED 500 to 1,000','More than AED 1,000','Not sure yet']]],
+ 1:{intro:['Let\'s find where your money could go','Why, when, how much and how much risk. Then a route and short lessons made for you.'],
+  q:[[['Why are you investing?',WHY.start,['Something in the next few years','Growing my money','The long term','Not sure yet']],['When will you need this money?',WHY.long,['Within 2 years','In 2 to 5 years','In 5 years or more']],['How much are you thinking of investing?',WHY.amount,['Under AED 10,000','AED 10,000 to 50,000','AED 50,000 or more']],['If it dropped 15% in a year, what would you do?',WHY.risk,['Sell, to stop the loss','Worry, but wait','Leave it, it\'s for the long term','Buy more']],['How much do you know about investing?',WHY.stage,['Nothing yet','A little','A fair bit']]],
      [['What are you planning for?',WHY.start,['A home','My children\'s education','Growing our savings','Not sure yet']],['Have you invested before?',WHY.before,['Never','A little','I invest somewhere else']],['Do you have savings for emergencies first?',WHY.safety,['Yes','Some','Not yet']]],
      [['What matters most in the next 10 years?',WHY.start,['Retiring comfortably','Income from my savings','Protecting what I\'ve built','Helping my family']],['How far away is retirement?',WHY.far,['Under 5 years','5 to 10 years','More than 10 years','I\'ve retired']],['If your investments dropped for a while, how would you feel?',WHY.drop,['I\'d want to sell','Worried, but I\'d hold on','Fine, it\'s for the long term']]]]},
  2:{intro:['Let\'s finish what you started','A few quick questions, then we\'ll help with whatever is holding you back.'],
   q:[[['What made you pause?',WHY.pause,['Not sure what I\'ll get','Worried about losing money','I needed a document','Just looking']],['Have you invested before?',WHY.before,['Never','A little','I invest somewhere else']],['How much would you start with?',WHY.month,['AED 100 to 500','AED 500 to 2,000','More than AED 2,000','Not sure yet']]],
-     [['What made you stop your setup?',WHY.pause,['I wasn\'t sure what I\'d get','I\'m worried about losing money','I needed a document','I was just looking']],['What would you like to invest for?',WHY.start,['A home','My children\'s education','Growing our savings','Not sure yet']],['Have you invested before?',WHY.before,['Never','A little','Yes, somewhere else']],['Do you have emergency savings?',WHY.safety,['Yes','Some','Not yet']],['If your investments went down for a while, how would you feel?',WHY.drop,['I\'d want to sell','A bit worried, but I\'d wait','Fine, it\'s for the long term']]],
+     [['What made you stop your setup?',WHY.pause,['I wasn\'t sure what I\'d get','I\'m worried about losing money','I needed a document','I was just looking']],['Why are you investing?',WHY.start,['A home','My children\'s education','Growing our savings','Not sure yet']],['When will you need this money?',WHY.long,['Within 2 years','In 2 to 5 years','In 5 years or more']],['How much are you thinking of investing?',WHY.amount,['Under AED 10,000','AED 10,000 to 50,000','AED 50,000 or more']],['If it dropped 15% in a year, what would you do?',WHY.risk,['Sell, to stop the loss','Worry, but wait','Leave it, it\'s for the long term','Buy more']]],
      [['What made you pause?',WHY.pause,['Not sure what I\'ll get','Worried about losing money','I needed a document','Just looking']],['How far away is retirement?',WHY.far,['Under 5 years','5 to 10 years','More than 10 years','I\'ve retired']],['If your investments dropped for a while, how would you feel?',WHY.drop,['I\'d want to sell','Worried, but I\'d hold on','Fine, it\'s for the long term']]]]},
  3:{intro:['Your funds are in. Let\'s get you ready','A few quick questions before your first trade.'],
   q:[[['What are you investing for?',WHY.start,['Growing my money','Something big in a few years','The long term','Not sure yet']],['How long could this money stay invested?',WHY.long,['Under 2 years','2 to 5 years','More than 5 years']],['Which sounds most like you?',WHY.before,['I\'ve never bought a share','I\'ve bought one or two','I know the basics']]],
@@ -931,6 +955,20 @@ const OB={
 };
 /* the goal card on the journey takes its title from the first answer */
 const GOAL={'Build a safety net':['Build your safety net','safe'],'Grow over time':['Grow your money over time','grow'],'Save for something big':['Invest for something big','target'],'A home':['Invest towards a home','home'],'My children\'s education':['Invest for your children\'s education','edu'],'Growing our savings':['Grow your family\'s savings','grow'],'Retiring comfortably':['Invest for a comfortable retirement','sun'],'Income from my savings':['Turn savings into income','coins'],'Protecting what I\'ve built':['Protect what you\'ve built','safe'],'Helping my family':['Invest for your family','home'],'Growing my money':['Grow your money','grow'],'Something big in a few years':['Invest for something big','target'],'The long term':['Invest for the long term','grow'],'Our family\'s future':['Invest for your family\'s future','home'],'Retirement':['Invest for retirement','sun'],'An income later':['Build an income for later','coins'],'Leaving something for family':['Leave something for family','home'],'Spreading my risk':['Spread your risk','pie'],'Finding new things to invest in':['Discover new opportunities','grow'],"I wasn't sure what I'd get":['See what you\'d get','info'],"I'm worried about losing money":['Invest without the worry','safe'],'I was just looking':['Get to know investing','grow'],'Using my trades well':['Use your trades well','coins'],'Investing every month':['Invest every month','repeat'],'Knowing what I own':['Know what you own','pie'],'Planning for a goal':['Plan for a goal','target'],'Planning my income':['Plan your income','coins'],'Passing it on':['Plan what you pass on','home'],"Not sure what I'll get":['See what you get','info'],'Worried about losing money':['Invest without the worry','safe'],'I needed a document':['Finish setup, ready to invest','safe'],'Just looking':['Get to know investing','grow']};
+/* routes: the fact-find points to one of three, from Mashreq's wider shelf. Never 'the right product' */
+const FF={1:{h:1,a:2,d:3},2:{h:2,a:3,d:4}};
+const AMT=[5000,25000,50000];
+const ROUTES={
+ safe:{t:'Keep it safe first',ic:'safe',d:'Savings and fixed deposits',has:['Savings','Fixed deposits'],steps:[['L1','Saving vs investing'],['p','How fixed deposits work'],['save','Pick where to keep it']]},
+ steady:{t:'Steady growth',ic:'pie',d:'Mutual funds and guided portfolios',has:['Bond & sukuk funds','Balanced funds','Guided portfolios'],steps:[['L5','What a fund is'],['p','How funds behave over 2 to 5 years'],['sim','See it through ups and downs'],['cpra','Check what suits you']]},
+ long:{t:'Long-term growth',ic:'grow',d:'Broad-market ETFs first, single stocks later',has:['Global & US ETFs','Stocks, later on'],steps:[['L3','Stocks or ETFs?'],['p','How ETFs behave over 5+ years'],['sim','See it through ups and downs'],['cpra','Check what suits you']]}};
+const ffv=k=>{const f=FF[S0.m];return f?st.ans[f[k]]:null};
+function fitRoute(){const h=ffv('h'),d=ffv('d');return h===0?'safe':(h===1||d<=1)?'steady':'long'}
+function fitWhy(r){const h=ffv('h');return r==='safe'?'You need this money within 2 years, so keeping it safe comes first.':r==='steady'?(h===1?'You\'ll need it in 2 to 5 years, so steadier choices fit better.':'A drop would worry you, so steadier choices fit better.'):'You can leave it 5+ years and stay calm through drops, so growth can come first.'}
+function routeSteps(r){const s=ROUTES[r].steps.map(x=>x.slice());if(S0.m===2&&r!=='safe'&&st.ans[0]===1)s[0]=['L2','Is my money safe?'];return s}
+/* the reward is Mashreq's to choose; these are placeholders per route */
+const RW=()=>st.J&&st.J.route==='steady'?{n:'zero fees on mutual funds',N:'Zero fees on mutual funds',d:'Invest in Mashreq mutual funds with no fees.',go:'Explore Mashreq funds',to:'Opens Mashreq\'s mutual funds.',li:['No fees on Mashreq mutual funds','For customers who finish their journey']}:{n:'10 free trades',N:'10 free trades',d:'Buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.',go:'Make my first trade',to:'Opens Mashreq\'s US Stocks & ETFs.',li:['1 trade is 1 buy or 1 sell','Resets on the 1st of every month']};
+const RWTAG='<span class="rwtag">Reward set by Mashreq</span>';
 /* journey steps: step 1 is the full lesson for the moment */
 const STEPS={1:[['L1','Saving vs investing'],['p','What a share really is'],['p','What an ETF is'],['p','Starting small'],['p','Ups and downs are normal']],
  2:[['L2','Is my money safe?'],['p','Why setup asks these questions'],['p','What happens after setup'],['p','What investing costs'],['p','Your first trade, step by step']],
@@ -941,6 +979,9 @@ const PV={'What an ETF is':['An ETF is a basket of many companies.','One trade b
  'What happens after setup':['Your trading account opens in your name.','You add money from your Mashreq account.','Then you choose your first investment.'],
  'Your first trade, step by step':['Pick a stock or ETF.','Choose how much to invest, from $1.','Check the order, then confirm.'],
  'What a share really is':['A share is a small piece of a company.','When the company does well, your piece can be worth more.','When it struggles, your piece can be worth less.'],
+ 'How fixed deposits work':['You set money aside for a fixed time, like 6 or 12 months.','The rate is agreed at the start, so you know what you\'ll get.','Your money comes back when the term ends.'],
+ 'How funds behave over 2 to 5 years':['A fund holds many bonds, sukuk or shares at once.','Bond and sukuk funds usually move less than shares.','Over 2 to 5 years, small dips often even out. Not always.'],
+ 'How ETFs behave over 5+ years':['A broad ETF rises and falls with the whole market.','Some years are down. Over 5+ years, the ups have usually outweighed them.','Staying invested through the dips is what counts.'],
  'Starting small':['You don\'t need a big sum to start.','Small, regular amounts build a habit.','You can add more as you get comfortable.'],
  'Your 10 free trades':['NEO PLUS gives you 10 free trades every month.','A trade is one buy or one sell.','They reset on the 1st, so use them or lose them.'],
  'Why setup asks these questions':['The questions check investing suits you.','They\'re required for every trading account.','Your answers stay with Mashreq.'],
@@ -978,13 +1019,19 @@ function LES(key,P){
   {t:'choice',h:'Your investment drops 10% in a week. What has actually happened?',opts:['You\'ve lost 10% for good','It\'s a loss on paper unless you sell','Mashreq keeps the difference'],ans:1,ok:'A fall only becomes a real loss when you sell. Until then, the price can recover.',no:'It\'s a loss on paper. It only becomes real if you sell, and prices can recover.'},
   {t:'remember',title:'Is my money safe?',items:['Your shares are held for you, in your name.','Prices move. A fall becomes a loss only if you sell.','Invest money you can leave for a while.']}]}}
  if(key==='L3')return {title:'Stocks or ETFs?',scr:[
-  {t:'hook',h:'Your funds are in. Now: one company, or many?',p:'Most first trades are one of two things. Let\'s see which suits you.'},
+  {t:'hook',h:'Ready to grow your money? First: one company, or many?',p:'Most first investments are one of two things. Let\'s see which suits you.'},
   {t:'cols',h:'Two ways to buy.',a:['A stock',['One company','Moves with that company\'s news','You pick each one']],b:['An ETF',['A basket of many companies','One trade buys them all','Spreads your risk']],p:'Both trade the same way in the Mashreq app.'},
   {t:'slider',h:'An ETF that follows the S&P 500 holds roughly how many companies?',min:0,max:1000,step:10,ans:500,tol:.1,fmt:n=>'about '+Math.round(n),ok:'About 500 of the biggest US companies, in one trade.',no:'About 500: the biggest US companies, all in one trade.'},
   {t:'sort',h:'Stock or ETF? Sort each one.',boxes:['Stock','ETF'],chips:[['Apple',0],['A basket of 500 US companies',1],['Tesla',0],['A global basket of 1,500 companies',1]],ok:'Single names are stocks. Baskets are ETFs.',no:'Apple and Tesla are single companies, so stocks. The baskets are ETFs.'},
   {t:'vbars',h:'One company falls 20%. What do you lose?',cols:[['Owning just that stock',20,0,'#F2581F'],['An ETF where it\'s 2%',.4,0,'#F7A06C']],max:20,fmt:n=>'−'+(n<1?n.toFixed(1):Math.round(n))+'%',p:'If a company is 2% of an ETF, a 20% fall moves the ETF about 0.4%. A whole market can still fall together.'},
   {t:'choice',h:'You have 10 free trades this month. Buying one ETF uses how many?',opts:['1','10','500'],ans:0,ok:'One trade, one basket. Your other 9 are still free this month.',no:'Just 1. An ETF is one trade, however many companies it holds.'},
   {t:'remember',title:'Stocks or ETFs?',items:['A stock is one company. An ETF is a basket.','Spreading out softens one company\'s bad day.','One ETF is one trade of your 10 free trades.']}]};
+ if(key==='L5')return {title:'What a fund is',scr:[
+  {t:'hook',h:'Not sure where to start? Many people start with a fund.',p:'A fund lets you own lots of things in one go, chosen and run by experts.'},
+  {t:'cols',h:'Two kinds you\'ll see at Mashreq.',a:['Bond & sukuk funds',['Lend to companies and governments','Smaller ups and downs','Steadier over a few years']],b:['Equity funds',['Own shares in many companies','Can grow more','Bigger ups and downs']],p:'Balanced funds mix the two.'},
+  {t:'sort',h:'Steadier or bigger swings? Sort each one.',boxes:['Steadier','Bigger swings'],chips:[['A sukuk fund',0],['A global equity fund',1],['A bond fund',0],['A single tech share',1]],ok:'Bond and sukuk funds usually move less. Shares move more, and a single share most of all.',no:'Bond and sukuk funds usually move less. Equity funds and single shares swing more.'},
+  {t:'choice',h:'Why might a fund suit money you need in 2 to 5 years?',opts:['It can never fall','It spreads your money, so one bad day hurts less','It always beats savings'],ans:1,ok:'Spreading out softens falls. It doesn\'t remove them.',no:'Funds can fall too. Spreading your money just means one bad day hurts less.'},
+  {t:'remember',title:'What a fund is',items:['A fund owns many things in one go.','Bond and sukuk funds usually move less than shares.','Funds can still fall. Pick one that fits your time.']}]};
  /* L4 for investors, built on their own portfolio */
  const drop=Math.round(pf.tech*.2);
  return {title:'Don\'t put all your eggs in one basket',scr:[
@@ -1012,7 +1059,7 @@ const TX={en:{cont:'Continue',check:'Check answer',drag:'Drag each one into a bo
 </script>
 <script>
 /* ---------- state ---------- */
-const MOM=[[1,'Discover',0,'Has never invested. Sees a card on Home or Wealth.'],[2,'During setup',1,'Started the trading account setup and dropped off.'],[4,'Investing',3,'Invests often. Gets ideas on what to explore next.']];
+const MOM=[[1,'Discover',0,'Has AED 50,000 and asks where to put it. Has never invested. Sees a card on Home or Wealth.'],[2,'During setup',1,'Started the trading account setup and dropped off.'],[4,'Investing',3,'Invests often. Gets ideas on what to explore next.']];
 const S0={p:0,m:1,v:'home',ar:false};
 let st,prepT=0;
 const fresh=()=>({drop:null,rem:{},sell:null,mp:null,ex:null,watch:{},sim:{m:-20,g:0},snapv:'hold',view:'mq',dz:'intro',qi:0,ans:[],sel:null,J:null,done:{},pv:null,les:null,tab:'ask',chat:[],plans:[],saved:{}});
@@ -1028,11 +1075,12 @@ function mcard(){
  const m=S0.m,J=st.J,n=ndone();
  const X=(ic,t,d,pg,btn,lnk)=>`<div class="mc ${m<3?'v1':'v2'}"><div class="mc-top">${ic}<span><b>${t}</b><small>${d}</small></span></div>${pg?`<div class="mc-pg"><span>${pg[1]}</span><i><u style="width:${pg[0]*100}%"></u></i></div>`:''}<div class="mc-act">${lnk?`<button class="mc-link" data-a="${lnk[1]}">${lnk[0]}</button>`:''}<button class="mc-btn" data-a="${btn[1]}">${btn[0]}</button></div></div>`;
  const lk=m===1?['Set up trading account','setup']:m===2?['Continue setup','setup']:null;
- if(m<4&&J){if(n<NS())return X(ILL.coins,'Your investing journey',`Next: ${J.steps[n][1]}`,[n/NS(),`${NS()-n} steps left, then set up to unlock 10 free trades`],['Continue','open'],lk);
-  if(!st.setup)return X(ILL.rocket,'You\'re ready to invest','Set up your account to unlock 10 free trades.',null,[RWGO[m][0],'dosetup'],null);
-  return X(ILL.gift.replace('class="rc"','class="mc-ic"'),'You unlocked 10 free trades','Use them on US stocks & ETFs.',null,['Make my first trade','firsttrade'],null)}
- if(m===1)return X(ILL.coins,'Your money could do more','See how investing works.',null,['Learn More','open'],lk);
- if(m===2)return X(ILL.ring,'Almost there. Any questions?','Finish setup to unlock 10 free trades.',[.5,'Setup: step 4 of 8'],['Learn More','open'],lk);
+ if(m<4&&J){const safe=J.route==='safe';if(n<NS())return X(ILL.coins,'Your journey: '+J.goal[0],`Next: ${J.steps[n][1]}`,[n/NS(),safe?`${NS()-n} steps left`:`${NS()-n} steps left, then set up to unlock ${RW().n}`],['Continue','open'],safe?null:lk);
+  if(safe)return X(ILL.coins,'Your money\'s in the right place','Keep it safe for now. Come back when you\'re ready to grow it.',null,['Explore savings','savego'],null);
+  if(!st.setup)return X(ILL.rocket,'You\'re ready to invest',`Set up your account to unlock ${RW().n}.`,null,[RWGO[m][0],'dosetup'],null);
+  return X(ILL.gift.replace('class="rc"','class="mc-ic"'),'You unlocked '+RW().n,'A reward set by Mashreq.',null,[RW().go,'firsttrade'],null)}
+ if(m===1)return X(ILL.coins,'Got money to invest?','Find where it could go, in a few minutes.',null,['Learn More','open'],lk);
+ if(m===2)return X(ILL.ring,'Almost there. Any questions?','Finish setup to unlock a reward.',[.5,'Setup: step 4 of 8'],['Learn More','open'],lk);
  if(m===3)return X(ILL.rocket,'Ready for your first trade?','Your funds are in.',null,['Learn More','open']);
  return X(ILL.pie,'3 new ideas for your portfolio','Picked to help it grow. Ready when you are.',null,['Take a look','open']);
 }
@@ -1057,63 +1105,82 @@ function mqR(){
 }
 
 /* ---------- Doshi space ---------- */
-const bar=(back,pct,rw,x)=>`${sb(false)}<div class="qtop">${back?`<button class="ib" data-a="${back}" aria-label="${x?'Close':'Back'}">${x?I.x:I.back}</button>`:'<span class="ib"></span>'}${pct!=null?`<div class="lbar"><i style="width:${pct}%"></i></div>`:'<span style="flex:1"></span>'}${rw?`<button class="rwb ${st.cm?'cmon':''}" data-a="reward" aria-label="10 free trades every month">${ring(RWP(),40,NS()+1)}${ILL.gift}</button>`:'<span class="ib"></span>'}</div>`;
+const bar=(back,pct,rw,x)=>`${sb(false)}<div class="qtop">${back?`<button class="ib" data-a="${back}" aria-label="${x?'Close':'Back'}">${x?I.x:I.back}</button>`:'<span class="ib"></span>'}${pct!=null?`<div class="lbar"><i style="width:${pct}%"></i></div>`:'<span style="flex:1"></span>'}${rw?`<button class="rwb ${st.cm?'cmon':''}" data-a="reward" aria-label="Your reward">${ring(RWP(),40,NS()+1)}${ILL.gift}</button>`:'<span class="ib"></span>'}</div>`;
 function hdr(){const d=st.dz,rw=!!st.J&&GAME()&&d!=='q'&&d!=='prep';
  if(S0.m===4&&st.tab==='ask'&&st.ex)return bar('exback',null);
  if(S0.m===4&&st.tab!=='journey')return bar('exit',null);
  if(d==='q')return bar('qback',(st.qi+1)/(OB[S0.m].q[S0.p].length+1)*100);
  if(d==='prep')return bar(null,100);
  if(d==='ready'||d==='won'||d==='unlocked')return bar('tojourney',null,rw);
- if(d==='preview')return bar('pvclose',null,rw);
+ if(d==='preview'||d==='scen'||d==='cpra'||d==='save')return bar('pvclose',null,rw);
+ if(d==='routes')return bar('exit',null);
  return st.J?bar('exit',null,rw,1):bar('exit',0)}
 
 /* reward: finish every step to unlock 10 free trades */
-const GAME=()=>S0.m<4;
+const GAME=()=>S0.m<4&&!(st.J&&st.J.route==='safe');
 const ring=(p,sz=40,N=NS(),w=3.5)=>{const c=sz/2,r=c-w/2-1,gap=N>1?14:0,seg=360/N,done=Math.round(p*N);
  const arc=(a0,a1)=>{const rad=a=>(a-90)*Math.PI/180,x0=c+r*Math.cos(rad(a0)),y0=c+r*Math.sin(rad(a0)),x1=c+r*Math.cos(rad(a1)),y1=c+r*Math.sin(rad(a1));return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
  return `<svg class="rring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${Array.from({length:N},(_,k)=>`<path d="${arc(k*seg+gap/2,(k+1)*seg-gap/2)}" fill="none" stroke="${k<done?'#F2581F':'#F6D9C8'}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}</svg>`};
 function wonParts(){const n=ndone(),N=NS(),left=N-n;
- return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,N+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">Step ${n} done!</h2><p class="sm rise" style="--i:4">${left} more ${left===1?'step':'steps'}, then set up your account to unlock <b style="color:var(--mq-dark)">10 free trades</b>.</p><div class="segs rise" style="--i:5">${Array.from({length:N+1},(_,i)=>`<i class="${i<n?'on':''} ${i===N?'last':''}"></i>`).join('')}</div></div>`,
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,N+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">Step ${n} done!</h2><p class="sm rise" style="--i:4">${left} more ${left===1?'step':'steps'}, then set up your account to unlock <b style="color:var(--mq-dark)">${RW().n}</b>.</p><div class="segs rise" style="--i:5">${Array.from({length:N+1},(_,i)=>`<i class="${i<n?'on':''} ${i===N?'last':''}"></i>`).join('')}</div></div>`,
   foot:`<button class="btn" data-a="tojourney">Continue journey</button>`}}
-const cmR=()=>`<div class="cm-scrim" data-a="cmx"></div><div class="cm" role="dialog" aria-label="Your reward"><b>Your reward: 10 free trades</b><p>Your ${NS()} steps help you feel ready. Set up your trading account after, and your 10 free trades unlock.</p><button data-a="cmx">Got it</button></div>`;
+const cmR=()=>`<div class="cm-scrim" data-a="cmx"></div><div class="cm" role="dialog" aria-label="Your reward">${RWTAG}<b>Your reward: ${RW().n}</b><p>Your ${NS()} steps help you feel ready. Set up your account after, and you unlock ${RW().n}.</p><button data-a="cmx">Got it</button></div>`;
 const RWGO={1:['Set up trading account','Opens Mashreq\'s trading account setup.'],2:['Finish setup','Opens Mashreq\'s trading account setup.'],3:['Choose my first trade','Opens Mashreq\'s US Stocks & ETFs.'],4:['Go to US Stocks & ETFs','Opens Mashreq\'s US Stocks & ETFs.']};
-const sheetR=()=>{const g=RWGO[S0.m],n=ndone(),N=NS(),ready=alldone(),won=!!st.setup;return `<div class="scrim" data-a="sheetx"></div><div class="sheet" role="dialog" aria-label="10 free trades every month"><span class="grab"></span><span class="bigg">${ILL.gift}</span><h3>${won?'You unlocked 10 free trades':'Unlock 10 free trades'}</h3><p>${won?'Buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.':'Your steps help you feel ready. Setting up your trading account unlocks the trades: buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.'}</p><div class="shp"><span><b>Your ${N} steps</b>${n>=N?'Done':`${n} of ${N}`}</span><i><u style="width:${n/N*100}%"></u></i><span><b>Trading account</b>${won?'Set up':'Not set up yet'}</span></div><ul class="rwl"><li>1 trade is 1 buy or 1 sell</li><li>Resets on the 1st of every month</li></ul>${won?'<button class="btn" data-a="firsttrade">Make my first trade</button>':ready?`<button class="btn" data-a="dosetup">${g[0]}</button>`:'<button class="btn" data-a="sheetx">Keep going</button>'}</div>`};
+const sheetR=()=>{const g=RWGO[S0.m],n=ndone(),N=NS(),ready=alldone(),won=!!st.setup;return `<div class="scrim" data-a="sheetx"></div><div class="sheet" role="dialog" aria-label="Your reward"><span class="grab"></span><span class="bigg">${ILL.gift}</span>${RWTAG}<h3>${won?'You unlocked '+RW().n:'Unlock '+RW().n}</h3><p>${won?RW().d:'Your steps help you feel ready. Setting up your account unlocks it. '+RW().d}</p><div class="shp"><span><b>Your ${N} steps</b>${n>=N?'Done':`${n} of ${N}`}</span><i><u style="width:${n/N*100}%"></u></i><span><b>Trading account</b>${won?'Set up':'Not set up yet'}</span></div><ul class="rwl">${RW().li.map(x=>`<li>${x}</li>`).join('')}</ul>${won?`<button class="btn" data-a="firsttrade">${RW().go}</button>`:ready?`<button class="btn" data-a="dosetup">${g[0]}</button>`:'<button class="btn" data-a="sheetx">Keep going</button>'}</div>`};
 const coinSvg=s=>{const C={lock:['#E5E5E5','#A6A6A6','#F6F6F6','#C8C8C8'],cur:['#FFCBB3','#F2581F','#FFF4EE','#F2581F'],done:['#E9E9E9','#B4B4B4','#F7F7F7','#BDBDBD']}[s];return `<svg viewBox="0 0 80 60" width="76" height="57" aria-hidden="true"><ellipse cx="40" cy="33.5" rx="38" ry="25" fill="${C[1]}"/><rect x="2" y="26" width="76" height="7.5" fill="${C[1]}"/><ellipse cx="40" cy="26" rx="38" ry="25" fill="${C[0]}"/><ellipse cx="40" cy="26" rx="26" ry="17" fill="${C[2]}"/><ellipse cx="40" cy="26" rx="19" ry="12.5" fill="${C[3]}"/>${s==='done'?'<path d="M32.5 26.5l5 3.8 10-7.6" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>':'<rect x="31" y="23.6" width="18" height="4.8" rx="2.4" fill="#fff"/><rect x="37.6" y="19.4" width="4.8" height="13.2" rx="2.4" fill="#fff"/>'}</svg>`};
 const BIGCOINS=`<svg class="illo" width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="100" rx="58" ry="7" fill="#F3E6DD"/><g><ellipse cx="55" cy="84" rx="30" ry="11" fill="#E4501A"/><rect x="25" y="70" width="60" height="14" fill="#E4501A"/><ellipse cx="55" cy="70" rx="30" ry="11" fill="#F7853F"/><ellipse cx="55" cy="70" rx="19" ry="6.5" fill="#FFB27A"/></g><g><ellipse cx="96" cy="66" rx="28" ry="10" fill="#D4470F"/><rect x="68" y="40" width="56" height="26" fill="#D4470F"/><ellipse cx="96" cy="40" rx="28" ry="10" fill="#FF9A5C"/><ellipse cx="96" cy="40" rx="17" ry="6" fill="#FFD2B5"/></g><path d="M112 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F2581F"/><path d="M34 34l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#FFB27A"/></svg>`;
 function qParts(){
  const P=P_(),Q=OB[S0.m],qs=Q.q[S0.p];
- if(st.dz==='intro')return {body:`<div class="body cen"><p class="hello rise">Hi ${P.name},</p><h2 class="h1 rise" style="--i:1">${Q.intro[0]}</h2><p class="sm rise" style="--i:2">${Q.intro[1]}</p><div class="rise" style="--i:3;display:flex;justify-content:center">${BIGCOINS}</div><div class="meta rise" style="--i:4"><span>5 quick questions</span><span>About a minute</span>${S0.m<4?'<span class="mgift">10 free trades once you\'re set up</span>':''}</div></div>`,foot:`<button class="btn" data-a="qstart">Let's go</button>`};
+ if(st.dz==='intro')return {body:`<div class="body cen"><p class="hello rise">Hi ${P.name},</p><h2 class="h1 rise" style="--i:1">${Q.intro[0]}</h2><p class="sm rise" style="--i:2">${Q.intro[1]}</p><div class="rise" style="--i:3;display:flex;justify-content:center">${BIGCOINS}</div><div class="meta rise" style="--i:4"><span>5 quick questions</span><span>About a minute</span>${S0.m<4?'<span class="mgift">A reward once you\'re set up</span>':''}</div></div>`,foot:`<button class="btn" data-a="qstart">Let's go</button>`};
  if(st.dz==='q'){const q=qs[st.qi];
   return {body:`<div class="body" style="padding-top:22px"><h2 class="h1 qh rise">${q[0]}</h2><p class="why rise" style="--i:1">${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button class="opt rise ${st.sel===j?'on':''}" style="--i:${j+2}" data-o="${j}">${o}</button>`).join('')}</div></div>`,
    foot:`<button class="btn" data-a="qnext" ${st.sel==null?'disabled':''}>Continue</button>`}}
  /* prep */
- clearTimeout(prepT);prepT=setTimeout(()=>{if(st.dz==='prep'){st.dz='journey';render()}},1900);
- return {body:`<div class="body cen"><div style="display:flex;justify-content:center">${BIGCOINS}</div><h2 class="h1">Building your journey</h2><p class="sm">We'll turn what you told us into a few short steps.</p><ul class="prep">${['Reading your answers','Picking your steps',S0.m<4?'Adding your 10 free trades reward':'Matching it to your portfolio'].map((t,i)=>`<li style="animation-delay:${.2+i*.5}s">${I.check}${t}</li>`).join('')}</ul></div>`,foot:''};
+ clearTimeout(prepT);prepT=setTimeout(()=>{if(st.dz==='prep'){st.dz=S0.m<4?'routes':'journey';render()}},1900);
+ return {body:`<div class="body cen"><div style="display:flex;justify-content:center">${BIGCOINS}</div><h2 class="h1">Building your journey</h2><p class="sm">We'll turn what you told us into a few short steps.</p><ul class="prep">${['Reading your answers','Picking your steps',S0.m<4?'Matching you to a route':'Matching it to your portfolio'].map((t,i)=>`<li style="animation-delay:${.2+i*.5}s">${I.check}${t}</li>`).join('')}</ul></div>`,foot:''};
 }
-function buildJourney(){const a=st.ans,qs=OB[S0.m].q[S0.p],first=qs[0][2][a[0]];
+function buildJourney(){if(S0.m<4){st.fit=fitRoute();st.rt=st.fit;return}const a=st.ans,qs=OB[S0.m].q[S0.p],first=qs[0][2][a[0]];
  st.J={goal:GOAL[first]||['Get started with investing','grow'],steps:STEPS[S0.m]};st.done={};st.cm=GAME()}
 function jParts(){
  const P=P_(),J=st.J,n=ndone(),m=S0.m;
- const strip=m<4?`<div class="rstrip rise">${ILL.gift}<span><b>10 free trades every month</b>Your NEO PLUS benefit in US stocks &amp; ETFs</span><button data-a="neo">Learn More</button></div>`
+ const strip=m<4?(GAME()?`<div class="rstrip rise">${ILL.gift}<span><b>${RW().N}</b>Reward set by Mashreq · unlocks once you're set up</span></div>`:'')
   :`<div class="rstrip rise">${ILL.gift}<span><b>${P.pf.used} of 10 free trades used</b>This month · they reset on the 1st</span></div>`;
  const rows=J.steps.map((s,k)=>{const stt=st.done[k]?'done':k===n?'cur':'lock',pos=['a','b','c','b'][k%4];
   const txt=`<span class="jt"><small>Step ${k+1}</small><b>${s[1]}</b></span>`;
   const btn=`<button class="coin ${stt}" ${stt==='lock'?'disabled':''} data-a="step" data-s="${k}" aria-label="Step ${k+1}: ${s[1]}">${stt==='cur'?'<span class="glow"></span><span class="rp"></span><span class="rp r2"></span>':''}<span class="cf">${coinSvg(stt)}</span><span class="csh"></span></button>`;
-  return `<div class="jrow2 ${pos} ${stt}" style="--d:${k*120}ms">${btn+txt}</div>`}).join('')+(GAME()?`<div class="jrow2 c setrow ${st.setup?'done':alldone()?'cur':'lock'}" style="--d:${J.steps.length*120}ms"><button class="setcoin" data-a="dosetup" ${alldone()&&!st.setup?'':'disabled'} aria-label="Set up your trading account">${st.setup?I.check:I.safe}</button><span class="jt"><small>Last step</small><b>Set up your trading account</b><em>${st.setup?'Done':'Inside the Mashreq app'}</em></span></div><div class="jrow2 a rwrow ${st.setup?'won':''}" style="--d:${(J.steps.length+1)*120}ms"><button class="giftcoin" data-a="reward" aria-label="Reward: 10 free trades">${ILL.gift}</button><span class="jt"><small>Reward</small><b>10 free trades</b><em>${st.setup?'Unlocked':'Unlocks when your account is set up'}</em></span></div>`:'');
+  return `<div class="jrow2 ${pos} ${stt}" style="--d:${k*120}ms">${btn+txt}</div>`}).join('')+(GAME()?`<div class="jrow2 c setrow ${st.setup?'done':alldone()?'cur':'lock'}" style="--d:${J.steps.length*120}ms"><button class="setcoin" data-a="dosetup" ${alldone()&&!st.setup?'':'disabled'} aria-label="Set up your trading account">${st.setup?I.check:I.safe}</button><span class="jt"><small>Last step</small><b>${J.route==='steady'?'Set up investing':'Set up your trading account'}</b><em>${st.setup?'Done':'Inside the Mashreq app'}</em></span></div><div class="jrow2 a rwrow ${st.setup?'won':''}" style="--d:${(J.steps.length+1)*120}ms"><button class="giftcoin" data-a="reward" aria-label="Reward: ${RW().N}">${ILL.gift}</button><span class="jt"><small>Reward set by Mashreq</small><b>${RW().N}</b><em>${st.setup?'Unlocked':'Unlocks when your account is set up'}</em></span></div>`:'');
  const body=`<div class="body" style="padding-top:12px"><div class="rise" style="--i:1"><p class="tiny" style="margin:2px 0 6px">${n?'Welcome back':'Based on what you told us'}</p><div class="gcard"><span class="gi">${I[J.goal[1]]||I.grow}</span><span><b>${J.goal[0]}</b><small>${NS()} steps</small><span class="gpb"><i style="width:${n/NS()*100}%"></i></span></span></div></div><div class="jpath2">${rows}</div></div>`;
  const foot=n<NS()?`<button class="btn" data-a="step" data-s="${n}">${n?'Continue to step '+(n+1):'Start step 1'}</button>`
-  :m<4?(st.setup?`<button class="btn" data-a="firsttrade">Make my first trade</button>`:`<button class="btn" data-a="dosetup">${RWGO[m][0]}</button>`):`<button class="btn" data-a="rebuild">Build another journey</button>`;
+  :m<4?(J.route==='safe'?`<button class="btn" data-a="savego">Explore Mashreq savings</button>`:st.setup?`<button class="btn" data-a="firsttrade">${RW().go}</button>`:`<button class="btn" data-a="dosetup">${RWGO[m][0]}</button>`):`<button class="btn" data-a="rebuild">Build another journey</button>`;
  return {body,foot};
 }
+function routesParts(){const f=st.fit,order=[f,...['safe','steady','long'].filter(r=>r!==f)];
+ return {body:`<div class="body" style="padding-top:14px"><p class="tiny rise" style="margin:0 0 4px">Based on what you told us</p><h2 class="h1 rise" style="--i:1">Routes that fit you</h2><p class="sm rise" style="--i:2">There's no single right product. Here's where your answers point.</p><div class="routes">${order.map((r,i)=>{const R=ROUTES[r];return `<button class="route rise ${st.rt===r?'on':''}" style="--i:${i+3}" data-a="rpick" data-r="${r}"><span class="ri">${I[R.ic]||I.grow}</span><span class="rtx">${r===f?'<em>Best fit</em>':''}<b>${R.t}</b><small>${R.d}</small>${r===f?`<span class="rwhy">${fitWhy(r)}</span>`:''}<span class="rhas">${R.has.map(x=>`<i>${x}</i>`).join('')}</span></span></button>`}).join('')}</div><p class="tiny rise" style="--i:7">Not advice. Before you invest, Mashreq's risk profile confirms what suits you.</p></div>`,
+  foot:`<button class="btn" data-a="rgo">Start this route</button>`}}
+const SCN={steady:{y:4,s:[['Calm',[1.04,1.05,1.04,1.05]],['Bumpy',[1.07,.94,1.08,1.05]],['Rough',[.9,.97,1.08,1.09]]]},long:{y:7,s:[['Calm',[1.07,1.08,1.06,1.09,1.07,1.08,1.07]],['Bumpy',[1.14,.86,1.16,1.06,.93,1.18,1.08]],['Rough',[.72,.93,1.2,1.16,1.1,1.12,1.09]]]}};
+function scenHTML(){const r=st.J.route,S=SCN[r]||SCN.long,A=AMT[ffv('a')??1],k=st.sc||0,path=[A];S.s[k][1].forEach(g=>path.push(path[path.length-1]*g));
+ const all=S.s.flatMap(x=>{const p=[A];x[1].forEach(g=>p.push(p[p.length-1]*g));return p}),mx=Math.max(...all)*1.04,mn=Math.min(...all)*.96,W=300,H=150,X=i=>8+i/(S.y)*(W-16),Y=v=>H-10-(v-mn)/(mx-mn)*(H-24);
+ const d=path.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''),lo=Math.min(...path),end=path[path.length-1];
+ return `<div class="sclg"><span><i class="ln"></i>${S.s[k][0]} scenario</span><span><i class="dash"></i>What you put in: ${aed(A)}</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" class="scsvg" aria-label="${S.s[k][0]} scenario over ${S.y} years"><line x1="8" x2="${W-8}" y1="${Y(A)}" y2="${Y(A)}" stroke="#D9D3CE" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="#F2581F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${path.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===path.length-1?4.5:2.5}" fill="${v<A?'#B4B4B4':'#F2581F'}"/>`).join('')}<text x="8" y="${H-1}" font-size="10" fill="#8A817B">Today</text><text x="${W-8}" y="${H-1}" text-anchor="end" font-size="10" fill="#8A817B">${S.y} years</text></svg>
+ <div class="scstats"><span><small>After ${S.y} years</small><b>${aed(Math.round(end/100)*100)}</b></span><span><small>Lowest point</small><b class="${lo<A?'dn':''}">${aed(Math.round(lo/100)*100)}</b></span></div>`}
+function scenParts(){const k=st.pv,r=st.J.route,S=SCN[r]||SCN.long,A=AMT[ffv('a')??1];
+ return {body:`<div class="body"><p class="tiny" style="text-transform:uppercase;letter-spacing:.06em;color:var(--mq);font-weight:600">Step ${k+1} of ${NS()}</p><h2 class="h1 rise">See ${aed(A)} through ups and downs</h2><p class="sm rise" style="--i:1">Pick a scenario and watch what could happen over ${S.y} years on the ${r==='steady'?'Steady growth':'Long-term growth'} route.</p><div class="scchips rise" style="--i:2">${S.s.map((x,i)=>`<button class="${(st.sc||0)===i?'on':''}" data-a="scpick" data-x="${i}">${x[0]}</button>`).join('')}</div><div class="sccard rise" id="scen" style="--i:3">${scenHTML()}</div><p class="tiny rise" style="--i:4">Pre-built scenarios, not forecasts. Real returns can be higher or lower, and you could get back less than you put in.</p></div>`,
+  foot:`<button class="btn" data-a="pvdone">Complete step</button>`}}
+function cpraParts(){const k=st.pv;
+ return {body:`<div class="body"><p class="tiny" style="text-transform:uppercase;letter-spacing:.06em;color:var(--mq);font-weight:600">Step ${k+1} of ${NS()}</p><h2 class="h1 rise">Check what suits you</h2><p class="sm rise" style="--i:1">Before you invest, Mashreq asks a few questions about you and your money. It's called your risk profile.</p>${[['Your goals and time','What it\'s for, and when you\'ll need it.'],['How you handle ups and downs','What you\'d do if your money fell for a while.'],['What you know','So what you buy matches your experience.']].map((x,i)=>`<div class="remi" style="--i:${i}"><b>${x[0]}</b> ${x[1]}</div>`).join('')}<p class="tiny rise" style="--i:5">Your journey so far gets you ready for it. Mashreq's profile decides what you can invest in.</p></div>`,
+  foot:`<button class="btn" data-a="pvdone">Start my risk profile</button>`}}
+function saveParts(){const k=st.pv;
+ return {body:`<div class="body"><p class="tiny" style="text-transform:uppercase;letter-spacing:.06em;color:var(--mq);font-weight:600">Step ${k+1} of ${NS()}</p><h2 class="h1 rise">Pick where to keep it</h2><p class="sm rise" style="--i:1">For money you need within 2 years, these keep it safe while it earns a little.</p><div class="routes">${[['safe','Savings account','Take money out any time.','Best for money you might need suddenly'],['coins','Fixed deposit','Lock it for 6 or 12 months at a set rate.','Best when you know the date you need it']].map((x,i)=>`<div class="route rise" style="--i:${i+2}"><span class="ri">${I[x[0]]||I.safe}</span><span class="rtx"><b>${x[1]}</b><small>${x[2]}</small><span class="rwhy">${x[3]}</span></span></div>`).join('')}</div><p class="tiny rise" style="--i:5">When you're ready to grow money for later, come back and we'll build an investing journey.</p></div>`,
+  foot:`<button class="btn" data-a="pvdone">Explore Mashreq savings</button>`}}
 function pvParts(){const k=st.pv,t=st.J.steps[k][1],pts=PV[t]||[];
  return {body:`<div class="body"><p class="tiny" style="text-transform:uppercase;letter-spacing:.06em;color:var(--mq);font-weight:600">Step ${k+1} of ${NS()}</p><p class="lh big stmt">${t}</p>${pts.map((x,i)=>`<div class="remi" style="--i:${i}">${x}</div>`).join('')}<p class="tiny rise" style="--i:5">In the full version, this is an interactive lesson like step 1.</p></div>`,
   foot:`<button class="btn" data-a="pvdone">Complete step</button>`}}
 function readyParts(){const g=RWGO[S0.m];
- return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,NS()+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">You're ready to invest</h2><p class="sm rise" style="--i:4">All ${NS()} steps done. One last thing: set up your trading account, and your <b style="color:var(--mq-dark)">10 free trades</b> unlock.</p><span class="rchip rise" style="--i:5">About 5 minutes in the Mashreq app</span></div>`,
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="wring">${ring(RWP(),132,NS()+1,8)}<span class="wg">${ILL.gift}</span></span><h2 class="h1 rise" style="--i:3">You're ready to invest</h2><p class="sm rise" style="--i:4">All ${NS()} steps done. One last thing: ${st.J.route==='steady'?'set up investing':'set up your trading account'}, and you unlock <b style="color:var(--mq-dark)">${RW().n}</b>.</p><span class="rchip rise" style="--i:5">About 5 minutes in the Mashreq app</span></div>`,
   foot:`<button class="btn" data-a="dosetup">${g[0]}</button><button class="btn ghost" data-a="tojourney">Back to my journey</button>`}}
 function unlockedParts(){
- return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="burst"><i></i><i></i><i></i><i></i><i></i><i></i><span class="badge">${ILL.gift}</span></span><span class="okpill rise" style="--i:2">${I.check} Trading account set up</span><h2 class="h1 rise" style="--i:3">You unlocked 10 free trades!</h2><p class="sm rise" style="--i:4">Buy or sell US stocks and ETFs with no trading fee, up to 10 times a month.</p><span class="rchip rise" style="--i:5">NEO PLUS · every month</span></div>`,
-  foot:`<button class="btn" data-a="firsttrade">Make my first trade</button><button class="btn ghost" data-a="tojourney">Back to my journey</button>`}}
+ return {body:`<div class="body cen" style="text-align:center;gap:14px"><span class="burst"><i></i><i></i><i></i><i></i><i></i><i></i><span class="badge">${ILL.gift}</span></span><span class="okpill rise" style="--i:2">${I.check} Trading account set up</span><h2 class="h1 rise" style="--i:3">You unlocked ${RW().n}!</h2><p class="sm rise" style="--i:4">${RW().d}</p><span class="rchip rise" style="--i:5">Reward set by Mashreq</span></div>`,
+  foot:`<button class="btn" data-a="firsttrade">${RW().go}</button><button class="btn ghost" data-a="tojourney">Back to my journey</button>`}}
 
 /* moment 4: Ask */
 const SUGG=[['Find new opportunities for me','explore'],['Which sectors am I missing?','missing'],['Put my $5,000 cash to work','cash'],['Protect my $70,800 in tech','outside'],['Plan my monthly investing','plan'],['Should I sell Apple?',3]];
@@ -1280,7 +1347,7 @@ function buildCard(){const Q=OB[4];
 
 function dzR(){
  const m=S0.m;let p;
- if(m<4){p=st.dz==='journey'?jParts():st.dz==='won'?wonParts():st.dz==='unlocked'?unlockedParts():st.dz==='ready'?readyParts():st.dz==='preview'?pvParts():qParts();
+ if(m<4){p=st.dz==='journey'?jParts():st.dz==='routes'?routesParts():st.dz==='scen'?scenParts():st.dz==='cpra'?cpraParts():st.dz==='save'?saveParts():st.dz==='won'?wonParts():st.dz==='unlocked'?unlockedParts():st.dz==='ready'?readyParts():st.dz==='preview'?pvParts():qParts();
   return `<div class="scr">${hdr()}${p.body}${p.foot?`<div class="foot">${p.foot}</div>`:''}${st.cm&&st.dz==='journey'?cmR():''}${st.sheet?sheetR():''}</div>`}
  const t=st.tab;
  if(t==='ask')p=askParts();
@@ -1348,7 +1415,7 @@ function lfin(){const L=st.les,msg=tx('done');
 const scrEl=document.getElementById('screen');
 function selOpt(){scrEl.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',+b.dataset.o===st.sel));const c=scrEl.querySelector('[data-a="qnext"]');if(c)c.disabled=st.sel==null}
 /* presenting: each customer's answers are pre-set and tapped for them */
-const ANS={1:[1,0,0,1,1],2:[1,1,0,1,1],3:[0,2,2,1,1],4:[0,0,0,0,1]};
+const ANS={1:[1,2,2,2,0],2:[1,1,1,1,1],3:[0,2,2,1,1],4:[0,0,0,0,1]};
 let autoT=[],lastW=0;const cancelAuto=()=>{autoT.forEach(clearTimeout);autoT=[]};
 /* autoplay: a visible finger moves to each target and taps it, at a reading pace */
 const AUTO=()=>{const a=document.getElementById('auto');return !!(a&&a.checked)};
@@ -1377,6 +1444,7 @@ function autoOnb(){if(!AUTO()||st.les||st.view!=='dz'||st.qmanual)return;
  if(st.dz==='intro'&&!st.J){later(1800,()=>tapEl(scrEl.querySelector('[data-a="qstart"]')));return}
  if(st.dz==='q'&&st.sel==null){const pick=ANS[S0.m][st.qi],qi=st.qi;
   later(1400,()=>{if(st.qi!==qi)return;tapEl(scrEl.querySelector(`.opt[data-o="${pick}"]`),null,()=>later(650,()=>{if(st.qi===qi)tapEl(scrEl.querySelector('[data-a="qnext"]'))}))});return}
+ if(st.dz==='routes'){later(3200,()=>tapEl(scrEl.querySelector('[data-a="rgo"]')));return}
  if(st.dz==='journey'&&st.cm){later(2600,()=>tapEl(scrEl.querySelector('.cm button')))}}
 /* lessons: one next action per render, chosen from the lesson state */
 const READ={hook:2800,cols:3400,vbars:3800,donut:3200,bars:3000};
@@ -1400,7 +1468,7 @@ function render(){cancelAuto();scrEl.innerHTML=st.les?lessonR():st.view==='mq'?m
  if(!st.les&&!(st.view==='dz'&&AUTO()))hideFinger();
  const ab=document.getElementById('askbody');if(ab&&st.scrollAsk){ab.scrollTop=ab.scrollHeight;st.scrollAsk=false}}
 function rail(){
- document.getElementById('moments').innerHTML=MOM.map(([k,n,pi,d],ix)=>{const p=PER[pi];return `<div class="sc" role="button" tabindex="0" aria-pressed="${S0.m===k}" data-m="${k}"><i>${ix+1}</i><b>${n}</b><span class="who"><em>${p.name[0]}</em>${p.name}, ${p.age} · ${p.tag}</span><small>${d}</small>${k===1?`<div class="subs">${[['home','On Home'],['wealth','On Wealth']].map(([v,l])=>`<button aria-pressed="${S0.m===1&&S0.v===v}" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}
+ document.getElementById('moments').innerHTML=MOM.map(([k,n,pi,d],ix)=>{const p=PER[pi];return `<div class="sc${k===4?' off':''}" ${k===4?'aria-disabled="true"':`role="button" tabindex="0" aria-pressed="${S0.m===k}" data-m="${k}"`}><i>${ix+1}</i><b>${n}${k===4?'<span class="ptag future">Not active in this version</span>':''}</b><span class="who"><em>${p.name[0]}</em>${p.name}, ${p.age} · ${p.tag}</span><small>${d}</small>${k===1?`<div class="subs">${[['home','On Home'],['wealth','On Wealth']].map(([v,l])=>`<button aria-pressed="${S0.m===1&&S0.v===v}" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}
 function restart(){clearTimeout(prepT);S0.p=MOM.find(x=>x[0]===S0.m)[2];st=fresh();rail();render()}
 let toastT;
 function toast(t){scrEl.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;scrEl.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2200)}
@@ -1441,9 +1509,13 @@ scrEl.addEventListener('click',e=>{
   case 'qnext':st.ans[st.qi]=st.sel;if(st.qi<OB[S0.m].q[S0.p].length-1){st.qi++;st.sel=st.ans[st.qi]??null}else{st.dz='prep';buildJourney()}break;
   case 'redo':st.J=null;st.done={};st.dz='q';st.qi=0;st.sel=st.ans[0]??null;break;
   case 'rebuild':st.J=null;st.done={};st.dz='intro';break;
-  case 'step':{const s=+a.dataset.s,stp=st.J.steps[s];if(stp[0]==='p'){st.pv=s;st.dz='preview'}else{startLesson(stp[0],s,'journey');return}break}
+  case 'step':{const s=+a.dataset.s,stp=st.J.steps[s],ty=stp[0];if(ty==='p'||ty==='sim'||ty==='cpra'||ty==='save'){st.pv=s;st.dz={p:'preview',sim:'scen',cpra:'cpra',save:'save'}[ty];st.sc=0}else{startLesson(ty,s,'journey');return}break}
+  case 'rpick':st.rt=a.dataset.r;scrEl.querySelectorAll('.route').forEach(b=>b.classList.toggle('on',b.dataset.r===st.rt));return;
+  case 'rgo':{const r=st.rt||st.fit,R=ROUTES[r];st.J={goal:[R.t,R.ic],steps:routeSteps(r),route:r};st.done={};st.cm=GAME();st.dz='journey';break}
+  case 'scpick':{st.sc=+a.dataset.x;scrEl.querySelectorAll('.scchips button').forEach(b=>b.classList.toggle('on',+b.dataset.x===st.sc));const w=document.getElementById('scen');if(w)w.innerHTML=scenHTML();return}
+  case 'savego':toast('Opens Mashreq\'s savings and fixed deposits.');return;
   case 'pvclose':st.dz='journey';break;
-  case 'pvdone':st.done[st.pv]=true;if(GAME())st.dz=alldone()?'ready':'won';else{st.dz='journey';toast('Step complete.')}break;
+  case 'pvdone':{const ty=st.J.steps[st.pv][0],msg={cpra:'Opens Mashreq\'s risk profile (CPRA).',save:'Opens Mashreq\'s savings and fixed deposits.'}[ty]||(GAME()?'':'Step complete.');st.done[st.pv]=true;if(GAME())st.dz=alldone()?'ready':'won';else st.dz='journey';render();if(msg)toast(msg);return}
   case 'ready':st.dz='ready';break;
   case 'tojourney':st.dz='journey';break;
   case 'reward':st.cm=false;st.sheet=true;break;
@@ -1451,7 +1523,7 @@ scrEl.addEventListener('click',e=>{
   case 'sheetx':st.sheet=false;break;
   case 'rwgo':st.sheet=false;render();toast(RWGO[S0.m][1]);return;
   case 'dosetup':if(!alldone()){toast(RWGO[S0.m][1]);return}st.sheet=false;st.setup=true;st.view='dz';st.dz='unlocked';render();toast('Trading account set up in the Mashreq app.');return;
-  case 'firsttrade':st.sheet=false;render();toast('Opens Mashreq\'s US Stocks & ETFs.');return;
+  case 'firsttrade':st.sheet=false;render();toast(RW().to);return;
   case 'tab':st.tab=a.dataset.t;if(st.tab==='journey'&&st.dz==='preview')st.dz='journey';break;
   case 'glearn':{const g=P_().pf.gaps[+a.dataset.g];startLesson(g[3],g[3]==='L4'&&st.J?0:null,'ask');return}
   case 'gsave':{const i=+a.dataset.g,g=P_().pf.gaps[i];if(!st.saved['g'+i]){st.saved['g'+i]=1;st.plans.unshift({t:g[4],n:g[5]});toast('Added to plan.')}break}
@@ -1523,12 +1595,12 @@ const FILM=[
   <div class="els"><div class="scat">${[['Is this for me?',30,20],['Set up trading account',330,110],['What if I lose money?',40,240],['Funds added, not invested',300,350],['Where do I start?',90,460]].map(([t,x,y],i)=>`<span style="left:${x}px;top:${y}px" data-in="${(.8+i*.35).toFixed(2)}">${t}</span>`).join('')}<span class="q" data-in="3">They stop one step before the first trade.</span></div></div>`},
  {t0:10,t1:14,label:'The customers',html:`<div class="cap"><div class="n" data-in=".1">Meet the customers</div><h3 data-in=".2">Three customers, three moments</h3><p data-in=".5">Each one is at a different step, so each gets a different nudge.</p></div>
   <div class="els"><div class="ppl">${MOM.map((m,i)=>{const p=PER[m[2]];return `<div data-in="${(.5+i*.3).toFixed(2)}"><i>${p.name[0]}</i><span><b>${p.name}, ${p.age}</b><span>${m[1]} · ${p.tag}</span></span></div>`}).join('')}</div></div>`},
- {t0:14,t1:19,label:'01 Discover',html:`<div class="cap"><div class="n" data-in=".1">01 · Discover</div><h3 data-in=".2">It starts with Learn More, not a sales pitch</h3><p data-in=".5">A few quick questions, shaped by the moment and the customer.</p></div>
-  <div class="els"><div class="fe" data-in=".4"><span class="k">On Home or Wealth</span><b>Your money could do more</b><span class="fp">Find out how investing works, in a few minutes.</span><div class="frow"><span class="fbtn">Learn More</span><span class="flink">Set up trading account</span></div></div>
-  <div class="fe" data-in="1.4"><b style="font-size:34px">What would you like your money to do?</b>${['Build a safety net','Grow over time','Save for something big'].map((t,i)=>`<span class="fopt" data-in="${(1.8+i*.2).toFixed(1)}" ${i===1?'data-on="2.9"':''}>${t}</span>`).join('')}</div></div>`},
- {t0:19,t1:25,label:'02 Their journey',html:`<div class="cap"><div class="n" data-in=".1">02 · Their journey</div><h3 data-in=".2">A journey with a reward at the end</h3><p data-in=".5">Short lessons in their own numbers build confidence. Setting up their account unlocks 10 free trades.</p></div>
-  <div class="els"><div class="fpath">${[['Step 1','Saving vs investing','done','a'],['Step 2','What a share really is','cur','b'],['Step 3','Starting small','lock','c']].map(([k,t,s,p],i)=>`<div class="fpr ${p} ${s}" data-in="${(.4+i*.3).toFixed(1)}">${p==='c'?`<span><small>${k}</small><b>${t}</b></span>${fcoin(s)}`:`${fcoin(s)}<span><small>${k}</small><b>${t}</b></span>`}</div>`).join('')}</div>
-  <div class="fpr b" data-in="2.2"><span class="fgift">${ILL.gift}</span><span><small>Unlocks after setup</small><b style="color:#D4470F">10 free trades</b></span></div></div>`},
+ {t0:14,t1:19,label:'01 Discover',html:`<div class="cap"><div class="n" data-in=".1">01 · Discover</div><h3 data-in=".2">It starts with Learn More, not a sales pitch</h3><p data-in=".5">A few quick questions on goal, time and comfort with risk point each customer to a route that fits.</p></div>
+  <div class="els"><div class="fe" data-in=".4"><span class="k">On Home or Wealth</span><b>Got money to invest?</b><span class="fp">Find where it could go, in a few minutes.</span><div class="frow"><span class="fbtn">Learn More</span><span class="flink">Set up trading account</span></div></div>
+  <div class="fe" data-in="1.4"><b style="font-size:34px">When will you need this money?</b>${['Within 2 years','In 2 to 5 years','In 5 years or more'].map((t,i)=>`<span class="fopt" data-in="${(1.8+i*.2).toFixed(1)}" ${i===2?'data-on="2.9"':''}>${t}</span>`).join('')}</div></div>`},
+ {t0:19,t1:25,label:'02 Their journey',html:`<div class="cap"><div class="n" data-in=".1">02 · Their journey</div><h3 data-in=".2">A journey with a reward at the end</h3><p data-in=".5">Short lessons in their own numbers build confidence. Setting up their account unlocks a reward Mashreq chooses.</p></div>
+  <div class="els"><div class="fpath">${[['Step 1','Stocks or ETFs?','done','a'],['Step 2','How ETFs behave over 5+ years','cur','b'],['Step 3','See it through ups and downs','lock','c']].map(([k,t,s,p],i)=>`<div class="fpr ${p} ${s}" data-in="${(.4+i*.3).toFixed(1)}">${p==='c'?`<span><small>${k}</small><b>${t}</b></span>${fcoin(s)}`:`${fcoin(s)}<span><small>${k}</small><b>${t}</b></span>`}</div>`).join('')}</div>
+  <div class="fpr b" data-in="2.2"><span class="fgift">${ILL.gift}</span><span><small>Reward set by Mashreq</small><b style="color:#D4470F">10 free trades</b></span></div></div>`},
  {t0:25,t1:30,label:'03 Back on track',html:`<div class="cap"><div class="n" data-in=".1">03 · During setup</div><h3 data-in=".2">A reason to finish setup</h3><p data-in=".5">The journey answers their doubts. Finishing setup unlocks 10 free trades. No setup data needed.</p></div>
   <div class="els"><div class="fe" data-in=".5"><span class="k">During setup</span><b>Almost there. Any questions?</b><span class="fp">Finish setup to unlock 10 free trades.</span><div class="frow"><span class="fbtn">Learn More</span><span class="flink">Continue setup</span></div></div>
   <div class="frow"><span class="fsaved" data-in="1.8">✓ Trading account set up</span></div>
@@ -1611,7 +1683,7 @@ const COMMENTS_URL=''; /* paste the Google Apps Script web app URL here (see REA
   if(st.les){const L=st.les;return `Lesson "${L.d.title}" · screen ${L.i+1} of ${L.d.scr.length}`}
   if(st.view==='mq')return 'Mashreq '+(S0.m===1&&S0.v==='wealth'?'Wealth tab':S0.m===1||S0.m===2?'Home':'Wealth tab');
   if(S0.m===4&&st.tab!=='journey')return st.tab==='plan'?'Plan tab':st.ex?`Idea: ${oget(st.ex.x).name}`:'Ask';
-  const d={intro:'Onboarding intro',q:`Onboarding question ${st.qi+1}`,prep:'Building the journey',journey:'My journey',won:'Step complete',ready:'Ready to invest',unlocked:'10 free trades unlocked',preview:'Step preview'}[st.dz];return d||st.dz}catch(e){return 'Prototype'}}
+  const d={intro:'Onboarding intro',q:`Onboarding question ${st.qi+1}`,prep:'Building the journey',journey:'My journey',won:'Step complete',ready:'Ready to invest',unlocked:'Reward unlocked',routes:'Routes that fit you',scen:'Scenario step',cpra:'Risk profile hand-off',save:'Pick where to keep it',preview:'Step preview'}[st.dz];return d||st.dz}catch(e){return 'Prototype'}}
  const ctx=()=>`${mom()} · ${screenLabel()}`;
  function list(){const a=load();$('cmt-list').innerHTML='';a.slice().reverse().forEach(c=>{const li=document.createElement('li');const w=document.createElement('small');w.textContent=c.where+(c.sent?' · sent':' · not sent yet');const t=document.createElement('span');t.textContent=c.text;li.append(t,w);$('cmt-list').append(li)});
   $('cmt-count').hidden=!a.length;$('cmt-count').textContent=a.length;$('cmt-copy').hidden=!a.length}
