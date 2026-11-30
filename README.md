@@ -21,7 +21,7 @@ The left panel lists the customer moments. Pick one, then tap through the phone 
 | 2. During setup | Sara, 36, dropped off during setup | Tells us what stopped her, answers the same questions, gets a route and lessons that deal with her worry, then a reason to finish setup |
 | 3. Investing | Rania, 41, invests regularly | An extra moment for later: sees what to look out for in her portfolio and explores ideas |
 
-- **Autoplay demo:** tick it above the phone to watch a finger tap through the questions and lessons. Tap anything to take over.
+- **Autoplay demo:** turn on the switch at the top left to watch a finger tap through the questions and lessons. Tap anything to take over.
 - **Lesson language:** switch the first lesson to Arabic, right to left.
 - **Reset prototype:** start everything again.
 
