@@ -73,7 +73,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .subs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:12px}
 .subs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .reset{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;align-self:flex-start;padding:2px 4px}
-.stage{display:flex;justify-content:center}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.autobar{margin:0;padding:10px 18px 10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);align-items:center;box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
+.autobar input{margin-top:0}.autobar span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.autobar b{font-family:var(--f-display);font-weight:600;font-size:14px}.autobar small{font-size:12.5px}
+.sc.low{opacity:.6;padding-block:8px;transition:opacity .15s}.sc.low:hover,.sc.low[aria-pressed="true"]{opacity:1}.sc.low small{display:none}.sc.low[aria-pressed="true"] small{display:block}
 @media (max-width:820px){.proto{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
 
 /* ---------- phone ---------- */
@@ -858,11 +861,11 @@ function sha256hex(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3
   <div class="proto">
     <aside class="rail">
       <div class="card demo-note"><b>For demo purposes only</b><p>All customers, figures, returns, products and copy in this prototype are illustrative. They are not real data, financial advice or Mashreq product terms.</p></div>
-      <div class="card"><h4>Customer moments</h4><div class="scn" id="moments"></div><label class="auto"><input type="checkbox" id="auto"><span>Autoplay demo<small>Turn on to watch a finger tap through the questions and lessons. Tap anything to take over.</small></span></label></div>
+      <div class="card"><h4>Customer moments</h4><div class="scn" id="moments"></div></div>
       <div class="card"><h4>Lesson language</h4><div class="subs" id="langs"><button aria-pressed="true" data-lang="en">English</button><button aria-pressed="false" data-lang="ar" lang="ar">العربية</button></div><small class="lnote">Arabic opens the step 1 lesson, Saving vs investing, right to left, using this customer's numbers.</small></div>
       <div class="resets"><button class="reset" id="reset">Start this moment again</button><button class="resetall" id="resetall">Reset prototype</button></div>
     </aside>
-    <div class="stage"><div class="phone"><span class="camctl"></span><div class="screen" id="screen"></div><span class="island"></span><span class="hbar"></span></div></div>
+    <div class="stage"><label class="auto autobar"><input type="checkbox" id="auto"><span><b>Autoplay demo</b><small>Watch it play. Tap the phone to take over.</small></span></label><div class="phone"><span class="camctl"></span><div class="screen" id="screen"></div><span class="island"></span><span class="hbar"></span></div></div>
   </div>
 </section>
 <script>
@@ -1471,7 +1474,7 @@ function render(){cancelAuto();scrEl.innerHTML=st.les?lessonR():st.view==='mq'?m
  if(!st.les&&!(st.view==='dz'&&AUTO()))hideFinger();
  const ab=document.getElementById('askbody');if(ab&&st.scrollAsk){ab.scrollTop=ab.scrollHeight;st.scrollAsk=false}}
 function rail(){
- document.getElementById('moments').innerHTML=MOM.map(([k,n,pi,d],ix)=>{const p=PER[pi];return `<div class="sc${k===4?' off':''}" ${k===4?'aria-disabled="true"':`role="button" tabindex="0" aria-pressed="${S0.m===k}" data-m="${k}"`}><i>${ix+1}</i><b>${n}${k===4?'<span class="ptag future">Not active in this version</span>':''}</b><span class="who"><em>${p.name[0]}</em>${p.name}, ${p.age} · ${p.tag}</span><small>${d}</small>${k===1?`<div class="subs">${[['home','On Home'],['wealth','On Wealth']].map(([v,l])=>`<button aria-pressed="${S0.m===1&&S0.v===v}" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}
+ document.getElementById('moments').innerHTML=MOM.map(([k,n,pi,d],ix)=>{const p=PER[pi];return `<div class="sc${k===4?' low':''}" role="button" tabindex="0" aria-pressed="${S0.m===k}" data-m="${k}"><i>${ix+1}</i><b>${n}</b><span class="who"><em>${p.name[0]}</em>${p.name}, ${p.age} · ${p.tag}</span><small>${d}</small>${k===1?`<div class="subs">${[['home','On Home'],['wealth','On Wealth']].map(([v,l])=>`<button aria-pressed="${S0.m===1&&S0.v===v}" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}
 function restart(){clearTimeout(prepT);S0.p=MOM.find(x=>x[0]===S0.m)[2];st=fresh();rail();render()}
 let toastT;
 function toast(t){scrEl.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;scrEl.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2200)}

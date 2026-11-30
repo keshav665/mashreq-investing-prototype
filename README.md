@@ -19,9 +19,9 @@ The left panel lists the customer moments. Pick one, then tap through the phone 
 |---|---|---|
 | 1. Discover | Omar, 28, has AED 50,000 and asks where to put it | Answers why he's investing, when he'll need the money, how much, and how much risk he can take. Sees the routes that fit (keep it safe, steady growth, long-term growth), then gets short lessons for his route, a scenario on his own amount, and a hand-off to Mashreq's risk profile |
 | 2. During setup | Sara, 36, dropped off during setup | Tells us what stopped her, answers the same questions, gets a route and lessons that deal with her worry, then a reason to finish setup |
-| 3. Investing | Rania, 41, invests regularly | Not active in this version |
+| 3. Investing | Rania, 41, invests regularly | An extra moment for later: sees what to look out for in her portfolio and explores ideas |
 
-- **Autoplay demo:** tick it in the left panel to watch a finger tap through the questions and lessons. Tap anything to take over.
+- **Autoplay demo:** tick it above the phone to watch a finger tap through the questions and lessons. Tap anything to take over.
 - **Lesson language:** switch the first lesson to Arabic, right to left.
 - **Reset prototype:** start everything again.
 
